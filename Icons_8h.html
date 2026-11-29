@@ -79,18 +79,21 @@ $(function() {
   <div class="headertitle"><div class="title">Icons.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &quot;TinyGPU/Surface/ISurface.h&quot;</code><br />
+<div class="textblock"><code>#include &lt;math.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &quot;TinyGPU/Surface/ISurface.h&quot;</code><br />
 <code>#include &quot;<a class="el" href="Bounds_8h_source.html">TinyMaterialDesign/Core/Bounds.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for Icons.h:</div>
 <div class="dyncontent">
 <div class="center"><img src="Icons_8h__incl.png" border="0" usemap="#asrc_2TinyMaterialDesign_2Draw_2Icons_8h" alt=""/></div>
 <map name="asrc_2TinyMaterialDesign_2Draw_2Icons_8h" id="asrc_2TinyMaterialDesign_2Draw_2Icons_8h">
-<area shape="rect" title=" " alt="" coords="118,5,289,50"/>
-<area shape="rect" title=" " alt="" coords="5,106,205,134"/>
-<area shape="rect" href="Bounds_8h.html" title=" " alt="" coords="228,98,376,143"/>
-<area shape="rect" title=" " alt="" coords="218,191,291,218"/>
-<area shape="rect" title=" " alt="" coords="315,191,386,218"/>
+<area shape="rect" title=" " alt="" coords="92,5,263,50"/>
+<area shape="rect" title=" " alt="" coords="5,106,73,134"/>
+<area shape="rect" title=" " alt="" coords="194,191,265,218"/>
+<area shape="rect" title=" " alt="" coords="147,106,347,134"/>
+<area shape="rect" href="Bounds_8h.html" title=" " alt="" coords="370,98,518,143"/>
+<area shape="rect" title=" " alt="" coords="408,191,481,218"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -98,20 +101,21 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="Icons_8h__dep__incl.png" border="0" usemap="#asrc_2TinyMaterialDesign_2Draw_2Icons_8hdep" alt=""/></div>
 <map name="asrc_2TinyMaterialDesign_2Draw_2Icons_8hdep" id="asrc_2TinyMaterialDesign_2Draw_2Icons_8hdep">
-<area shape="rect" title=" " alt="" coords="448,5,619,50"/>
-<area shape="rect" href="TinyMaterialDesign_8h.html" title=" " alt="" coords="469,384,652,412"/>
-<area shape="rect" href="Checkbox_8h.html" title=" " alt="" coords="300,98,471,143"/>
-<area shape="rect" href="IconButton_8h.html" title=" " alt="" coords="547,98,718,143"/>
-<area shape="rect" href="WifiLoginPage_8h.html" title=" " alt="" coords="1214,376,1400,421"/>
-<area shape="rect" href="RadioButton_8h.html" title=" " alt="" coords="1094,191,1269,235"/>
-<area shape="rect" href="SearchBar_8h.html" title=" " alt="" coords="5,98,177,143"/>
-<area shape="rect" href="Page_8h.html" title=" " alt="" coords="973,283,1145,328"/>
-<area shape="rect" href="Fab_8h.html" title=" " alt="" coords="301,191,473,235"/>
-<area shape="rect" href="ListItem_8h.html" title=" " alt="" coords="547,191,718,235"/>
-<area shape="rect" href="NavigationBar_8h.html" title=" " alt="" coords="742,191,928,235"/>
-<area shape="rect" href="FileDialog_8h.html" title=" " alt="" coords="413,283,585,328"/>
-<area shape="rect" href="NavigationRail_8h.html" title=" " alt="" coords="709,283,900,328"/>
-<area shape="rect" href="SettingRows_8h.html" title="Rows for settings and detail pages: a caption combined with a control or a value. Each row is one wid..." alt="" coords="1219,283,1395,328"/>
+<area shape="rect" title=" " alt="" coords="1119,5,1290,50"/>
+<area shape="rect" href="TinyMaterialDesign_8h.html" title=" " alt="" coords="880,384,1063,412"/>
+<area shape="rect" href="Checkbox_8h.html" title=" " alt="" coords="1487,98,1658,143"/>
+<area shape="rect" href="IconButton_8h.html" title=" " alt="" coords="875,98,1046,143"/>
+<area shape="rect" href="WifiLoginPage_8h.html" title=" " alt="" coords="5,376,191,421"/>
+<area shape="rect" href="StatusBar_8h.html" title=" " alt="" coords="1191,191,1362,235"/>
+<area shape="rect" href="RadioButton_8h.html" title=" " alt="" coords="262,191,436,235"/>
+<area shape="rect" href="SearchBar_8h.html" title=" " alt="" coords="1242,98,1413,143"/>
+<area shape="rect" href="Page_8h.html" title=" " alt="" coords="386,283,557,328"/>
+<area shape="rect" href="Fab_8h.html" title=" " alt="" coords="1140,283,1312,328"/>
+<area shape="rect" href="ListItem_8h.html" title=" " alt="" coords="580,191,752,235"/>
+<area shape="rect" href="NavigationBar_8h.html" title=" " alt="" coords="796,191,982,235"/>
+<area shape="rect" href="FileDialog_8h.html" title=" " alt="" coords="631,283,802,328"/>
+<area shape="rect" href="NavigationRail_8h.html" title=" " alt="" coords="876,283,1066,328"/>
+<area shape="rect" href="SettingRows_8h.html" title="Rows for settings and detail pages: a caption combined with a control or a value. Each row is one wid..." alt="" coords="136,283,311,328"/>
 </map>
 </div>
 </div>
@@ -169,6 +173,28 @@ Functions</h2></td></tr>
 <tr class="memitem:ab2c0dca7bc296b919c8b88c14e39ff6d"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
 <tr class="memitem:ab2c0dca7bc296b919c8b88c14e39ff6d"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#ab2c0dca7bc296b919c8b88c14e39ff6d">drawSignalBars</a> (tinygpu::ISurface&lt; RGB_T &gt; &amp;target, const Bounds &amp;r, int bars, RGB_T on, RGB_T off)</td></tr>
 <tr class="separator:ab2c0dca7bc296b919c8b88c14e39ff6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5162659360dc7bf11565d049a39cff27"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
+<tr class="memitem:a5162659360dc7bf11565d049a39cff27"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a5162659360dc7bf11565d049a39cff27">fillTriangleSplit</a> (tinygpu::ISurface&lt; RGB_T &gt; &amp;target, int32_t x0, int32_t y0, int32_t x1, int32_t y1, int32_t x2, int32_t y2, RGB_T color, RGB_T colorBelow, int32_t splitY)</td></tr>
+<tr class="separator:a5162659360dc7bf11565d049a39cff27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae77419c9a67b559e4ba826a40f7a22c3"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
+<tr class="memitem:ae77419c9a67b559e4ba826a40f7a22c3"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#ae77419c9a67b559e4ba826a40f7a22c3">fillTriangle</a> (tinygpu::ISurface&lt; RGB_T &gt; &amp;target, int32_t x0, int32_t y0, int32_t x1, int32_t y1, int32_t x2, int32_t y2, RGB_T color)</td></tr>
+<tr class="memdesc:ae77419c9a67b559e4ba826a40f7a22c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills the triangle (x0,y0)-(x1,y1)-(x2,y2) in <code>color</code>.  <br /></td></tr>
+<tr class="separator:ae77419c9a67b559e4ba826a40f7a22c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5cd929915c1232264d3d9b82a321585"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
+<tr class="memitem:ae5cd929915c1232264d3d9b82a321585"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#ae5cd929915c1232264d3d9b82a321585">drawWifiStrength</a> (tinygpu::ISurface&lt; RGB_T &gt; &amp;target, const Bounds &amp;r, int level, RGB_T on, RGB_T off, int maxLevel=4)</td></tr>
+<tr class="separator:ae5cd929915c1232264d3d9b82a321585"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4fe3d3ecf49974861e5f4b2df3f1f74a"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
+<tr class="memitem:a4fe3d3ecf49974861e5f4b2df3f1f74a"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a4fe3d3ecf49974861e5f4b2df3f1f74a">drawBluetooth</a> (tinygpu::ISurface&lt; RGB_T &gt; &amp;target, const Bounds &amp;r, RGB_T color, uint8_t thickness=1, bool connected=false)</td></tr>
+<tr class="separator:a4fe3d3ecf49974861e5f4b2df3f1f74a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafd01b30ec0066e691d40683921e33bb"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
+<tr class="memitem:aafd01b30ec0066e691d40683921e33bb"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#aafd01b30ec0066e691d40683921e33bb">drawBolt</a> (tinygpu::ISurface&lt; RGB_T &gt; &amp;target, const Bounds &amp;r, RGB_T color, RGB_T colorBelow, int32_t splitY)</td></tr>
+<tr class="separator:aafd01b30ec0066e691d40683921e33bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a294d5f0ddac876bda036def6f9cda3ac"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
+<tr class="memitem:a294d5f0ddac876bda036def6f9cda3ac"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a294d5f0ddac876bda036def6f9cda3ac">drawBattery</a> (tinygpu::ISurface&lt; RGB_T &gt; &amp;target, const Bounds &amp;r, int percent, RGB_T outline, RGB_T fill, RGB_T empty, bool charging=false)</td></tr>
+<tr class="separator:a294d5f0ddac876bda036def6f9cda3ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3250aeae4f820cc328f02522d42c8df"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
+<tr class="memitem:ab3250aeae4f820cc328f02522d42c8df"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#ab3250aeae4f820cc328f02522d42c8df">drawBell</a> (tinygpu::ISurface&lt; RGB_T &gt; &amp;target, const Bounds &amp;r, RGB_T color, uint8_t thickness=1)</td></tr>
+<tr class="separator:ab3250aeae4f820cc328f02522d42c8df"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a38fdd32e8da99d893ebf8fd9d83890bf"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
 <tr class="memitem:a38fdd32e8da99d893ebf8fd9d83890bf"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a38fdd32e8da99d893ebf8fd9d83890bf">drawLock</a> (tinygpu::ISurface&lt; RGB_T &gt; &amp;target, const Bounds &amp;r, RGB_T color, uint8_t thickness=1)</td></tr>
 <tr class="memdesc:a38fdd32e8da99d893ebf8fd9d83890bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Padlock (e.g. a secured network).  <br /></td></tr>

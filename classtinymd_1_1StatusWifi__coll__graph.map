@@ -1,0 +1,4 @@
+<map id="StatusWifi&lt; RGB_T &gt;" name="StatusWifi&lt; RGB_T &gt;">
+<area shape="rect" id="node1" title="WiFi indicator: the filled Android&#45;style fan showing 0&#45;4 bars of strength. When disconnected the fan ..." alt="" coords="19,81,179,109"/>
+<area shape="rect" id="node2" href="$classtinymd_1_1StatusBarItem.html" title="One entry of a StatusBar: an icon, a piece of text, or both." alt="" coords="5,5,193,33"/>
+</map>

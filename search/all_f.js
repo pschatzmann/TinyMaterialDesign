@@ -2,7 +2,7 @@ var searchData=
 [
   ['radiallayout_0',['RadialLayout',['../classtinymd_1_1RadialLayout.html#a2a0821ee3dcda5d65598f09e1fc6beca',1,'tinymd::RadialLayout::RadialLayout()'],['../classtinymd_1_1RadialLayout.html',1,'RadialLayout']]],
   ['radiallayout_2eh_1',['RadialLayout.h',['../RadialLayout_8h.html',1,'']]],
-  ['radiobutton_2',['RadioButton',['../classtinymd_1_1RadioButton.html#aee544a3853e40d43e069548830018eed',1,'tinymd::RadioButton::RadioButton()=default'],['../classtinymd_1_1RadioButton.html#a5d1222a179fb23e1e3339ac2387b5a7d',1,'tinymd::RadioButton::RadioButton(Bounds bounds, bool selected=false)'],['../classtinymd_1_1RadioButton.html',1,'RadioButton&lt; RGB_T &gt;']]],
+  ['radiobutton_2',['RadioButton',['../classtinymd_1_1RadioButton.html#a5d1222a179fb23e1e3339ac2387b5a7d',1,'tinymd::RadioButton::RadioButton(Bounds bounds, bool selected=false)'],['../classtinymd_1_1RadioButton.html#aee544a3853e40d43e069548830018eed',1,'tinymd::RadioButton::RadioButton()=default'],['../classtinymd_1_1RadioButton.html',1,'RadioButton&lt; RGB_T &gt;']]],
   ['radiobutton_2eh_3',['RadioButton.h',['../RadioButton_8h.html',1,'']]],
   ['radiobutton_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_4',['RadioButton&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinymd_1_1RadioButton.html',1,'tinymd']]],
   ['radiobuttonrgb565_5',['RadioButtonRGB565',['../namespacetinymd.html#a1f1df3f6457778ea4f1be53c822b04d9',1,'tinymd']]],
@@ -12,7 +12,7 @@ var searchData=
   ['radiogrouprgb565_9',['RadioGroupRGB565',['../namespacetinymd.html#a753824be0f2b8b9b142beac27dc171b8',1,'tinymd']]],
   ['radiogrouprgb666_10',['RadioGroupRGB666',['../namespacetinymd.html#a428f29800ffb3b0d262479eb1344ac49',1,'tinymd']]],
   ['radiogrouprgb888_11',['RadioGroupRGB888',['../namespacetinymd.html#a9d74e7d285718843ada14f0703c7d504',1,'tinymd']]],
-  ['radiorow_12',['RadioRow',['../classtinymd_1_1RadioRow.html#a21a270e127dcd20b9c2bb235cac2f649',1,'tinymd::RadioRow::RadioRow(const char *caption)'],['../classtinymd_1_1RadioRow.html#a0295a3a9d26c71bbefd42855b70db790',1,'tinymd::RadioRow::RadioRow()=default'],['../classtinymd_1_1RadioRow.html',1,'RadioRow&lt; RGB_T &gt;']]],
+  ['radiorow_12',['RadioRow',['../classtinymd_1_1RadioRow.html#a0295a3a9d26c71bbefd42855b70db790',1,'tinymd::RadioRow::RadioRow()=default'],['../classtinymd_1_1RadioRow.html#a21a270e127dcd20b9c2bb235cac2f649',1,'tinymd::RadioRow::RadioRow(const char *caption)'],['../classtinymd_1_1RadioRow.html',1,'RadioRow&lt; RGB_T &gt;']]],
   ['ratio_13',['ratio',['../classtinymd_1_1SplitLayout.html#a65a931fbcc8db8cb38aa6acaa05db482',1,'tinymd::SplitLayout']]],
   ['readme_2emd_14',['README.md',['../README_8md.html',1,'']]],
   ['rect_15',['rect',['../classtinymd_1_1AnchorLayout.html#ae0b30eb069fe9a57f75f72f8107e0fa9',1,'tinymd::AnchorLayout']]],
@@ -20,10 +20,13 @@ var searchData=
   ['reddarkcolorscheme_17',['redDarkColorScheme',['../namespacetinymd.html#a90a1c8869a45f3160c33d33e60d32178',1,'tinymd']]],
   ['reddarktheme_18',['redDarkTheme',['../namespacetinymd.html#a67cd2271f055b2fc4abdf894a6035dcd',1,'tinymd']]],
   ['redtheme_19',['redTheme',['../namespacetinymd.html#abe961703c3fdd439b45613af33aac9e9',1,'tinymd']]],
-  ['removechild_20',['removeChild',['../classtinymd_1_1Container.html#ae088130458368412703db86bdfa2060a',1,'tinymd::Container']]],
-  ['reset_21',['reset',['../classtinymd_1_1FlowLayout.html#ad20897c5c8bd47f5d4005989bead0e55',1,'tinymd::FlowLayout']]],
-  ['resizebuffer_22',['resizeBuffer',['../classtinymd_1_1OffsetSurface.html#abcf7242fd54ee5f3c2ac3e11568cf10d',1,'tinymd::OffsetSurface']]],
-  ['right_23',['right',['../structtinymd_1_1Bounds.html#a0038b6ea615eca8e2486006035236d94',1,'tinymd::Bounds']]],
-  ['rows_24',['rows',['../classtinymd_1_1TableLayout.html#ad107abcacb84cbabb41b87ba81360f91',1,'tinymd::TableLayout']]],
-  ['rssi_25',['rssi',['../structtinymd_1_1WifiNetwork.html#ab6f4522a5a5c4577c16d0e23339a1414',1,'tinymd::WifiNetwork']]]
+  ['refresh_20',['refresh',['../classtinymd_1_1StatusClock.html#a5f2e190b8261a98c97c2ea4e86670d54',1,'tinymd::StatusClock']]],
+  ['remove_21',['remove',['../classtinymd_1_1StatusBar.html#a278a346906cd88a41b9a863867cc4ef5',1,'tinymd::StatusBar']]],
+  ['removechild_22',['removeChild',['../classtinymd_1_1Container.html#ae088130458368412703db86bdfa2060a',1,'tinymd::Container']]],
+  ['reset_23',['reset',['../classtinymd_1_1FlowLayout.html#ad20897c5c8bd47f5d4005989bead0e55',1,'tinymd::FlowLayout']]],
+  ['resizebuffer_24',['resizeBuffer',['../classtinymd_1_1OffsetSurface.html#abcf7242fd54ee5f3c2ac3e11568cf10d',1,'tinymd::OffsetSurface']]],
+  ['right_25',['right',['../structtinymd_1_1Bounds.html#a0038b6ea615eca8e2486006035236d94',1,'tinymd::Bounds']]],
+  ['rows_26',['rows',['../classtinymd_1_1TableLayout.html#ad107abcacb84cbabb41b87ba81360f91',1,'tinymd::TableLayout']]],
+  ['rssi_27',['rssi',['../structtinymd_1_1WifiNetwork.html#ab6f4522a5a5c4577c16d0e23339a1414',1,'tinymd::WifiNetwork']]],
+  ['rssitobars_28',['rssiToBars',['../classtinymd_1_1StatusWifi.html#ad9a30bb9cc9aa25cb6b228a060f299a3',1,'tinymd::StatusWifi']]]
 ];

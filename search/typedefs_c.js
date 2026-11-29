@@ -12,7 +12,10 @@ var searchData=
   ['snackbarrgb565_9',['SnackbarRGB565',['../namespacetinymd.html#a36d6583a87af74310857784f7d1d0a54',1,'tinymd']]],
   ['snackbarrgb666_10',['SnackbarRGB666',['../namespacetinymd.html#aba1af2c6606ed127587bd104c4eaa9d0',1,'tinymd']]],
   ['snackbarrgb888_11',['SnackbarRGB888',['../namespacetinymd.html#a4e04a68ccb186f4bdfd05eb019c6b337',1,'tinymd']]],
-  ['switchrgb565_12',['SwitchRGB565',['../namespacetinymd.html#a951adc84fa9853753e7ac9c693a03ba9',1,'tinymd']]],
-  ['switchrgb666_13',['SwitchRGB666',['../namespacetinymd.html#a0fd38744791d4d35c68af44a2d79c461',1,'tinymd']]],
-  ['switchrgb888_14',['SwitchRGB888',['../namespacetinymd.html#a2c0b74058555066c5e1c7f6b53eb14ca',1,'tinymd']]]
+  ['statusbarrgb565_12',['StatusBarRGB565',['../namespacetinymd.html#a98f4d9c2a6d25f03ce00fac489154ce4',1,'tinymd']]],
+  ['statusbarrgb666_13',['StatusBarRGB666',['../namespacetinymd.html#a7495b3c2675fbd510936c8b379a3e337',1,'tinymd']]],
+  ['statusbarrgb888_14',['StatusBarRGB888',['../namespacetinymd.html#a1ecca8f158a5bf14d9b52d332558f844',1,'tinymd']]],
+  ['switchrgb565_15',['SwitchRGB565',['../namespacetinymd.html#a951adc84fa9853753e7ac9c693a03ba9',1,'tinymd']]],
+  ['switchrgb666_16',['SwitchRGB666',['../namespacetinymd.html#a0fd38744791d4d35c68af44a2d79c461',1,'tinymd']]],
+  ['switchrgb888_17',['SwitchRGB888',['../namespacetinymd.html#a2c0b74058555066c5e1c7f6b53eb14ca',1,'tinymd']]]
 ];

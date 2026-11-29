@@ -1,4 +1,13 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="node1" title=" " alt="" coords="5,5,108,33"/>
-<area shape="rect" id="node2" href="$classtinymd_1_1OffsetSurface.html" title="Draws into target moved up by dy pixels, only inside the rows [clipTop, clipBottom) of target." alt="" coords="156,5,338,33"/>
+<area shape="rect" id="node1" href="$classtinymd_1_1StatusBarItem.html" title="One entry of a StatusBar: an icon, a piece of text, or both." alt="" coords="5,252,193,280"/>
+<area shape="rect" id="node2" href="$classtinymd_1_1StatusBattery.html" title=" " alt="" coords="251,5,428,50"/>
+<area shape="rect" id="node3" href="$classtinymd_1_1StatusBluetooth.html" title=" " alt="" coords="244,75,436,119"/>
+<area shape="rect" id="node4" href="$classtinymd_1_1StatusIconItem.html" title=" " alt="" coords="247,144,433,189"/>
+<area shape="rect" id="node5" href="$classtinymd_1_1StatusWifi.html" title=" " alt="" coords="263,213,417,258"/>
+<area shape="rect" id="node6" href="$classtinymd_1_1StatusBattery.html" title="Battery indicator: an upright battery glyph filled to the current level, with an optional bolt while ..." alt="" coords="248,282,432,310"/>
+<area shape="rect" id="node7" href="$classtinymd_1_1StatusBluetooth.html" title="Bluetooth indicator. Hide it (setVisible(false)) while Bluetooth is off; setConnected(true) adds the ..." alt="" coords="241,334,439,362"/>
+<area shape="rect" id="node8" href="$classtinymd_1_1StatusIconItem.html" title="A status bar item made of an optional icon and optional text (e.g. an alarm glyph,..." alt="" coords="244,386,436,414"/>
+<area shape="rect" id="node11" href="$classtinymd_1_1StatusWifi.html" title="WiFi indicator: the filled Android&#45;style fan showing 0&#45;4 bars of strength. When disconnected the fan ..." alt="" coords="260,438,420,466"/>
+<area shape="rect" id="node9" href="$classtinymd_1_1StatusClock.html" title=" " alt="" coords="490,348,655,393"/>
+<area shape="rect" id="node10" href="$classtinymd_1_1StatusClock.html" title="Date/time text, formatted with strftime()." alt="" coords="487,416,658,444"/>
 </map>

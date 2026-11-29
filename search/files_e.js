@@ -9,5 +9,6 @@ var searchData=
   ['splitlayout_2eh_6',['SplitLayout.h',['../SplitLayout_8h.html',1,'']]],
   ['stacklayout_2eh_7',['StackLayout.h',['../StackLayout_8h.html',1,'']]],
   ['stattile_2eh_8',['StatTile.h',['../StatTile_8h.html',1,'']]],
-  ['switch_2eh_9',['Switch.h',['../Switch_8h.html',1,'']]]
+  ['statusbar_2eh_9',['StatusBar.h',['../StatusBar_8h.html',1,'']]],
+  ['switch_2eh_10',['Switch.h',['../Switch_8h.html',1,'']]]
 ];

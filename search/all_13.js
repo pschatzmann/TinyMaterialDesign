@@ -4,5 +4,5 @@ var searchData=
   ['valuerole_1',['valueRole',['../classtinymd_1_1StatTile.html#acba1fcec501fb62449dc01e47fd8ff06',1,'tinymd::StatTile']]],
   ['values_2',['values',['../structtinymd_1_1ChartSeries.html#aa3f9c59d276fad4520b1bf5012a8140f',1,'tinymd::ChartSeries']]],
   ['vertical_3',['Vertical',['../namespacetinymd.html#afc4dda8da450a9b4b4e13e3a546375b1a06ce2a25e5d12c166a36f654dbea6012',1,'tinymd']]],
-  ['visible_4',['visible',['../classtinymd_1_1Widget.html#aa54a57ae048476d840caf6d4d2c47aa3',1,'tinymd::Widget::visible()'],['../structtinymd_1_1ChartSeries.html#aa54a57ae048476d840caf6d4d2c47aa3',1,'tinymd::ChartSeries::visible()']]]
+  ['visible_4',['visible',['../classtinymd_1_1Widget.html#aa54a57ae048476d840caf6d4d2c47aa3',1,'tinymd::Widget::visible()'],['../structtinymd_1_1ChartSeries.html#aa54a57ae048476d840caf6d4d2c47aa3',1,'tinymd::ChartSeries::visible()'],['../classtinymd_1_1StatusBarItem.html#a248194586da7714dde811e0baf33b441',1,'tinymd::StatusBarItem::visible()']]]
 ];

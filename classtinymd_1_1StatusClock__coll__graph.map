@@ -1,0 +1,5 @@
+<map id="StatusClock&lt; RGB_T &gt;" name="StatusClock&lt; RGB_T &gt;">
+<area shape="rect" id="node1" title="Date/time text, formatted with strftime()." alt="" coords="16,157,187,184"/>
+<area shape="rect" id="node2" href="$classtinymd_1_1StatusIconItem.html" title="A status bar item made of an optional icon and optional text (e.g. an alarm glyph,..." alt="" coords="5,81,198,109"/>
+<area shape="rect" id="node3" href="$classtinymd_1_1StatusBarItem.html" title="One entry of a StatusBar: an icon, a piece of text, or both." alt="" coords="8,5,195,33"/>
+</map>

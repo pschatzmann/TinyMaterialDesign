@@ -1,0 +1,4 @@
+<map id="StatusBluetooth&lt; RGB_T &gt;" name="StatusBluetooth&lt; RGB_T &gt;">
+<area shape="rect" id="node1" title="Bluetooth indicator. Hide it (setVisible(false)) while Bluetooth is off; setConnected(true) adds the ..." alt="" coords="5,81,204,109"/>
+<area shape="rect" id="node2" href="$classtinymd_1_1StatusBarItem.html" title="One entry of a StatusBar: an icon, a piece of text, or both." alt="" coords="11,5,198,33"/>
+</map>
