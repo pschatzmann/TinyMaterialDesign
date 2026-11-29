@@ -1,4 +1,7 @@
 #pragma once
+#include <math.h>
+#include <stdint.h>
+
 #include "TinyGPU/Surface/ISurface.h"
 #include "TinyMaterialDesign/Core/Bounds.h"
 
@@ -135,6 +138,190 @@ void drawSignalBars(tinygpu::ISurface<RGB_T>& target, const Bounds& r, int bars,
     const int32_t h = r.h * (i + 1) / 4;
     target.fillRect(toPx(r.x + i * (w + w / 3)), toPx(r.bottom() - h), toPx(w), toPx(h), i < bars ? on : off);
   }
+}
+
+/// Fills the triangle (x0,y0)-(x1,y1)-(x2,y2) with horizontal spans. Rows
+/// at or below `splitY` use `colorBelow` instead of `color` - handy for a
+/// glyph that crosses a two-colored background (see drawBattery()).
+template <typename RGB_T>
+void fillTriangleSplit(tinygpu::ISurface<RGB_T>& target, int32_t x0, int32_t y0, int32_t x1,
+                       int32_t y1, int32_t x2, int32_t y2, RGB_T color, RGB_T colorBelow,
+                       int32_t splitY) {
+  const int32_t xs[3] = {x0, x1, x2};
+  const int32_t ys[3] = {y0, y1, y2};
+  int32_t minY = y0, maxY = y0;
+  for (int i = 1; i < 3; ++i) {
+    if (ys[i] < minY) minY = ys[i];
+    if (ys[i] > maxY) maxY = ys[i];
+  }
+  for (int32_t y = minY; y <= maxY; ++y) {
+    // sample at the pixel center so thin rows aren't lost
+    const float fy = y + 0.5f;
+    float lo = 1e9f, hi = -1e9f;
+    for (int i = 0; i < 3; ++i) {
+      const int j = (i + 1) % 3;
+      const float ya = static_cast<float>(ys[i]), yb = static_cast<float>(ys[j]);
+      if ((fy < ya && fy < yb) || (fy > ya && fy > yb) || ya == yb) continue;
+      const float x = xs[i] + (fy - ya) * (xs[j] - xs[i]) / (yb - ya);
+      if (x < lo) lo = x;
+      if (x > hi) hi = x;
+    }
+    if (hi < lo) continue;
+    const int32_t a = static_cast<int32_t>(lo + 0.5f);
+    const int32_t b = static_cast<int32_t>(hi + 0.5f);
+    target.fillRect(toPx(a), toPx(y), toPx(b - a + 1), 1, y >= splitY ? colorBelow : color);
+  }
+}
+
+/// Fills the triangle (x0,y0)-(x1,y1)-(x2,y2) in `color`.
+template <typename RGB_T>
+void fillTriangle(tinygpu::ISurface<RGB_T>& target, int32_t x0, int32_t y0, int32_t x1,
+                  int32_t y1, int32_t x2, int32_t y2, RGB_T color) {
+  fillTriangleSplit(target, x0, y0, x1, y1, x2, y2, color, color, INT32_MAX);
+}
+
+/// Filled WiFi "fan" (the Android status-bar style): a 90 degree wedge
+/// pointing down to the bottom center of `r`, with the inner `level` of
+/// `maxLevel` rings in `on` and the rest in `off`. `level` 0 draws only
+/// the `off` wedge.
+template <typename RGB_T>
+void drawWifiStrength(tinygpu::ISurface<RGB_T>& target, const Bounds& r, int level, RGB_T on,
+                      RGB_T off, int maxLevel = 4) {
+  if (maxLevel < 1) maxLevel = 1;
+  if (level < 0) level = 0;
+  if (level > maxLevel) level = maxLevel;
+  // A 90 degree wedge of radius R is R*sqrt(2) wide and R tall (plus the
+  // rounded top), so the radius is limited by both width and height.
+  const int32_t byWidth = static_cast<int32_t>(r.w * 0.70f);
+  const int32_t radius = byWidth < r.h ? byWidth : r.h;
+  if (radius <= 0) return;
+  const int32_t onRadius = radius * level / maxLevel;
+  const int32_t cx = r.centerX();
+  const int32_t tipY = r.y + radius;
+  // Row by row: inside the wedge means |dx| <= dy (45 degree sides) and
+  // dx^2 + dy^2 <= R^2 (the rounded top).
+  for (int32_t dy = 1; dy <= radius; ++dy) {
+    const int32_t y = tipY - dy;
+    const int32_t arcHalf = static_cast<int32_t>(sqrtf(static_cast<float>(radius * radius - dy * dy)));
+    const int32_t half = dy < arcHalf ? dy : arcHalf;
+    if (half <= 0 && dy > 1) continue;
+    int32_t onHalf = -1;
+    if (dy <= onRadius) {
+      const int32_t onArc =
+          static_cast<int32_t>(sqrtf(static_cast<float>(onRadius * onRadius - dy * dy)));
+      onHalf = dy < onArc ? dy : onArc;
+    }
+    if (onHalf >= half) {
+      target.fillRect(toPx(cx - half), toPx(y), toPx(2 * half + 1), 1, on);
+    } else if (onHalf < 0) {
+      target.fillRect(toPx(cx - half), toPx(y), toPx(2 * half + 1), 1, off);
+    } else {
+      target.fillRect(toPx(cx - half), toPx(y), toPx(half - onHalf), 1, off);
+      target.fillRect(toPx(cx - onHalf), toPx(y), toPx(2 * onHalf + 1), 1, on);
+      target.fillRect(toPx(cx + onHalf + 1), toPx(y), toPx(half - onHalf), 1, off);
+    }
+  }
+}
+
+/// Bluetooth rune, centered in `r`. With `connected`, two small dots are
+/// drawn left and right of it (the Android "device connected" variant).
+template <typename RGB_T>
+void drawBluetooth(tinygpu::ISurface<RGB_T>& target, const Bounds& r, RGB_T color,
+                   uint8_t thickness = 1, bool connected = false) {
+  const int32_t h = r.h;
+  const int32_t w = h * 6 / 10;  // the rune is taller than wide
+  const int32_t x = r.centerX() - w / 2;
+  const int32_t cx = r.centerX();
+  const int32_t top = r.y;
+  const int32_t bottom = r.bottom() - 1;
+  const int32_t right = x + w;
+  const int32_t yUpper = r.y + h * 3 / 10;
+  const int32_t yLower = r.y + h * 7 / 10;
+  drawLineThick(target, cx, top, cx, bottom, color, thickness);
+  drawLineThick(target, cx, top, right, yUpper, color, thickness);
+  drawLineThick(target, right, yUpper, x, yLower, color, thickness);
+  drawLineThick(target, cx, bottom, right, yLower, color, thickness);
+  drawLineThick(target, right, yLower, x, yUpper, color, thickness);
+  if (connected) {
+    const int32_t dot = h / 10 > 0 ? h / 10 : 1;
+    target.fillCircle(toPx(x - dot * 2), toPx(r.centerY()), toPx(dot), color);
+    target.fillCircle(toPx(right + dot * 2), toPx(r.centerY()), toPx(dot), color);
+  }
+}
+
+/// Filled lightning bolt inside `r` (a battery's charging marker). Rows at
+/// or below `splitY` are drawn in `colorBelow`.
+template <typename RGB_T>
+void drawBolt(tinygpu::ISurface<RGB_T>& target, const Bounds& r, RGB_T color, RGB_T colorBelow,
+              int32_t splitY) {
+  auto px = [&](float f) { return r.x + static_cast<int32_t>(r.w * f + 0.5f); };
+  auto py = [&](float f) { return r.y + static_cast<int32_t>(r.h * f + 0.5f); };
+  // upper half: tip at the top right, flat edge across the middle
+  fillTriangleSplit(target, px(0.75f), py(0.0f), px(0.0f), py(0.58f), px(0.62f), py(0.58f), color,
+                    colorBelow, splitY);
+  // lower half: tip at the bottom left
+  fillTriangleSplit(target, px(0.25f), py(1.0f), px(1.0f), py(0.42f), px(0.38f), py(0.42f), color,
+                    colorBelow, splitY);
+}
+
+/// Upright battery (Android status-bar style) centered in `r`: an outlined
+/// body with a terminal nub on top, filled from the bottom up to
+/// `percent` (0-100) in `fill` (the rest in `empty`). `charging` overlays
+/// a bolt, drawn in `fill` over the empty part and in `empty` over the
+/// filled part so it stays visible at any level.
+template <typename RGB_T>
+void drawBattery(tinygpu::ISurface<RGB_T>& target, const Bounds& r, int percent, RGB_T outline,
+                 RGB_T fill, RGB_T empty, bool charging = false) {
+  if (percent < 0) percent = 0;
+  if (percent > 100) percent = 100;
+  const int32_t h = r.h;
+  int32_t w = h * 55 / 100;
+  if (w > r.w) w = r.w;
+  if (w < 5) w = 5;
+  const int32_t x = r.centerX() - w / 2;
+  const int32_t nubH = h / 10 > 1 ? h / 10 : 1;
+  const int32_t nubW = w / 2;
+  const int32_t bodyY = r.y + nubH;
+  const int32_t bodyH = h - nubH;
+  target.fillRect(toPx(x + (w - nubW) / 2), toPx(r.y), toPx(nubW), toPx(nubH), outline);
+  target.fillRoundRect(toPx(x), toPx(bodyY), toPx(w), toPx(bodyH), 2, outline);
+  // inner cavity
+  const int32_t ix = x + 1, iy = bodyY + 1, iw = w - 2, ih = bodyH - 2;
+  target.fillRect(toPx(ix), toPx(iy), toPx(iw), toPx(ih), empty);
+  const int32_t level = ih * percent / 100;
+  if (level > 0) target.fillRect(toPx(ix), toPx(iy + ih - level), toPx(iw), toPx(level), fill);
+  if (charging) {
+    drawBolt(target, Bounds(ix, iy + 1, iw - 1, ih - 3), fill, empty, iy + ih - level);
+  }
+}
+
+/// Filled notification bell centered in `r`: a dome with a flared rim and
+/// a clapper below it. `thickness` is unused (the glyph is filled); it is
+/// there so the function matches IconPainter.
+template <typename RGB_T>
+void drawBell(tinygpu::ISurface<RGB_T>& target, const Bounds& r, RGB_T color, uint8_t thickness = 1) {
+  (void)thickness;
+  const int32_t s = r.w < r.h ? r.w : r.h;
+  const int32_t cx = r.centerX();
+  const int32_t top = r.centerY() - s / 2;
+  auto y = [&](int pct) { return top + s * pct / 100; };
+  const int32_t half = s * 28 / 100;     // half width of the bell body
+  const int32_t rimHalf = s * 42 / 100;  // half width of the rim
+  // knob on top
+  const int32_t knob = s / 10 > 1 ? s / 10 : 1;
+  target.fillRect(toPx(cx - knob / 2), toPx(y(2)), toPx(knob), toPx(y(14) - y(2)), color);
+  // dome and straight part of the body
+  target.fillCircle(toPx(cx), toPx(y(40)), toPx(half), color);
+  target.fillRect(toPx(cx - half), toPx(y(40)), toPx(2 * half + 1), toPx(y(74) - y(40)), color);
+  // flare from the body out to the rim
+  fillTriangle(target, cx - half, y(52), cx - half, y(74), cx - rimHalf, y(74), color);
+  fillTriangle(target, cx + half, y(52), cx + half, y(74), cx + rimHalf, y(74), color);
+  // rim
+  target.fillRect(toPx(cx - rimHalf), toPx(y(74)), toPx(2 * rimHalf + 1), toPx(y(82) - y(74)),
+                  color);
+  // clapper
+  const int32_t clapper = s / 10 > 1 ? s / 10 : 1;
+  target.fillCircle(toPx(cx), toPx(y(88)), toPx(clapper), color);
 }
 
 /// Padlock (e.g. a secured network).

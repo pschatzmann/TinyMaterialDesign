@@ -37,6 +37,7 @@
 #include "TinyMaterialDesign/Widgets/Divider.h"
 #include "TinyMaterialDesign/Widgets/Chip.h"
 #include "TinyMaterialDesign/Widgets/AppBar.h"
+#include "TinyMaterialDesign/Widgets/StatusBar.h"
 #include "TinyMaterialDesign/Widgets/Dialog.h"
 #include "TinyMaterialDesign/Widgets/FileDialog.h"
 #include "TinyMaterialDesign/Widgets/ListItem.h"
