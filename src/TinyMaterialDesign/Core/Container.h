@@ -294,7 +294,8 @@ class Container : public Widget<RGB_T> {
     int32_t bottom = bounds.y;
     for (int i = 0; i < count; ++i) {
       Widget<RGB_T>* child = effectiveChild(i);
-      if (child != nullptr) bottom = std::max(bottom, child->bounds.bottom());
+      // hidden children don't extend the scrollable area
+      if (child != nullptr && child->visible) bottom = std::max(bottom, child->bounds.bottom());
     }
     return bottom - bounds.y;
   }

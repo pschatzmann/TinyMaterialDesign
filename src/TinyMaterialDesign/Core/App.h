@@ -158,9 +158,11 @@ class App {
   /// image always matches what is on screen. Returns false while
   /// usesDirectRender() is true - there is no full-screen framebuffer to
   /// export then.
-  /// Milliseconds since start: Arduino's millis(), or TinyGPU's clock on the desktop.
+  /// Milliseconds since start: Arduino's millis() (a real core or the
+  /// desktop Arduino-Emulator), or TinyGPU's own clock without any Arduino
+  /// core - the same choice TinyGPU/Emulation.h makes.
   static uint32_t nowMillis() {
-#if defined(ARDUINO)
+#if defined(ARDUINO) || __has_include(<Arduino.h>)
     return millis();
 #else
     return tinygpu::millis();

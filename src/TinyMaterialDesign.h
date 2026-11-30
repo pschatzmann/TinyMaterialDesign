@@ -61,7 +61,9 @@
 #include "TinyMaterialDesign/Widgets/StatTile.h"
 #include "TinyMaterialDesign/Widgets/SettingRows.h"
 #include "TinyMaterialDesign/Core/Page.h"
-#if defined(ARDUINO)  // WiFi needs the Arduino WiFi stack
+// WiFi needs Arduino's millis(): a real core or the desktop Arduino-Emulator
+// (which provides <Arduino.h> without defining ARDUINO) - see Emulation.h.
+#if defined(ARDUINO) || __has_include(<Arduino.h>)
 #include "TinyMaterialDesign/Wifi/WifiControl.h"
 #include "TinyMaterialDesign/Widgets/WifiLoginPage.h"
 #endif

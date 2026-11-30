@@ -31,7 +31,8 @@ StatusIconItem<RGB565> notifications(drawBell<RGB565>, "3");  // "3 notification
 StatusIconItem<RGB565> vpn(drawLock<RGB565>);                 // right, before the system icons
 StatusIconItem<RGB565> temperature("21C");                    // right
 
-Label<RGB565> hint(Bounds(16, 60, app.width() - 32, 24), "Tap the status bar");
+Label<RGB565> hint(Bounds(16, StatusBar<RGB565>::kDefaultHeight + 8, app.width() - 32, 24),
+                   "Tap the status bar");
 
 bool darkBar = false;
 uint32_t lastSimulationMs = 0;

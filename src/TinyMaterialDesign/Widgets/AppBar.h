@@ -1,4 +1,5 @@
 #pragma once
+#include <algorithm>
 #include <string>
 
 #include "TinyGPU/Color/RGB565.h"
@@ -38,16 +39,38 @@ class AppBar : public Widget<RGB_T> {
   }
   void clearColorOverride() { hasColorOverride_ = false; }
 
+  /// Places the title and the icon slots in a row of `rowHeight` pixels at
+  /// the top of the bar (`padding` pixels below its top edge) instead of
+  /// vertically centered; the rest of the bar's height stays empty below.
+  /// Meant for a bar directly below a StatusBar of the same color: centered,
+  /// the title would sit far below the status line. Call before
+  /// leadingRect()/trailingRect(), which follow this row. setTopAligned(false)
+  /// goes back to centered.
+  void setTopAligned(bool topAligned, int32_t rowHeight = 20, int32_t padding = 0) {
+    topAligned_ = topAligned;
+    rowHeight_ = rowHeight;
+    rowPadding_ = padding;
+  }
+  bool isTopAligned() const { return topAligned_; }
+
+  /// The row holding the title and the icons: the whole bar inset by 4px
+  /// (centered), or the top row set by setTopAligned().
+  Bounds contentRow() const {
+    const Bounds& b = this->bounds;
+    if (!topAligned_) return Bounds(b.x, b.y + 4, b.w, b.h - 8);
+    const int32_t h = std::max<int32_t>(0, std::min(rowHeight_, b.h - rowPadding_));
+    return Bounds(b.x, b.y + rowPadding_, b.w, h);
+  }
+
   /// Suggested square icon slot at the bar's left edge.
   Bounds leadingRect() const {
-    const int32_t size = this->bounds.h - 8;
-    return Bounds(this->bounds.x + 4, this->bounds.y + (this->bounds.h - size) / 2, size, size);
+    const Bounds row = contentRow();
+    return Bounds(row.x + 4, row.y, row.h, row.h);
   }
   /// Suggested square icon slot at the bar's right edge.
   Bounds trailingRect() const {
-    const int32_t size = this->bounds.h - 8;
-    return Bounds(this->bounds.right() - size - 4, this->bounds.y + (this->bounds.h - size) / 2,
-               size, size);
+    const Bounds row = contentRow();
+    return Bounds(row.right() - row.h - 4, row.y, row.h, row.h);
   }
 
   void draw(tinygpu::ISurface<RGB_T>& target) override {
@@ -59,7 +82,7 @@ class AppBar : public Widget<RGB_T> {
 
     tinygpu::IFont<RGB_T>& font = *this->theme().typography.title;
     const size_t textHeight = font.getHeight(1);
-    const int32_t textY = this->bounds.centerY() - static_cast<int32_t>(textHeight) / 2;
+    const int32_t textY = contentRow().centerY() - static_cast<int32_t>(textHeight) / 2;
     const int32_t textX = leading != nullptr ? leadingRect().right() + 8 : this->bounds.x + 16;
     font.drawText(target, static_cast<int16_t>(textX), static_cast<int16_t>(textY),
                  title_.c_str(), foreground, background, false);
@@ -88,13 +111,29 @@ class AppBar : public Widget<RGB_T> {
     }
   }
 
+  /// Extra pixels around the leading/trailing icon that still count as a
+  /// tap on it (default 16) - see touchArea().
+  void setTouchMargin(int32_t margin) { touchMargin_ = margin; }
+
+  /// Where a tap reaches `icon` (leading or trailing): the whole height of
+  /// the bar, from the bar's edge to `touchMargin` pixels past the icon -
+  /// much easier to hit on a small touch screen than the icon itself.
+  Bounds touchArea(const Widget<RGB_T>& icon) const {
+    const Bounds& b = this->bounds;
+    if (&icon == leading) {
+      return Bounds(b.x, b.y, icon.bounds.right() + touchMargin_ - b.x, b.h);
+    }
+    const int32_t left = icon.bounds.x - touchMargin_;
+    return Bounds(left, b.y, b.right() - left, b.h);
+  }
+
   bool onGesture(const tinygpu::GestureEvent& event) override {
     if (leading != nullptr && leading->enabled &&
-        leading->bounds.contains(event.point.x, event.point.y)) {
+        touchArea(*leading).contains(event.point.x, event.point.y)) {
       return leading->onGesture(event);
     }
     if (trailing != nullptr && trailing->enabled &&
-        trailing->bounds.contains(event.point.x, event.point.y)) {
+        touchArea(*trailing).contains(event.point.x, event.point.y)) {
       return trailing->onGesture(event);
     }
     return false;
@@ -109,6 +148,10 @@ class AppBar : public Widget<RGB_T> {
 
  private:
   std::string title_;
+  bool topAligned_ = false;
+  int32_t rowHeight_ = 20;
+  int32_t rowPadding_ = 0;
+  int32_t touchMargin_ = 16;
   bool hasColorOverride_ = false;
   RGB_T backgroundOverride_;
   RGB_T foregroundOverride_;

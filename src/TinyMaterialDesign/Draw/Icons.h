@@ -15,9 +15,14 @@ void drawLineThick(tinygpu::ISurface<RGB_T>& target, int32_t x0, int32_t y0,
                    int32_t x1, int32_t y1, RGB_T color, uint8_t thickness = 2) {
   if (thickness == 0) thickness = 1;
   const int32_t half = thickness / 2;
+  // Horizontal/vertical lines are only thickened across their direction:
+  // shifting them along it too would leave a one-pixel step at the ends
+  // (e.g. the bars of the menu glyph). Diagonals are shifted both ways.
+  const bool horizontal = y0 == y1;
+  const bool vertical = x0 == x1;
   for (int32_t o = -half; o < static_cast<int32_t>(thickness) - half; ++o) {
-    target.drawLine(toPx(x0 + o), toPx(y0), toPx(x1 + o), toPx(y1), color);
-    target.drawLine(toPx(x0), toPx(y0 + o), toPx(x1), toPx(y1 + o), color);
+    if (!horizontal) target.drawLine(toPx(x0 + o), toPx(y0), toPx(x1 + o), toPx(y1), color);
+    if (!vertical) target.drawLine(toPx(x0), toPx(y0 + o), toPx(x1), toPx(y1 + o), color);
   }
 }
 
