@@ -305,6 +305,12 @@ one rect relative to another rect it sits on top of or overlaps":  <a href="clas
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TextInputTarget.html">TextInputTarget</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TimeField.html">TimeField</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entry field for a time of day (24 hours), used with <a class="el" href="classtinymd_1_1TimeKeypad.html" title="Keypad for a TimeField: 1-9, &#39;:&#39;, 0 and backspace in a 3 x 4 grid, and Done over the full width below...">TimeKeypad</a>.  <a href="classtinymd_1_1TimeField.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TimeKeypad.html">TimeKeypad</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keypad for a <a class="el" href="classtinymd_1_1TimeField.html" title="Entry field for a time of day (24 hours), used with TimeKeypad.">TimeField</a>: 1-9, ':', 0 and backspace in a 3 x 4 grid, and Done over the full width below. Keys that would not give a valid time are disabled (drawn faded and ignored); Done only when the entry is a time or empty. It takes all touches inside its bounds. Hidden at first.  <a href="classtinymd_1_1TimeKeypad.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Tooltip.html">Tooltip</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Small floating label, shown briefly above an anchor widget.  <a href="classtinymd_1_1Tooltip.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -631,6 +637,11 @@ Functions</h2></td></tr>
 <tr class="separator:a358dcca1be5f5d59952385a01ac145e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aebdfc373e32c4bb0f638a4f38f6288bb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#aebdfc373e32c4bb0f638a4f38f6288bb">isTapGesture</a> (tinygpu::GestureType type)</td></tr>
 <tr class="separator:aebdfc373e32c4bb0f638a4f38f6288bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6fad23f8d0b0ff99da7c4da2a4c2a546"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a6fad23f8d0b0ff99da7c4da2a4c2a546">isSwipeGesture</a> (tinygpu::GestureType type)</td></tr>
+<tr class="memdesc:a6fad23f8d0b0ff99da7c4da2a4c2a546"><td class="mdescLeft">&#160;</td><td class="mdescRight">True for the swipes (left, right, up, down).  <br /></td></tr>
+<tr class="separator:a6fad23f8d0b0ff99da7c4da2a4c2a546"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af0621711192d60cd1c57e274813db7d6"><td class="memItemLeft" align="right" valign="top">tinygpu::Point&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#af0621711192d60cd1c57e274813db7d6">gestureHitPoint</a> (const tinygpu::GestureEvent &amp;event)</td></tr>
+<tr class="separator:af0621711192d60cd1c57e274813db7d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a093aee6a44a9dd8e62d9a68cb47a8fe8"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
 <tr class="memitem:a093aee6a44a9dd8e62d9a68cb47a8fe8"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a093aee6a44a9dd8e62d9a68cb47a8fe8">drawScrim</a> (tinygpu::ISurface&lt; RGB_T &gt; &amp;target)</td></tr>
 <tr class="separator:a093aee6a44a9dd8e62d9a68cb47a8fe8"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -3949,6 +3960,33 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="af0621711192d60cd1c57e274813db7d6" name="af0621711192d60cd1c57e274813db7d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0621711192d60cd1c57e274813db7d6">&#9670;&#160;</a></span>gestureHitPoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tinygpu::Point gestureHitPoint </td>
+          <td>(</td>
+          <td class="paramtype">const tinygpu::GestureEvent &amp;&#160;</td>
+          <td class="paramname"><em>event</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The point that decides which widget gets a discrete gesture: a swipe belongs to the widget it started on (like a drag; it often ends near or beyond an edge, outside that widget), anything else to its own point. </p>
+
+</div>
+</div>
 <a id="ab09860c0ad9cdb4afa978e2915b28893" name="ab09860c0ad9cdb4afa978e2915b28893"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab09860c0ad9cdb4afa978e2915b28893">&#9670;&#160;</a></span>greenColorScheme()</h2>
 
@@ -4014,6 +4052,34 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6fad23f8d0b0ff99da7c4da2a4c2a546" name="a6fad23f8d0b0ff99da7c4da2a4c2a546"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fad23f8d0b0ff99da7c4da2a4c2a546">&#9670;&#160;</a></span>isSwipeGesture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isSwipeGesture </td>
+          <td>(</td>
+          <td class="paramtype">tinygpu::GestureType&#160;</td>
+          <td class="paramname"><em>type</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True for the swipes (left, right, up, down). </p>
 
 </div>
 </div>

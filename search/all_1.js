@@ -1,7 +1,7 @@
 var searchData=
 [
   ['background_0',['background',['../classtinymd_1_1SettingRow.html#a6eec46b68c1bd0f6ec0651eb2b1d5eac',1,'tinymd::SettingRow::background()'],['../structtinymd_1_1ColorScheme.html#a7690340ac42325f26031932cc31b7c51',1,'tinymd::ColorScheme::background()']]],
-  ['backspace_1',['backspace',['../classtinymd_1_1TextField.html#a1be47686c1837fd353721bcbf5451d82',1,'tinymd::TextField::backspace()'],['../classtinymd_1_1TextArea.html#a1be47686c1837fd353721bcbf5451d82',1,'tinymd::TextArea::backspace()'],['../classtinymd_1_1SearchBar.html#a1be47686c1837fd353721bcbf5451d82',1,'tinymd::SearchBar::backspace()'],['../classtinymd_1_1TextInputTarget.html#af8f6ecead49fe5ddc439782ed65140ce',1,'tinymd::TextInputTarget::backspace()']]],
+  ['backspace_1',['backspace',['../classtinymd_1_1TimeField.html#aae14f26f524b8163e88dc1d54cae9697',1,'tinymd::TimeField::backspace()'],['../classtinymd_1_1TextField.html#a1be47686c1837fd353721bcbf5451d82',1,'tinymd::TextField::backspace()'],['../classtinymd_1_1TextArea.html#a1be47686c1837fd353721bcbf5451d82',1,'tinymd::TextArea::backspace()'],['../classtinymd_1_1SearchBar.html#a1be47686c1837fd353721bcbf5451d82',1,'tinymd::SearchBar::backspace()'],['../classtinymd_1_1TextInputTarget.html#af8f6ecead49fe5ddc439782ed65140ce',1,'tinymd::TextInputTarget::backspace()']]],
   ['badge_2',['Badge',['../classtinymd_1_1Badge.html#a9d24a8dcc0d7bdb1c9e5b8f5d3001986',1,'tinymd::Badge::Badge(Bounds bounds, const char *text=nullptr)'],['../classtinymd_1_1Badge.html#af3bfc71147d38996b0aa5d45363e0649',1,'tinymd::Badge::Badge()=default'],['../classtinymd_1_1Badge.html',1,'Badge&lt; RGB_T &gt;']]],
   ['badge_2eh_3',['Badge.h',['../Badge_8h.html',1,'']]],
   ['badgergb565_4',['BadgeRGB565',['../namespacetinymd.html#a5a16130c3a5b2b5d4ba2303729c6c3cf',1,'tinymd']]],
@@ -20,7 +20,7 @@ var searchData=
   ['bluedarktheme_17',['blueDarkTheme',['../namespacetinymd.html#a690f9f5bce244ef05dd3689fea5deea4',1,'tinymd']]],
   ['bluetheme_18',['blueTheme',['../namespacetinymd.html#a6155f26cc981eac4f6e3848c434180a2',1,'tinymd']]],
   ['bluetooth_19',['bluetooth',['../classtinymd_1_1StatusBar.html#a64998075f1245371dea5dc386d930e2a',1,'tinymd::StatusBar']]],
-  ['blur_20',['blur',['../classtinymd_1_1TextInputTarget.html#a4b91606a73b372c1ad32c35063a8daaa',1,'tinymd::TextInputTarget::blur()'],['../classtinymd_1_1SearchBar.html#a85c44bdde3c4f51956118745e6cc9ae6',1,'tinymd::SearchBar::blur()'],['../classtinymd_1_1TextArea.html#a85c44bdde3c4f51956118745e6cc9ae6',1,'tinymd::TextArea::blur()'],['../classtinymd_1_1TextField.html#a85c44bdde3c4f51956118745e6cc9ae6',1,'tinymd::TextField::blur()']]],
+  ['blur_20',['blur',['../classtinymd_1_1TextInputTarget.html#a4b91606a73b372c1ad32c35063a8daaa',1,'tinymd::TextInputTarget::blur()'],['../classtinymd_1_1SearchBar.html#a85c44bdde3c4f51956118745e6cc9ae6',1,'tinymd::SearchBar::blur()'],['../classtinymd_1_1TextArea.html#a85c44bdde3c4f51956118745e6cc9ae6',1,'tinymd::TextArea::blur()'],['../classtinymd_1_1TextField.html#a85c44bdde3c4f51956118745e6cc9ae6',1,'tinymd::TextField::blur()'],['../classtinymd_1_1TimeField.html#acc8959889dd9a8745620d0e7c4dab73b',1,'tinymd::TimeField::blur()']]],
   ['body_21',['body',['../structtinymd_1_1Typography.html#a3b6b426d5b750adc58e630c30936f63a',1,'tinymd::Typography']]],
   ['bottom_22',['bottom',['../structtinymd_1_1Bounds.html#a0835524d9c85e401489411931ed15cdd',1,'tinymd::Bounds']]],
   ['bottomcenter_23',['BottomCenter',['../namespacetinymd.html#a31212c0e97573d350c4420f8d1679c9fabf7d9c8ad2f89a37cf5378b5fec0b420',1,'tinymd']]],

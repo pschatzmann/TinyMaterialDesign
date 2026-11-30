@@ -10,6 +10,6 @@ var searchData=
   ['headline_7',['headline',['../structtinymd_1_1Typography.html#a9371bc02f6a09ee27ed8e58c7ea7be80',1,'tinymd::Typography']]],
   ['height_8',['height',['../classtinymd_1_1App.html#adc662cea5b05cd9852d5a4538586d662',1,'tinymd::App']]],
   ['heightfor_9',['heightFor',['../classtinymd_1_1TextBlock.html#a236b11ce1bf6d28dae582c3fbd40a49f',1,'tinymd::TextBlock']]],
-  ['hide_10',['hide',['../classtinymd_1_1Keyboard.html#ade42eb4da4eb77db85a8d1e4b92e7be4',1,'tinymd::Keyboard::hide()'],['../classtinymd_1_1Tooltip.html#ade42eb4da4eb77db85a8d1e4b92e7be4',1,'tinymd::Tooltip::hide()']]],
+  ['hide_10',['hide',['../classtinymd_1_1Keyboard.html#ade42eb4da4eb77db85a8d1e4b92e7be4',1,'tinymd::Keyboard::hide()'],['../classtinymd_1_1TimeKeypad.html#ade42eb4da4eb77db85a8d1e4b92e7be4',1,'tinymd::TimeKeypad::hide()'],['../classtinymd_1_1Tooltip.html#ade42eb4da4eb77db85a8d1e4b92e7be4',1,'tinymd::Tooltip::hide()']]],
   ['horizontal_11',['Horizontal',['../namespacetinymd.html#afc4dda8da450a9b4b4e13e3a546375b1ac1b5fa03ecdb95d4a45dd1c40b02527f',1,'tinymd']]]
 ];

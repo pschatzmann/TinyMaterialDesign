@@ -100,6 +100,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a209db6f1800a11219113bab5da02cea3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9f438812bf2bb65cec29cb12c86055e1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinymd_1_1Screen.html">Screen</a>&lt; RGB_T &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1App.html#a9f438812bf2bb65cec29cb12c86055e1">screen</a> ()</td></tr>
 <tr class="separator:a9f438812bf2bb65cec29cb12c86055e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16fb8ea9072d674864d25c9607c9960b"><td class="memItemLeft" align="right" valign="top">tinygpu::GestureDetector &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1App.html#a16fb8ea9072d674864d25c9607c9960b">gestures</a> ()</td></tr>
+<tr class="separator:a16fb8ea9072d674864d25c9607c9960b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad5243e9fa9df2b57da435c9c36ad241a"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structtinymd_1_1MaterialTheme.html">MaterialTheme</a>&lt; RGB_T &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1App.html#ad5243e9fa9df2b57da435c9c36ad241a">theme</a> () const</td></tr>
 <tr class="separator:ad5243e9fa9df2b57da435c9c36ad241a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af50a53f417bfe5db990ec57e93f91b7f"><td class="memItemLeft" align="right" valign="top">tinygpu::Surface&lt; RGB_T &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1App.html#af50a53f417bfe5db990ec57e93f91b7f">surface</a> ()</td></tr>
@@ -190,6 +192,32 @@ class tinymd::App&lt; RGB_T &gt;</div><p>Bundles the surface + display + gesture
 </div><div class="memdoc">
 <p>Starts the board, display, and surface, and wires gesture routing to the <a class="el" href="classtinymd_1_1Screen.html" title="Owns a set of widgets, draws them, and routes gesture events to whichever one should handle each even...">Screen</a> - call once from setup() (after Serial.begin(115200) - see the class comment), before or after registering widgets via <a class="el" href="classtinymd_1_1App.html#a9f438812bf2bb65cec29cb12c86055e1">screen()</a> (order between the two doesn't matter).</p>
 <p>If the full-screen framebuffer <code><a class="el" href="classtinymd_1_1App.html#af50a53f417bfe5db990ec57e93f91b7f">surface()</a></code> needs can't be allocated (see <a class="el" href="classtinymd_1_1Screen.html#a645e2f2ba01cb98d23dba58d6024e506">Screen::drawDirect()</a>'s doc comment - typically a classic ESP32 without PSRAM, where a contiguous block that size may not exist even with plenty of free heap overall), <code><a class="el" href="classtinymd_1_1App.html#ac5c54df7ed3b930268c8d7752c101725">update()</a></code> transparently falls back to drawDirect() instead: same widgets, same <a class="el" href="classtinymd_1_1App.html#a9f438812bf2bb65cec29cb12c86055e1">screen()</a> API, just a small reused per-widget buffer rather than one full-screen one. </p>
+
+</div>
+</div>
+<a id="a16fb8ea9072d674864d25c9607c9960b" name="a16fb8ea9072d674864d25c9607c9960b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16fb8ea9072d674864d25c9607c9960b">&#9670;&#160;</a></span>gestures()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">tinygpu::GestureDetector &amp; gestures </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The gesture detector of the touch input, e.g. to tune its thresholds (swipeMaxDurationMs, tapMaxMovePx, ...). </p>
 
 </div>
 </div>
