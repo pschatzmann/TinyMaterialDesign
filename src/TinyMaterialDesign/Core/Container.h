@@ -219,7 +219,8 @@ class Container : public Widget<RGB_T> {
       return true;
     }
 
-    Widget<RGB_T>* hit = hitTest(event.point.x, event.point.y);
+    const tinygpu::Point at = gestureHitPoint(event);
+    Widget<RGB_T>* hit = hitTest(at.x, at.y);
     if (hit != nullptr && hit->enabled) return dispatch(*hit, event);
     return false;
   }

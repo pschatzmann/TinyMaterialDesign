@@ -31,6 +31,7 @@
 #include "TinyMaterialDesign/Widgets/ProgressIndicator.h"
 #include "TinyMaterialDesign/Widgets/Card.h"
 #include "TinyMaterialDesign/Widgets/TextField.h"
+#include "TinyMaterialDesign/Widgets/TimeField.h"
 #include "TinyMaterialDesign/Widgets/TextArea.h"
 #include "TinyMaterialDesign/Widgets/Keyboard.h"
 #include "TinyMaterialDesign/Widgets/Label.h"

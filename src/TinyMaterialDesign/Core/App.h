@@ -189,6 +189,10 @@ class App {
   /// same as any other sketch's `screen`.
   Screen<RGB_T>& screen() { return screen_; }
 
+  /// The gesture detector of the touch input, e.g. to tune its thresholds
+  /// (swipeMaxDurationMs, tapMaxMovePx, ...).
+  tinygpu::GestureDetector& gestures() { return gestures_; }
+
   /// The theme in effect - see Screen::theme(). Handy for reading a color
   /// role directly (e.g. for a widget's own setColorOverride()) without
   /// keeping a separate MaterialTheme alongside `App`.

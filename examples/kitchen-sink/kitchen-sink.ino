@@ -226,13 +226,17 @@ Button<RGB565> dialogOk(Bounds(0, 0, 80, 36), "OK", ButtonVariant::kFilled);
 /// simulated battery (recharging below 20%). WiFi: see updateWifiIcon().
 void updateStatusBar() {
   static uint32_t lastMs = 0;
+  static bool started = false;
   static int level = 80;
   static bool charging = false;
-  if (millis() - lastMs < 5000) return;
+  if (started) {
+    if (millis() - lastMs < 5000) return;
+    if (level <= 20) charging = true;
+    if (level >= 100) charging = false;
+    level += charging ? 5 : -1;
+  }
+  started = true;  // the first call (from setup()) shows the start level
   lastMs = millis();
-  if (level <= 20) charging = true;
-  if (level >= 100) charging = false;
-  level += charging ? 5 : -1;
   statusBar.battery().setLevel(level);
   statusBar.battery().setCharging(charging);
 }

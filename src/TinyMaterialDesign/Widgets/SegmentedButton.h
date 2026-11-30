@@ -26,13 +26,28 @@ class SegmentedButton : public Widget<RGB_T> {
   std::function<void(uint32_t)> onChange;
 
   void addSegment(const char* label) { segments_.push_back(label); }
+
+  /// Colors of the selected segment (default: the primary color of the
+  /// theme with its text color).
+  void setSelectedColors(RGB_T background, RGB_T foreground) {
+    selectedBackground_ = background;
+    selectedForeground_ = foreground;
+    hasSelectedColors_ = true;
+  }
   void setMultiSelect(bool multiSelect) { multiSelect_ = multiSelect; }
 
   bool isSelected(int index) const { return (selectedMask_ & (1u << index)) != 0; }
   void setSelected(int index, bool selected) {
     if (index < 0 || index >= static_cast<int>(segments_.size())) return;
     if (!multiSelect_) {
-      selectedMask_ = selected ? (1u << index) : 0u;
+      // single select: selecting replaces the selection; deselecting only
+      // clears it if this is the selected segment (so a loop like
+      // setSelected(i, i == chosen) over all segments keeps the chosen one)
+      if (selected) {
+        selectedMask_ = 1u << index;
+      } else if (isSelected(index)) {
+        selectedMask_ = 0u;
+      }
       return;
     }
     if (selected) {
@@ -59,19 +74,24 @@ class SegmentedButton : public Widget<RGB_T> {
       const int32_t x = slot.x;
       const int32_t segmentWidth = slot.w;
       const bool selected = isSelected(i);
-      RGB_T background = selected ? this->theme().colors.secondaryContainer : this->theme().colors.surface;
-      RGB_T foreground =
-          selected ? this->theme().colors.onSecondaryContainer : this->theme().colors.onSurfaceVariant;
+      // the selected segment is filled with the primary color: clear at any width
+      const RGB_T selectedBackground = hasSelectedColors_ ? selectedBackground_ : this->theme().colors.primary;
+      const RGB_T selectedForeground = hasSelectedColors_ ? selectedForeground_ : this->theme().colors.onPrimary;
+      RGB_T background = selected ? selectedBackground : this->theme().colors.surface;
+      RGB_T foreground = selected ? selectedForeground : this->theme().colors.onSurfaceVariant;
       if (!this->enabled) {
         background = blend(background, this->theme().colors.surface, 0.5f);
         foreground = blend(foreground, this->theme().colors.surface, 0.5f);
       }
 
       if (selected) {
-        // Inset by 1px so the selected fill sits inside the shared outline
-        // rather than painting over it.
-        target.fillRect(toPx(x + 1), toPx(this->bounds.y + 1), toPx(segmentWidth - 1),
-                        toPx(this->bounds.h - 2), background);
+        // The fill has the pill shape of the whole bar, clipped to this
+        // segment: the end segments get the rounded ends of the outline.
+        // Inset by 1px so it sits inside the shared outline.
+        target.pushClipRect(toPx(x), toPx(this->bounds.y), toPx(segmentWidth), toPx(this->bounds.h));
+        target.fillRoundRect(toPx(this->bounds.x + 1), toPx(this->bounds.y + 1), toPx(this->bounds.w - 2),
+                             toPx(this->bounds.h - 2), radius, background);
+        target.popClipRect();
       }
       if (i > 0) {
         target.drawLine(toPx(x), toPx(this->bounds.y), toPx(x), toPx(this->bounds.bottom()), outline);
@@ -105,6 +125,8 @@ class SegmentedButton : public Widget<RGB_T> {
   std::vector<const char*> segments_;
   uint32_t selectedMask_ = 1u;  // segment 0 selected by default
   bool multiSelect_ = false;
+  bool hasSelectedColors_ = false;
+  RGB_T selectedBackground_, selectedForeground_;
 };
 
 using SegmentedButtonRGB565 = SegmentedButton<tinygpu::RGB565>;
