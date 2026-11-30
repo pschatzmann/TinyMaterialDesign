@@ -122,6 +122,12 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:af7cbb3d81522bae877803e5cc6da149a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a00274aa2bf66f72252dfc8ad90e97c60"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1AppBar.html#a00274aa2bf66f72252dfc8ad90e97c60">clearColorOverride</a> ()</td></tr>
 <tr class="separator:a00274aa2bf66f72252dfc8ad90e97c60"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6b120c2e18d63acd6c1e2a6cf603ce07"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1AppBar.html#a6b120c2e18d63acd6c1e2a6cf603ce07">setTopAligned</a> (bool topAligned, int32_t rowHeight=20, int32_t padding=0)</td></tr>
+<tr class="separator:a6b120c2e18d63acd6c1e2a6cf603ce07"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75b4353d8f4d5e8bc0bca331728b2185"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1AppBar.html#a75b4353d8f4d5e8bc0bca331728b2185">isTopAligned</a> () const</td></tr>
+<tr class="separator:a75b4353d8f4d5e8bc0bca331728b2185"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a486a709d3c897feb9a2d511734d139db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtinymd_1_1Bounds.html">Bounds</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1AppBar.html#a486a709d3c897feb9a2d511734d139db">contentRow</a> () const</td></tr>
+<tr class="separator:a486a709d3c897feb9a2d511734d139db"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7e3c9cad5f5888be1b0df870c7a6b55a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtinymd_1_1Bounds.html">Bounds</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1AppBar.html#a7e3c9cad5f5888be1b0df870c7a6b55a">leadingRect</a> () const</td></tr>
 <tr class="memdesc:a7e3c9cad5f5888be1b0df870c7a6b55a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Suggested square icon slot at the bar's left edge.  <br /></td></tr>
 <tr class="separator:a7e3c9cad5f5888be1b0df870c7a6b55a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -130,6 +136,10 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a2a2d93b357c00f31bf872e0203fddcee"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa9b29dcd644b6729d8be1b9edef7112c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1AppBar.html#aa9b29dcd644b6729d8be1b9edef7112c">draw</a> (tinygpu::ISurface&lt; RGB_T &gt; &amp;target) override</td></tr>
 <tr class="separator:aa9b29dcd644b6729d8be1b9edef7112c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37ea677efab8cb41051bcd3ad13d5312"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1AppBar.html#a37ea677efab8cb41051bcd3ad13d5312">setTouchMargin</a> (int32_t margin)</td></tr>
+<tr class="separator:a37ea677efab8cb41051bcd3ad13d5312"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af0b05a348f852c47b9b04dbfc6068d5b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtinymd_1_1Bounds.html">Bounds</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1AppBar.html#af0b05a348f852c47b9b04dbfc6068d5b">touchArea</a> (const <a class="el" href="classtinymd_1_1Widget.html">Widget</a>&lt; RGB_T &gt; &amp;icon) const</td></tr>
+<tr class="separator:af0b05a348f852c47b9b04dbfc6068d5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a27cc3a69c6b2408aa53101ddb953b9d0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1AppBar.html#a27cc3a69c6b2408aa53101ddb953b9d0">onGesture</a> (const tinygpu::GestureEvent &amp;event) override</td></tr>
 <tr class="memdesc:a27cc3a69c6b2408aa53101ddb953b9d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handles one gesture event. Returns true if this widget consumed it.  <br /></td></tr>
 <tr class="separator:a27cc3a69c6b2408aa53101ddb953b9d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -279,6 +289,32 @@ class tinymd::AppBar&lt; RGB_T &gt;</div><p>Top app bar: a title plus optional l
 
 </div>
 </div>
+<a id="a486a709d3c897feb9a2d511734d139db" name="a486a709d3c897feb9a2d511734d139db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a486a709d3c897feb9a2d511734d139db">&#9670;&#160;</a></span>contentRow()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtinymd_1_1Bounds.html">Bounds</a> contentRow </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The row holding the title and the icons: the whole bar inset by 4px (centered), or the top row set by <a class="el" href="classtinymd_1_1AppBar.html#a6b120c2e18d63acd6c1e2a6cf603ce07">setTopAligned()</a>. </p>
+
+</div>
+</div>
 <a id="aa9b29dcd644b6729d8be1b9edef7112c" name="aa9b29dcd644b6729d8be1b9edef7112c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa9b29dcd644b6729d8be1b9edef7112c">&#9670;&#160;</a></span>draw()</h2>
 
@@ -305,6 +341,31 @@ class tinymd::AppBar&lt; RGB_T &gt;</div><p>Top app bar: a title plus optional l
 <p>Renders the widget into <code>target</code> using colors/fonts/tokens from its own theme (see <a class="el" href="classtinymd_1_1Widget.html#ad5243e9fa9df2b57da435c9c36ad241a" title="Convenience accessor for draw() overrides - see theme_.">theme()</a>/setTheme()). </p>
 
 <p>Implements <a class="el" href="classtinymd_1_1Widget.html#aa4cde9b969d031e00e1a4161a75666b9">Widget&lt; RGB_T &gt;</a>.</p>
+
+</div>
+</div>
+<a id="a75b4353d8f4d5e8bc0bca331728b2185" name="a75b4353d8f4d5e8bc0bca331728b2185"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75b4353d8f4d5e8bc0bca331728b2185">&#9670;&#160;</a></span>isTopAligned()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isTopAligned </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -425,6 +486,103 @@ class tinymd::AppBar&lt; RGB_T &gt;</div><p>Top app bar: a title plus optional l
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6b120c2e18d63acd6c1e2a6cf603ce07" name="a6b120c2e18d63acd6c1e2a6cf603ce07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b120c2e18d63acd6c1e2a6cf603ce07">&#9670;&#160;</a></span>setTopAligned()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setTopAligned </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>topAligned</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int32_t&#160;</td>
+          <td class="paramname"><em>rowHeight</em> = <code>20</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int32_t&#160;</td>
+          <td class="paramname"><em>padding</em> = <code>0</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Places the title and the icon slots in a row of <code>rowHeight</code> pixels at the top of the bar (<code>padding</code> pixels below its top edge) instead of vertically centered; the rest of the bar's height stays empty below. Meant for a bar directly below a <a class="el" href="classtinymd_1_1StatusBar.html" title="Android-style system status bar for the very top of the screen.">StatusBar</a> of the same color: centered, the title would sit far below the status line. Call before <a class="el" href="classtinymd_1_1AppBar.html#a7e3c9cad5f5888be1b0df870c7a6b55a" title="Suggested square icon slot at the bar&#39;s left edge.">leadingRect()</a>/trailingRect(), which follow this row. setTopAligned(false) goes back to centered. </p>
+
+</div>
+</div>
+<a id="a37ea677efab8cb41051bcd3ad13d5312" name="a37ea677efab8cb41051bcd3ad13d5312"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37ea677efab8cb41051bcd3ad13d5312">&#9670;&#160;</a></span>setTouchMargin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setTouchMargin </td>
+          <td>(</td>
+          <td class="paramtype">int32_t&#160;</td>
+          <td class="paramname"><em>margin</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Extra pixels around the leading/trailing icon that still count as a tap on it (default 16) - see <a class="el" href="classtinymd_1_1AppBar.html#af0b05a348f852c47b9b04dbfc6068d5b">touchArea()</a>. </p>
+
+</div>
+</div>
+<a id="af0b05a348f852c47b9b04dbfc6068d5b" name="af0b05a348f852c47b9b04dbfc6068d5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0b05a348f852c47b9b04dbfc6068d5b">&#9670;&#160;</a></span>touchArea()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structtinymd_1_1Bounds.html">Bounds</a> touchArea </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classtinymd_1_1Widget.html">Widget</a>&lt; RGB_T &gt; &amp;&#160;</td>
+          <td class="paramname"><em>icon</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Where a tap reaches <code>icon</code> (leading or trailing): the whole height of the bar, from the bar's edge to <code>touchMargin</code> pixels past the icon - much easier to hit on a small touch screen than the icon itself. </p>
 
 </div>
 </div>

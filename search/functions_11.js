@@ -13,5 +13,6 @@ var searchData=
   ['topx_10',['toPx',['../namespacetinymd.html#a358dcca1be5f5d59952385a01ac145e2',1,'tinymd']]],
   ['totalheight_11',['totalHeight',['../classtinymd_1_1FlowLayout.html#ac6360731fa39f805db38b91b4837d775',1,'tinymd::FlowLayout::totalHeight()'],['../classtinymd_1_1GridLayout.html#aa899c1451618d5adc92b4082716af449',1,'tinymd::GridLayout::totalHeight()'],['../classtinymd_1_1TableLayout.html#ac6360731fa39f805db38b91b4837d775',1,'tinymd::TableLayout::totalHeight() const']]],
   ['totalwidth_12',['totalWidth',['../classtinymd_1_1TableLayout.html#a138735f6f9dcf2b6dac2ca49a87b473d',1,'tinymd::TableLayout']]],
-  ['trailingrect_13',['trailingRect',['../classtinymd_1_1AppBar.html#a2a2d93b357c00f31bf872e0203fddcee',1,'tinymd::AppBar']]]
+  ['toucharea_13',['touchArea',['../classtinymd_1_1AppBar.html#af0b05a348f852c47b9b04dbfc6068d5b',1,'tinymd::AppBar']]],
+  ['trailingrect_14',['trailingRect',['../classtinymd_1_1AppBar.html#a2a2d93b357c00f31bf872e0203fddcee',1,'tinymd::AppBar']]]
 ];

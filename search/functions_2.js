@@ -9,7 +9,7 @@ var searchData=
   ['centery_6',['centerY',['../structtinymd_1_1Bounds.html#a259bb3cd60819c53d0e56a96e18fde50',1,'tinymd::Bounds']]],
   ['checkbox_7',['Checkbox',['../classtinymd_1_1Checkbox.html#abf3c9d08a4242b7237ca755e5bca4829',1,'tinymd::Checkbox::Checkbox()=default'],['../classtinymd_1_1Checkbox.html#a1ddbfc315548c41c67b52612972dc390',1,'tinymd::Checkbox::Checkbox(Bounds bounds, bool checked=false)']]],
   ['checked_8',['checked',['../classtinymd_1_1Checkbox.html#a1556668de34d1d109e55a17fc990ef98',1,'tinymd::Checkbox']]],
-  ['child_9',['child',['../classtinymd_1_1Drawer.html#a4fbb5c1401c16f2c7a275cd3fa4de484',1,'tinymd::Drawer::child()'],['../classtinymd_1_1Menu.html#a4fbb5c1401c16f2c7a275cd3fa4de484',1,'tinymd::Menu::child()'],['../classtinymd_1_1BottomSheet.html#a4fbb5c1401c16f2c7a275cd3fa4de484',1,'tinymd::BottomSheet::child()'],['../classtinymd_1_1Widget.html#aa3b237d6ef0eb3ffc842eee133a6b803',1,'tinymd::Widget::child()'],['../classtinymd_1_1Container.html#a4fbb5c1401c16f2c7a275cd3fa4de484',1,'tinymd::Container::child(int index) override']]],
+  ['child_9',['child',['../classtinymd_1_1Menu.html#a4fbb5c1401c16f2c7a275cd3fa4de484',1,'tinymd::Menu::child()'],['../classtinymd_1_1Drawer.html#a4fbb5c1401c16f2c7a275cd3fa4de484',1,'tinymd::Drawer::child()'],['../classtinymd_1_1Widget.html#aa3b237d6ef0eb3ffc842eee133a6b803',1,'tinymd::Widget::child()'],['../classtinymd_1_1Container.html#a4fbb5c1401c16f2c7a275cd3fa4de484',1,'tinymd::Container::child()'],['../classtinymd_1_1BottomSheet.html#a4fbb5c1401c16f2c7a275cd3fa4de484',1,'tinymd::BottomSheet::child()']]],
   ['childcount_10',['childCount',['../classtinymd_1_1Container.html#ad64b5d56fb767404cb568062789f8ed8',1,'tinymd::Container::childCount()'],['../classtinymd_1_1Widget.html#acbd23255b7708e53472e3336988d27f8',1,'tinymd::Widget::childCount()'],['../classtinymd_1_1BottomSheet.html#ad64b5d56fb767404cb568062789f8ed8',1,'tinymd::BottomSheet::childCount()'],['../classtinymd_1_1Drawer.html#ad64b5d56fb767404cb568062789f8ed8',1,'tinymd::Drawer::childCount()'],['../classtinymd_1_1Menu.html#ad64b5d56fb767404cb568062789f8ed8',1,'tinymd::Menu::childCount()']]],
   ['childrencount_11',['childrenCount',['../classtinymd_1_1Container.html#a3b80ca3024c8675acc3fbc3122fd6280',1,'tinymd::Container']]],
   ['chip_12',['Chip',['../classtinymd_1_1Chip.html#a62da476bebfdfefeeb474bdf3f067ee5',1,'tinymd::Chip::Chip()=default'],['../classtinymd_1_1Chip.html#a658e7ab410ef74f8d802e59bfa99f57c',1,'tinymd::Chip::Chip(Bounds bounds, const char *label, bool selectable=false, bool selected=false)']]],
@@ -17,7 +17,7 @@ var searchData=
   ['clampscroll_14',['clampScroll',['../classtinymd_1_1Container.html#afe8ca6c6155d8cfe7f490e8a251836c2',1,'tinymd::Container']]],
   ['clearbackgroundcolor_15',['clearBackgroundColor',['../classtinymd_1_1ListItem.html#a4b1bb0a417134a89e191bdd63088be15',1,'tinymd::ListItem']]],
   ['clearchildren_16',['clearChildren',['../classtinymd_1_1Container.html#a091c6265950643e307d70411dab30bc7',1,'tinymd::Container']]],
-  ['clearcolor_17',['clearColor',['../classtinymd_1_1TextBlock.html#aa05d3acfbe4cd0a98f388abf0891834f',1,'tinymd::TextBlock::clearColor()'],['../classtinymd_1_1StatusIconItem.html#aa05d3acfbe4cd0a98f388abf0891834f',1,'tinymd::StatusIconItem::clearColor()']]],
+  ['clearcolor_17',['clearColor',['../classtinymd_1_1StatusIconItem.html#aa05d3acfbe4cd0a98f388abf0891834f',1,'tinymd::StatusIconItem::clearColor()'],['../classtinymd_1_1TextBlock.html#aa05d3acfbe4cd0a98f388abf0891834f',1,'tinymd::TextBlock::clearColor()']]],
   ['clearcoloroverride_18',['clearColorOverride',['../classtinymd_1_1AppBar.html#a00274aa2bf66f72252dfc8ad90e97c60',1,'tinymd::AppBar::clearColorOverride()'],['../classtinymd_1_1IconButton.html#a00274aa2bf66f72252dfc8ad90e97c60',1,'tinymd::IconButton::clearColorOverride()'],['../classtinymd_1_1StatusBar.html#a00274aa2bf66f72252dfc8ad90e97c60',1,'tinymd::StatusBar::clearColorOverride()']]],
   ['clearitems_19',['clearItems',['../classtinymd_1_1Menu.html#aa236b0d36b5d4f6a45c32b9d0e00f44b',1,'tinymd::Menu']]],
   ['clearoutlinecolor_20',['clearOutlineColor',['../classtinymd_1_1Card.html#a016f95eec05fbad3a14b33ed8102ee76',1,'tinymd::Card']]],
@@ -35,8 +35,9 @@ var searchData=
   ['container_32',['Container',['../classtinymd_1_1Container.html#a68394e5f499e61ad74ab750b362265ca',1,'tinymd::Container::Container()=default'],['../classtinymd_1_1Container.html#ac2b86ef70bc0b0ae4d071cdf28516ea6',1,'tinymd::Container::Container(Bounds containerBounds)']]],
   ['contains_33',['contains',['../structtinymd_1_1Bounds.html#ad8f11d4961c2024042dddc2274ea70c3',1,'tinymd::Bounds']]],
   ['contentheight_34',['contentHeight',['../classtinymd_1_1Container.html#a2211fcb06fe16653b8124e6095427d12',1,'tinymd::Container']]],
-  ['count_35',['count',['../classtinymd_1_1PageNavigator.html#a0e2c15c517007b91c37b2aa68bf2484a',1,'tinymd::PageNavigator']]],
-  ['current_36',['current',['../classtinymd_1_1PageNavigator.html#a1f8246fc92f025c4cc15b11e6b70aeeb',1,'tinymd::PageNavigator']]],
-  ['currentindex_37',['currentIndex',['../classtinymd_1_1Carousel.html#a47b78aa75abfea028a4db5d33778ac7d',1,'tinymd::Carousel']]],
-  ['currentpage_38',['currentPage',['../classtinymd_1_1PageNavigator.html#af1775aa708d4cf66e4e29eeb039d3982',1,'tinymd::PageNavigator']]]
+  ['contentrow_35',['contentRow',['../classtinymd_1_1AppBar.html#a486a709d3c897feb9a2d511734d139db',1,'tinymd::AppBar']]],
+  ['count_36',['count',['../classtinymd_1_1PageNavigator.html#a0e2c15c517007b91c37b2aa68bf2484a',1,'tinymd::PageNavigator']]],
+  ['current_37',['current',['../classtinymd_1_1PageNavigator.html#a1f8246fc92f025c4cc15b11e6b70aeeb',1,'tinymd::PageNavigator']]],
+  ['currentindex_38',['currentIndex',['../classtinymd_1_1Carousel.html#a47b78aa75abfea028a4db5d33778ac7d',1,'tinymd::Carousel']]],
+  ['currentpage_39',['currentPage',['../classtinymd_1_1PageNavigator.html#af1775aa708d4cf66e4e29eeb039d3982',1,'tinymd::PageNavigator']]]
 ];
