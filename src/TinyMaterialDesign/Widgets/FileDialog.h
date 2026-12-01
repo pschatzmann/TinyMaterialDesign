@@ -33,7 +33,9 @@ struct FileEntry {
  * list inside the frame. Folders come first, then the files whose extension is
  * in the filter (all files if the filter is empty). A row ".." goes to the
  * parent folder. Tapping a file calls onSelect(path); the application should
- * then dismiss the dialog.
+ * then dismiss the dialog. Tapping a folder shows it: the rows are rebuilt by
+ * the panel right after the tap (not inside the click handler of a row), so
+ * the application does not need to do anything for it.
  *
  * @code
  *   FileDialog<RGB565> dialog;
@@ -57,6 +59,10 @@ class FileDialog {
   /// The panel to show with Screen::presentDialog().
   Container<RGB_T>& panel() { return panel_; }
 
+  FileDialog() { panel_.owner = this; }
+  FileDialog(const FileDialog&) = delete;  // the panel points to its dialog
+  FileDialog& operator=(const FileDialog&) = delete;
+
   /// Sets the theme of the dialog (call before presenting it).
   void setTheme(const MaterialTheme<RGB_T>& theme) {
     theme_ = &theme;
@@ -75,10 +81,8 @@ class FileDialog {
 
   /// The folder shown now.
   const std::string& directory() const { return dir_; }
-  /// Shows a folder that was chosen by a tap. Call this from the application's
-  /// loop (or update), and invalidate the screen when it returns true: the rows
-  /// are rebuilt here, not inside the tap, because a row must not be destroyed
-  /// while its own click handler is running.
+  /// Shows a folder that was chosen by a tap, if the panel has not done so yet
+  /// (it does that itself after the tap: calling this is optional).
   /// Returns true if the folder changed (the screen then needs a redraw).
   bool poll() {
     if (!hasPending_) return false;
@@ -88,6 +92,23 @@ class FileDialog {
   }
 
  private:
+  /// The panel: shows a folder that a tap chose once the tap is handled (a
+  /// row must not be destroyed while its own click handler is running).
+  class Panel : public Container<RGB_T> {
+   public:
+    using Container<RGB_T>::Container;
+    FileDialog* owner = nullptr;
+    bool onGesture(const tinygpu::GestureEvent& event) override {
+      const bool handled = Container<RGB_T>::onGesture(event);
+      if (owner != nullptr) owner->poll();
+      return handled;
+    }
+    void draw(tinygpu::ISurface<RGB_T>& target) override {
+      if (owner != nullptr) owner->poll();  // e.g. a folder chosen with click() in a test
+      Container<RGB_T>::draw(target);
+    }
+  };
+
   static constexpr int32_t kRowHeight = 36;
   static constexpr int32_t kHeaderHeight = 64;
   static constexpr int32_t kFooterHeight = 52;
@@ -101,7 +122,8 @@ class FileDialog {
 
   /// The fixed part: frame, title, path and Cancel. The list is added inside it.
   void build() {
-    panel_ = Container<RGB_T>(bounds_);
+    panel_ = Panel(bounds_);
+    panel_.owner = this;
     if (theme_ != nullptr) panel_.setTheme(*theme_);
     background_ = Card<RGB_T>(bounds_);
     titleLabel_ = Label<RGB_T>(Bounds(bounds_.x + 12, bounds_.y + 8, bounds_.w - 24, 28), title_.c_str(),
@@ -239,7 +261,7 @@ class FileDialog {
   const MaterialTheme<RGB_T>* theme_ = nullptr;
   std::string pendingDir_;
   bool hasPending_ = false;
-  Container<RGB_T> panel_;
+  Panel panel_;
   Card<RGB_T> background_;
   Label<RGB_T> titleLabel_;
   Label<RGB_T> pathLabel_;

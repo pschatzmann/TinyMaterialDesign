@@ -499,7 +499,6 @@ void loop() {
   updateStatusBar();
   updateWifiIcon();
   if (wifiPage.visible && wifiPage.tick(now)) screen.invalidate();
-  if (fileDialog.poll()) screen.invalidate();  // folder changed
   gestures.update(*board.touch());
   screen.update(now);
   // Screen tracks whether anything actually changed (touch input, ripple/

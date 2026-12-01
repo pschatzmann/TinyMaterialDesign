@@ -62,6 +62,11 @@ class Container : public Widget<RGB_T> {
   Container() = default;
   explicit Container(Bounds containerBounds) { bounds = containerBounds; }
 
+  /// Called with the screen position of a long press anywhere in the
+  /// container (before its children see it, e.g. a context menu for the row
+  /// at that position). Return true if it was handled.
+  std::function<bool(int32_t x, int32_t y)> onLongPress;
+
   /// Registers `child` as content of this container. Not owned - see the
   /// class comment. `child` may itself be a Container. Ignored while a
   /// child provider is active - see setChildProvider().
@@ -211,6 +216,10 @@ class Container : public Widget<RGB_T> {
         scrollbarDragActive_ = false;
       }
       return handled;
+    }
+
+    if (event.type == GestureType::kLongPress && onLongPress && onLongPress(event.point.x, event.point.y)) {
+      return true;
     }
 
     // a tap on the scrollbar jumps to the touched position

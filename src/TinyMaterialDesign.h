@@ -21,6 +21,7 @@
 #include "TinyMaterialDesign/Theme/MaterialTheme.h"
 
 #include "TinyMaterialDesign/Draw/Icons.h"
+#include "TinyMaterialDesign/Draw/Text.h"
 
 #include "TinyMaterialDesign/Widgets/Button.h"
 #include "TinyMaterialDesign/Widgets/IconButton.h"
@@ -45,6 +46,7 @@
 #include "TinyMaterialDesign/Widgets/Drawer.h"
 #include "TinyMaterialDesign/Widgets/MediaCard.h"
 #include "TinyMaterialDesign/Widgets/Fab.h"
+#include "TinyMaterialDesign/Widgets/GestureArea.h"
 #include "TinyMaterialDesign/Widgets/Badge.h"
 #include "TinyMaterialDesign/Widgets/TabBar.h"
 #include "TinyMaterialDesign/Widgets/SegmentedButton.h"
