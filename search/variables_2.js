@@ -9,5 +9,6 @@ var searchData=
   ['color_5f_6',['color_',['../classtinymd_1_1StatusIconItem.html#a1df28b8b7f65289f0742877ed697c0d7',1,'tinymd::StatusIconItem']]],
   ['colors_7',['colors',['../structtinymd_1_1MaterialTheme.html#a9dc12af6e54f1b3e19326f7cc641e53d',1,'tinymd::MaterialTheme']]],
   ['connectms_8',['connectMs',['../classtinymd_1_1SimulatedWifi.html#aa43d9f7d5c9b09c61a8d74979278d46a',1,'tinymd::SimulatedWifi']]],
-  ['connecttimeoutms_9',['connectTimeoutMs',['../classtinymd_1_1Esp32Wifi.html#a097d873e3d7f5b631f4c9facbb4e3d4a',1,'tinymd::Esp32Wifi']]]
+  ['connecttimeoutms_9',['connectTimeoutMs',['../classtinymd_1_1Esp32Wifi.html#a097d873e3d7f5b631f4c9facbb4e3d4a',1,'tinymd::Esp32Wifi']]],
+  ['consumeall_10',['consumeAll',['../classtinymd_1_1GestureArea.html#abcd3b58fb7508ef2a143a88c3a0297ae',1,'tinymd::GestureArea']]]
 ];

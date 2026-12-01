@@ -11,5 +11,6 @@ var searchData=
   ['colorscheme_8',['ColorScheme',['../structtinymd_1_1ColorScheme.html',1,'tinymd']]],
   ['colorscheme_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_9',['ColorScheme&lt; TINYMD_DEFAULT_RGB_T &gt;',['../structtinymd_1_1ColorScheme.html',1,'tinymd']]],
   ['container_10',['Container',['../classtinymd_1_1Container.html',1,'tinymd']]],
-  ['container_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_11',['Container&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinymd_1_1Container.html',1,'tinymd']]]
+  ['container_3c_20rgb_5ft_20_3e_11',['Container&lt; RGB_T &gt;',['../classtinymd_1_1Container.html',1,'tinymd']]],
+  ['container_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_12',['Container&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinymd_1_1Container.html',1,'tinymd']]]
 ];

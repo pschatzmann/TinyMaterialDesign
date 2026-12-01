@@ -144,6 +144,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a66ebec5bbf65f734ea7b235fce8484d6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TextArea.html#a66ebec5bbf65f734ea7b235fce8484d6">handleEnter</a> () override</td></tr>
 <tr class="memdesc:a66ebec5bbf65f734ea7b235fce8484d6"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classtinymd_1_1TextInputTarget.html">TextInputTarget</a>: closes the keyboard, same as <a class="el" href="classtinymd_1_1TextField.html" title="Single-line text input box.">TextField</a> - see <a class="el" href="classtinymd_1_1TextArea.html#aeb4838e5df2b83d614ccc45a88ad6bd8">submit()</a>.  <br /></td></tr>
 <tr class="separator:a66ebec5bbf65f734ea7b235fce8484d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5c763678c44b799700279aad86256a38"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TextArea.html#a5c763678c44b799700279aad86256a38">setOutlined</a> (bool outlined)</td></tr>
+<tr class="separator:a5c763678c44b799700279aad86256a38"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a64feaeebe1e1f4ba35d230b9f60b1aeb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TextArea.html#a64feaeebe1e1f4ba35d230b9f60b1aeb">isOutlined</a> () const</td></tr>
+<tr class="separator:a64feaeebe1e1f4ba35d230b9f60b1aeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a05c8169121b3469215d111076843dc10"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TextArea.html#a05c8169121b3469215d111076843dc10">isDraggable</a> () const override</td></tr>
 <tr class="memdesc:a05c8169121b3469215d111076843dc10"><td class="mdescLeft">&#160;</td><td class="mdescRight">A drag over the box scrolls the text, so the box is draggable.  <br /></td></tr>
 <tr class="separator:a05c8169121b3469215d111076843dc10"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -517,6 +521,31 @@ class tinymd::TextArea&lt; RGB_T &gt;</div><p>Multi-line, word-wrapped text inpu
 
 </div>
 </div>
+<a id="a64feaeebe1e1f4ba35d230b9f60b1aeb" name="a64feaeebe1e1f4ba35d230b9f60b1aeb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64feaeebe1e1f4ba35d230b9f60b1aeb">&#9670;&#160;</a></span>isOutlined()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isOutlined </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a27cc3a69c6b2408aa53101ddb953b9d0" name="a27cc3a69c6b2408aa53101ddb953b9d0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a27cc3a69c6b2408aa53101ddb953b9d0">&#9670;&#160;</a></span>onGesture()</h2>
 
@@ -636,6 +665,33 @@ class tinymd::TextArea&lt; RGB_T &gt;</div><p>Multi-line, word-wrapped text inpu
 </div><div class="memdoc">
 
 <p>0 (the default) means unlimited. </p>
+
+</div>
+</div>
+<a id="a5c763678c44b799700279aad86256a38" name="a5c763678c44b799700279aad86256a38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c763678c44b799700279aad86256a38">&#9670;&#160;</a></span>setOutlined()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setOutlined </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>outlined</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Without the outline (and its rounded corners): the text fills the box like a page, e.g. for an editor. </p>
 
 </div>
 </div>

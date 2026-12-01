@@ -6,7 +6,7 @@ var searchData=
   ['fabrgb565_3',['FabRGB565',['../namespacetinymd.html#a6ddfdd72a4001f12ce03cda669c8371e',1,'tinymd']]],
   ['fabrgb666_4',['FabRGB666',['../namespacetinymd.html#acb88037f275038a6dcd7cea3c120205d',1,'tinymd']]],
   ['fabrgb888_5',['FabRGB888',['../namespacetinymd.html#a23fd1eb10d36d059ed878a4bdcd7d51b',1,'tinymd']]],
-  ['filedialog_6',['FileDialog',['../classtinymd_1_1FileDialog.html',1,'tinymd']]],
+  ['filedialog_6',['FileDialog',['../classtinymd_1_1FileDialog.html#ae6122523d58be5f73f27ef0bd78ec961',1,'tinymd::FileDialog::FileDialog()'],['../classtinymd_1_1FileDialog.html#a487d10d50a7a7852e705403bb46a89d4',1,'tinymd::FileDialog::FileDialog(const FileDialog &amp;)=delete'],['../classtinymd_1_1FileDialog.html',1,'FileDialog&lt; RGB_T &gt;']]],
   ['filedialog_2eh_7',['FileDialog.h',['../FileDialog_8h.html',1,'']]],
   ['fileentry_8',['FileEntry',['../structtinymd_1_1FileEntry.html',1,'tinymd']]],
   ['filltriangle_9',['fillTriangle',['../namespacetinymd.html#ae77419c9a67b559e4ba826a40f7a22c3',1,'tinymd']]],

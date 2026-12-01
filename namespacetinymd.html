@@ -156,6 +156,9 @@ sheet". Holds a list of items (typically <a class="el" href="classtinymd_1_1List
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1FlowLayout.html">FlowLayout</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes wrapping rects for items of varying width (chip/tag rows).  <a href="classtinymd_1_1FlowLayout.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1GestureArea.html">GestureArea</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An area that reports taps, horizontal swipes and long presses, e.g. a picture viewer (swipe to the next picture), a page of a book or a month of a calendar. It draws nothing itself: use it as a transparent layer, or derive from it and override <a class="el" href="classtinymd_1_1GestureArea.html#a44e2b0cb192185305b69de0909e6dc18">draw()</a> (and <a class="el" href="classtinymd_1_1GestureArea.html#a131c1ea7803b078e7e794279a79d26f6" title="A tap at the screen position p. Return true if it was handled.">tap()</a> etc. for the position).  <a href="classtinymd_1_1GestureArea.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1GridLayout.html">GridLayout</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Computes wrapped grid cell positions for a row of equal-size cards.  <a href="classtinymd_1_1GridLayout.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -716,6 +719,17 @@ Functions</h2></td></tr>
 <tr class="memitem:a38fdd32e8da99d893ebf8fd9d83890bf"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a38fdd32e8da99d893ebf8fd9d83890bf">drawLock</a> (tinygpu::ISurface&lt; RGB_T &gt; &amp;target, const <a class="el" href="structtinymd_1_1Bounds.html">Bounds</a> &amp;r, RGB_T color, uint8_t thickness=1)</td></tr>
 <tr class="memdesc:a38fdd32e8da99d893ebf8fd9d83890bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Padlock (e.g. a secured network).  <br /></td></tr>
 <tr class="separator:a38fdd32e8da99d893ebf8fd9d83890bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5063a56ac25e75a836062a78447c1284"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
+<tr class="memitem:a5063a56ac25e75a836062a78447c1284"><td class="memTemplItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a5063a56ac25e75a836062a78447c1284">textWidth</a> (tinygpu::IFont&lt; RGB_T &gt; &amp;font, const char *text)</td></tr>
+<tr class="memdesc:a5063a56ac25e75a836062a78447c1284"><td class="mdescLeft">&#160;</td><td class="mdescRight">Width of text in pixels.  <br /></td></tr>
+<tr class="separator:a5063a56ac25e75a836062a78447c1284"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3cd35ae68995f177491e4ba8e4dccd8a"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
+<tr class="memitem:a3cd35ae68995f177491e4ba8e4dccd8a"><td class="memTemplItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a3cd35ae68995f177491e4ba8e4dccd8a">textHeight</a> (tinygpu::IFont&lt; RGB_T &gt; &amp;font)</td></tr>
+<tr class="memdesc:a3cd35ae68995f177491e4ba8e4dccd8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Height of a line of the font in pixels.  <br /></td></tr>
+<tr class="separator:a3cd35ae68995f177491e4ba8e4dccd8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a055a1b4c919876074157b3f571f544c9"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
+<tr class="memitem:a055a1b4c919876074157b3f571f544c9"><td class="memTemplItemLeft" align="right" valign="top">std::string&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a055a1b4c919876074157b3f571f544c9">ellipsize</a> (tinygpu::IFont&lt; RGB_T &gt; &amp;font, const std::string &amp;text, int32_t maxWidth)</td></tr>
+<tr class="separator:a055a1b4c919876074157b3f571f544c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaf8678b75bcc0a0e07b4dfa481587472"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
 <tr class="memitem:aaf8678b75bcc0a0e07b4dfa481587472"><td class="memTemplItemLeft" align="right" valign="top">RGB_T&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#aaf8678b75bcc0a0e07b4dfa481587472">colorFromHex</a> (uint32_t hex)</td></tr>
 <tr class="separator:aaf8678b75bcc0a0e07b4dfa481587472"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -2596,7 +2610,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Minimal interface a <a class="el" href="classtinymd_1_1Keyboard.html" title="On-screen QWERTY keyboard that drives one text input at a time.">Keyboard</a> drives. </p>
-<p><a class="el" href="classtinymd_1_1TextField.html" title="Single-line text input box.">TextField</a> and <a class="el" href="classtinymd_1_1TextArea.html" title="Multi-line, word-wrapped text input box with scrolling.">TextArea</a> both implement this alongside Widget&lt;RGB_T&gt;, so a single <a class="el" href="classtinymd_1_1Keyboard.html" title="On-screen QWERTY keyboard that drives one text input at a time.">Keyboard</a> can serve either kind of field interchangeably via <a class="el" href="classtinymd_1_1Keyboard.html#a2ace5fe06c0a249ff376b456bb877c2d">Keyboard::manage()</a> - it only ever talks to its target through this interface, never caring which concrete widget it's driving.</p>
+<p><a class="el" href="classtinymd_1_1TextField.html" title="Single-line text input box.">TextField</a> and <a class="el" href="classtinymd_1_1TextArea.html" title="Multi-line, word-wrapped text input box with scrolling.">TextArea</a> both implement this alongside <a class="el" href="classtinymd_1_1Widget.html">Widget&lt;RGB_T&gt;</a>, so a single <a class="el" href="classtinymd_1_1Keyboard.html" title="On-screen QWERTY keyboard that drives one text input at a time.">Keyboard</a> can serve either kind of field interchangeably via <a class="el" href="classtinymd_1_1Keyboard.html#a2ace5fe06c0a249ff376b456bb877c2d">Keyboard::manage()</a> - it only ever talks to its target through this interface, never caring which concrete widget it's driving.</p>
 <p>Not templated on RGB_T: character insertion has nothing to do with pixel format, and keeping this interface non-generic is what lets <a class="el" href="classtinymd_1_1Keyboard.html" title="On-screen QWERTY keyboard that drives one text input at a time.">Keyboard</a> (which <em>is</em> templated on RGB_T, since it draws itself) hold a single <code>TextInputTarget*</code> regardless of the field's color type. What a text input expects: a <a class="el" href="classtinymd_1_1Keyboard.html" title="On-screen QWERTY keyboard that drives one text input at a time.">Keyboard</a> shows its numeric keypad for kNumber. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a5fc772c800c3d40d2b95564e8a839baba3c8cbd89acf49a4b20aded693e13ae86" name="a5fc772c800c3d40d2b95564e8a839baba3c8cbd89acf49a4b20aded693e13ae86"></a>kText&#160;</td><td class="fielddoc"></td></tr>
@@ -3788,6 +3802,49 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a055a1b4c919876074157b3f571f544c9" name="a055a1b4c919876074157b3f571f544c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a055a1b4c919876074157b3f571f544c9">&#9670;&#160;</a></span>ellipsize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string ellipsize </td>
+          <td>(</td>
+          <td class="paramtype">tinygpu::IFont&lt; RGB_T &gt; &amp;&#160;</td>
+          <td class="paramname"><em>font</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>text</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int32_t&#160;</td>
+          <td class="paramname"><em>maxWidth</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Shortens text with "..." so that it fits into maxWidth pixels (UTF-8 sequences are not cut). "" if not even "..." fits. </p>
+
+</div>
+</div>
 <a id="ae77419c9a67b559e4ba826a40f7a22c3" name="ae77419c9a67b559e4ba826a40f7a22c3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae77419c9a67b559e4ba826a40f7a22c3">&#9670;&#160;</a></span>fillTriangle()</h2>
 
@@ -4290,6 +4347,72 @@ work reliably" symptom this fixes. None of these widgets give a tap and a double
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3cd35ae68995f177491e4ba8e4dccd8a" name="a3cd35ae68995f177491e4ba8e4dccd8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3cd35ae68995f177491e4ba8e4dccd8a">&#9670;&#160;</a></span>textHeight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t textHeight </td>
+          <td>(</td>
+          <td class="paramtype">tinygpu::IFont&lt; RGB_T &gt; &amp;&#160;</td>
+          <td class="paramname"><em>font</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Height of a line of the font in pixels. </p>
+
+</div>
+</div>
+<a id="a5063a56ac25e75a836062a78447c1284" name="a5063a56ac25e75a836062a78447c1284"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5063a56ac25e75a836062a78447c1284">&#9670;&#160;</a></span>textWidth()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t textWidth </td>
+          <td>(</td>
+          <td class="paramtype">tinygpu::IFont&lt; RGB_T &gt; &amp;&#160;</td>
+          <td class="paramname"><em>font</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>text</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Width of text in pixels. </p>
 
 </div>
 </div>

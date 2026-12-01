@@ -1,0 +1,4 @@
+<map id="GestureArea&lt; RGB_T &gt;" name="GestureArea&lt; RGB_T &gt;">
+<area shape="rect" id="node1" title="An area that reports taps, horizontal swipes and long presses, e.g. a picture viewer (swipe to the ne..." alt="" coords="5,81,181,109"/>
+<area shape="rect" id="node2" href="$classtinymd_1_1Widget.html" title="Base class every TinyMaterialDesign widget derives from." alt="" coords="23,5,163,33"/>
+</map>
