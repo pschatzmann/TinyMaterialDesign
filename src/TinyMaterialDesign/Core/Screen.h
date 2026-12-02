@@ -384,6 +384,9 @@ class Screen : public Container<RGB_T> {
   /// True while a dialog (or menu, ...) is presented.
   bool hasDialog() const { return dialog_ != nullptr; }
   bool isDialogPresented() const { return dialog_ != nullptr; }
+  /// The presented dialog (or menu, ...), nullptr if none: e.g. to dismiss
+  /// one's own dialog only if it was not replaced by another one.
+  Widget<RGB_T>* presentedDialog() const { return dialog_; }
 
  private:
   /// True if screen-space `bounds` overlaps the viewport at all - see

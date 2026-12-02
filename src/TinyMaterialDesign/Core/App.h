@@ -140,6 +140,16 @@ class App {
   void update() {
     gestures_.update(*board_.touch());
     screen_.update(nowMillis());
+    // the board changed its size (e.g. a viewport that became full screen):
+    // the framebuffer follows it
+    if (!directRender_ && (surface_.width() != width() || surface_.height() != height())) {
+      surface_.resize(width(), height());
+      if (!surface_.begin()) {
+        directRender_ = true;
+        scratch_.begin();
+      }
+      screen_.invalidate();
+    }
     if (screen_.isDirty()) {
       if (directRender_) {
         screen_.drawDirect(board_.display(), scratch_, static_cast<int32_t>(width()),

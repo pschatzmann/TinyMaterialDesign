@@ -50,6 +50,12 @@ class TextField : public Widget<RGB_T>, public TextInputTarget {
     if (placeholder != nullptr) placeholder_ = placeholder;
   }
 
+  /// Changes the label above the field (nullptr: none).
+  void setLabel(const char* label) {
+    hasLabel_ = label != nullptr;
+    label_ = label != nullptr ? label : "";
+  }
+
   /// Fired when the field becomes focused (by tap, or by any other code
   /// calling focus()) - a Keyboard's manage() wires this to attach itself.
   std::function<void()> onFocus;

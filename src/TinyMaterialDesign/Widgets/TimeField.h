@@ -75,6 +75,9 @@ class TimeField : public Widget<RGB_T> {
   bool empty() const { return digits_.empty(); }
 
   /// Sets the time (shown as HH:MM).
+  /// Changes the label above the field ("" or nullptr: none).
+  void setLabel(const char* label) { label_ = label != nullptr ? label : ""; }
+
   void setTime(int hour, int minute) {
     char buf[8];
     snprintf(buf, sizeof(buf), "%02d:%02d", ((hour % 24) + 24) % 24, ((minute % 60) + 60) % 60);
@@ -189,7 +192,7 @@ class TimeField : public Widget<RGB_T> {
 
 /**
  * @brief Keypad for a TimeField: 1-9, ':', 0 and backspace in a 3 x 4 grid,
- * and Done over the full width below. Keys that would not give a valid time
+ * and Done over the full width below (optional: setDoneVisible()). Keys that would not give a valid time
  * are disabled (drawn faded and ignored); Done only when the entry is a time
  * or empty. It takes all touches inside its bounds. Hidden at first.
  */
@@ -213,18 +216,25 @@ class TimeKeypad : public Widget<RGB_T> {
   void setTarget(TimeField<RGB_T>& field) { target_ = &field; }
   void hide() { this->visible = false; }
 
+  /// Shows the Done row (default). Without it the grid fills the keypad (e.g.
+  /// when the app confirms elsewhere, like a check mark in its app bar).
+  void setDoneVisible(bool visible) { doneVisible_ = visible; }
+  bool isDoneVisible() const { return doneVisible_; }
+
   /// True if the key can be used now.
   bool keyEnabled(int key) const {
     if (target_ == nullptr) return false;
     if (key == kBackspace) return !target_->empty();
-    if (key == kDone) return target_->empty() || target_->isComplete();
+    if (key == kDone) return doneVisible_ && (target_->empty() || target_->isComplete());
     return target_->accepts(charOf(key));
   }
 
   /// The bounds of a key (Done: the row below the grid).
   Bounds keyBounds(int key) const {
     const int32_t gap = 4;
-    const int32_t w = (this->bounds.w - 4 * gap) / 3, h = (this->bounds.h - 6 * gap) / 5;
+    const int32_t rows = doneVisible_ ? 5 : 4;
+    const int32_t w = (this->bounds.w - 4 * gap) / 3, h = (this->bounds.h - (rows + 1) * gap) / rows;
+    if (key == kDone && !doneVisible_) return Bounds();
     if (key == kDone) return Bounds(this->bounds.x + gap, this->bounds.y + gap + 4 * (h + gap), this->bounds.w - 2 * gap, h);
     return Bounds(this->bounds.x + gap + (key % 3) * (w + gap), this->bounds.y + gap + (key / 3) * (h + gap), w, h);
   }
@@ -236,6 +246,7 @@ class TimeKeypad : public Widget<RGB_T> {
     tinygpu::IFont<RGB_T>& font = *t.typography.title;
     const int32_t lineH = static_cast<int32_t>(font.getHeight(1));
     for (int i = 0; i < kKeyCount; ++i) {
+      if (i == kDone && !doneVisible_) continue;
       const Bounds k = keyBounds(i);
       const bool on = keyEnabled(i);
       const RGB_T bg = i == kDone ? (on ? t.colors.primary : t.colors.surface) : t.colors.surface;
@@ -273,6 +284,7 @@ class TimeKeypad : public Widget<RGB_T> {
 
  private:
   TimeField<RGB_T>* target_ = nullptr;
+  bool doneVisible_ = true;
 
   static char charOf(int key) { return key == kZero ? '0' : key == kColon ? ':' : static_cast<char>('1' + key); }
   static const char* labelOf(int key) {

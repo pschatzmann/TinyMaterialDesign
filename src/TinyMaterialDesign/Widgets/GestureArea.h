@@ -42,6 +42,7 @@ class GestureArea : public Widget<RGB_T> {
     if (event.phase == tinygpu::GesturePhase::kEnded) {
       switch (event.type) {
         case GestureType::kTap:
+        case GestureType::kDoubleTap:  // the second of two quick taps: a tap as well
           if (tap(event.point)) return true;
           break;
         case GestureType::kSwipeLeft:
