@@ -1,6 +1,6 @@
 #pragma once
 // Desktop (SDL) builds only - on Arduino/ESP-IDF this header compiles to nothing.
-#if !defined(ARDUINO) && __has_include(<SDL.h>)
+#if __has_include(<SDL.h>)
 #include <SDL.h>
 
 #include <cstddef>
@@ -154,4 +154,4 @@ class DesktopKeyboardInput {
 
 }  // namespace tinymd
 
-#endif  // !defined(ARDUINO) && __has_include(<SDL.h>)
+#endif  // __has_include(<SDL.h>)
