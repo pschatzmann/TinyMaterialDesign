@@ -324,11 +324,17 @@ class Screen : public Container<RGB_T> {
       if (event.phase == GesturePhase::kBegan) {
         usingFixedWidget_ = false;
         activeFixedWidget_ = nullptr;
-        if (event.type != GestureType::kPan && event.type != GestureType::kScroll) {
-          Widget<RGB_T>* hit = hitTestFixed(event.startPoint.x, event.startPoint.y);
-          if (hit != nullptr) {
+        Widget<RGB_T>* hit = hitTestFixed(event.startPoint.x, event.startPoint.y);
+        if (hit != nullptr) {
+          if (event.type != GestureType::kPan && event.type != GestureType::kScroll) {
             usingFixedWidget_ = true;
             activeFixedWidget_ = hit;
+          } else if (hit->enabled && hit->onGesture(event)) {
+            // a fixed widget that scrolls itself (e.g. a panel with a list)
+            // keeps the pan/scroll; others leave it to the content
+            usingFixedWidget_ = true;
+            activeFixedWidget_ = hit;
+            return true;
           }
         }
       }
@@ -351,11 +357,13 @@ class Screen : public Container<RGB_T> {
 
     // Discrete gestures (tap/double-tap/long-press/swipe-*) always report
     // phase kEnded with no preceding kBegan, so they're hit-tested fresh
-    // at the event's own point. Fixed widgets are checked first since
+    // at the event's own point (a swipe at its start point, see
+    // gestureHitPoint()). Fixed widgets are checked first since
     // they're always drawn over scrollable ones (matches draw()); falling
     // through to Container::onGesture() covers this screen's own scrollable
     // content, including translating the point into content space.
-    Widget<RGB_T>* hit = hitTestFixed(event.point.x, event.point.y);
+    const tinygpu::Point at = gestureHitPoint(event);
+    Widget<RGB_T>* hit = hitTestFixed(at.x, at.y);
     if (hit != nullptr && hit->enabled) return hit->onGesture(event);
     return Container<RGB_T>::onGesture(event);
   }

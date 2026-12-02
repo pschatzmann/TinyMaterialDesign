@@ -160,6 +160,16 @@ class App {
   /// export then.
   /// Milliseconds since start: Arduino's millis(), or the emulated global millis() on the desktop.
   static uint32_t nowMillis() { return millis(); }
+  /// Milliseconds since start: Arduino's millis() (a real core or the
+  /// desktop Arduino-Emulator), or TinyGPU's own clock without any Arduino
+  /// core - the same choice TinyGPU/Emulation.h makes.
+  static uint32_t nowMillis() {
+#if defined(ARDUINO) || __has_include(<Arduino.h>)
+    return millis();
+#else
+    return tinygpu::millis();
+#endif
+  }
 
   bool saveScreenshot(Print& out) {
     if (directRender_) return false;
@@ -180,6 +190,10 @@ class App {
   /// Register widgets here - addWidget()/addFixedWidget()/presentDialog(),
   /// same as any other sketch's `screen`.
   Screen<RGB_T>& screen() { return screen_; }
+
+  /// The gesture detector of the touch input, e.g. to tune its thresholds
+  /// (swipeMaxDurationMs, tapMaxMovePx, ...).
+  tinygpu::GestureDetector& gestures() { return gestures_; }
 
   /// The theme in effect - see Screen::theme(). Handy for reading a color
   /// role directly (e.g. for a widget's own setColorOverride()) without

@@ -25,6 +25,19 @@ inline bool isTapGesture(tinygpu::GestureType type) {
   return type == tinygpu::GestureType::kTap || type == tinygpu::GestureType::kDoubleTap;
 }
 
+/// True for the swipes (left, right, up, down).
+inline bool isSwipeGesture(tinygpu::GestureType type) {
+  return type == tinygpu::GestureType::kSwipeLeft || type == tinygpu::GestureType::kSwipeRight ||
+         type == tinygpu::GestureType::kSwipeUp || type == tinygpu::GestureType::kSwipeDown;
+}
+
+/// The point that decides which widget gets a discrete gesture: a swipe
+/// belongs to the widget it started on (like a drag; it often ends near or
+/// beyond an edge, outside that widget), anything else to its own point.
+inline tinygpu::Point gestureHitPoint(const tinygpu::GestureEvent& event) {
+  return isSwipeGesture(event.type) ? event.startPoint : event.point;
+}
+
 /// Darkens every pixel already drawn across `target`'s full extent, in
 /// place - the modal scrim look shared by Dialog and Drawer. Reads each
 /// pixel back and blends it 35% toward black, rather than painting a

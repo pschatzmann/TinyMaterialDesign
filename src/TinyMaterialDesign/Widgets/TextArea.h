@@ -99,6 +99,11 @@ class TextArea : public Widget<RGB_T>, public TextInputTarget {
     return true;
   }
 
+  /// Without the outline (and its rounded corners): the text fills the box
+  /// like a page, e.g. for an editor.
+  void setOutlined(bool outlined) { outlined_ = outlined; }
+  bool isOutlined() const { return outlined_; }
+
   /// A drag over the box scrolls the text, so the box is draggable.
   bool isDraggable() const override { return true; }
 
@@ -117,10 +122,14 @@ class TextArea : public Widget<RGB_T>, public TextInputTarget {
 
     RGB_T borderColor = focused_ ? this->theme().colors.primary : this->theme().colors.outline;
     if (!this->enabled) borderColor = blend(borderColor, this->theme().colors.surface, 0.5f);
-    const size_t radius = toPx(this->theme().shape.small);
-    target.fillRoundRect(toPx(box.x), toPx(box.y), toPx(box.w), toPx(box.h), radius,
-                         this->theme().colors.surface);
-    target.drawRoundRect(toPx(box.x), toPx(box.y), toPx(box.w), toPx(box.h), radius, borderColor);
+    if (outlined_) {
+      const size_t radius = toPx(this->theme().shape.small);
+      target.fillRoundRect(toPx(box.x), toPx(box.y), toPx(box.w), toPx(box.h), radius,
+                           this->theme().colors.surface);
+      target.drawRoundRect(toPx(box.x), toPx(box.y), toPx(box.w), toPx(box.h), radius, borderColor);
+    } else {
+      target.fillRect(toPx(box.x), toPx(box.y), toPx(box.w), toPx(box.h), this->theme().colors.surface);
+    }
 
     const int32_t pad = 8;
     const bool showPlaceholder = text_.empty() && !focused_ && !placeholder_.empty();
@@ -197,6 +206,7 @@ class TextArea : public Widget<RGB_T>, public TextInputTarget {
   bool hasLabel_ = false;
   size_t maxLength_ = 0;
   bool focused_ = false;
+  bool outlined_ = true;
   bool cursorVisible_ = true;
   uint32_t lastBlinkMs_ = 0;
   bool hasColors_ = false;

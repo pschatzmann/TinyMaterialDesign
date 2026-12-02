@@ -21,6 +21,7 @@
 #include "TinyMaterialDesign/Theme/MaterialTheme.h"
 
 #include "TinyMaterialDesign/Draw/Icons.h"
+#include "TinyMaterialDesign/Draw/Text.h"
 
 #include "TinyMaterialDesign/Widgets/Button.h"
 #include "TinyMaterialDesign/Widgets/IconButton.h"
@@ -31,18 +32,21 @@
 #include "TinyMaterialDesign/Widgets/ProgressIndicator.h"
 #include "TinyMaterialDesign/Widgets/Card.h"
 #include "TinyMaterialDesign/Widgets/TextField.h"
+#include "TinyMaterialDesign/Widgets/TimeField.h"
 #include "TinyMaterialDesign/Widgets/TextArea.h"
 #include "TinyMaterialDesign/Widgets/Keyboard.h"
 #include "TinyMaterialDesign/Widgets/Label.h"
 #include "TinyMaterialDesign/Widgets/Divider.h"
 #include "TinyMaterialDesign/Widgets/Chip.h"
 #include "TinyMaterialDesign/Widgets/AppBar.h"
+#include "TinyMaterialDesign/Widgets/StatusBar.h"
 #include "TinyMaterialDesign/Widgets/Dialog.h"
 #include "TinyMaterialDesign/Widgets/FileDialog.h"
 #include "TinyMaterialDesign/Widgets/ListItem.h"
 #include "TinyMaterialDesign/Widgets/Drawer.h"
 #include "TinyMaterialDesign/Widgets/MediaCard.h"
 #include "TinyMaterialDesign/Widgets/Fab.h"
+#include "TinyMaterialDesign/Widgets/GestureArea.h"
 #include "TinyMaterialDesign/Widgets/Badge.h"
 #include "TinyMaterialDesign/Widgets/TabBar.h"
 #include "TinyMaterialDesign/Widgets/SegmentedButton.h"
@@ -60,7 +64,9 @@
 #include "TinyMaterialDesign/Widgets/StatTile.h"
 #include "TinyMaterialDesign/Widgets/SettingRows.h"
 #include "TinyMaterialDesign/Core/Page.h"
-#if defined(ARDUINO)  // WiFi needs the Arduino WiFi stack
+// WiFi needs Arduino's millis(): a real core or the desktop Arduino-Emulator
+// (which provides <Arduino.h> without defining ARDUINO) - see Emulation.h.
+#if defined(ARDUINO) || __has_include(<Arduino.h>)
 #include "TinyMaterialDesign/Wifi/WifiControl.h"
 #include "TinyMaterialDesign/Widgets/WifiLoginPage.h"
 #endif
