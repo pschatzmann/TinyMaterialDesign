@@ -17,9 +17,9 @@ using TINYMD_DEFAULT_RGB_T = tinygpu::RGB565;
 /// one: `App<RGB565> app(DefaultBoard);` is all it takes, on every
 /// platform. Swap in a different `LCDBoard` from
 /// `TinyGPU/Boards/LCDBoardsESP32.h` for other real hardware by
-/// constructing and using your own instead (see kitchen-sink.ino/
-/// esp32-radio.ino, which do this because they need more than one board
-/// type or extra wiring `App` doesn't cover).
+/// constructing and using your own instead (kitchen-sink.ino does this
+/// with its own ESP32/desktop board choice; esp32-radio.ino needs extra
+/// wiring `App` doesn't cover).
 inline tinygpu::LCDBoardGuitionESP32_LVGL_2_4Display DefaultBoard;
 #elif __has_include(<SDL.h>)
 /// See the `#ifdef ESP32` branch above - on desktop this is an

@@ -6,6 +6,7 @@
 #include "TinyGPU/Surface/Surface.h"
 #include "TinyMaterialDesignConfig.h"
 #include "TinyMaterialDesign/Core/Screen.h"
+#include "TinyMaterialDesign/Core/DesktopKeyboardInput.h"
 #include "TinyMaterialDesign/Theme/MaterialTheme.h"
 
 #include <stdio.h>
@@ -118,6 +119,10 @@ class App {
   void begin() {
     board_.begin();
     display_.begin();
+#if !defined(ARDUINO) && __has_include(<SDL.h>)
+    // Desktop: the SDL window now exists, so start taking the computer keyboard.
+    keyboardInput_.begin();
+#endif
     directRender_ = !surface_.begin();
     if (directRender_) {
 #if defined(ARDUINO)
@@ -139,6 +144,10 @@ class App {
   /// Screen::isDirty().
   void update() {
     gestures_.update(*board_.touch());
+#if !defined(ARDUINO) && __has_include(<SDL.h>)
+    // Physical keys (desktop) go to the active Keyboard's focused field.
+    if (keyboardInput_.update()) screen_.invalidate();
+#endif
     screen_.update(nowMillis());
     // the board changed its size (e.g. a viewport that became full screen):
     // the framebuffer follows it
@@ -161,13 +170,6 @@ class App {
     }
   }
 
-  /// Writes the current screen content as an uncompressed 24-bit BMP image
-  /// to `out` - anything that is a `Print`: a `File` on an SD card or
-  /// LittleFS, a network client, Serial, or on the desktop a file stream.
-  /// Pending changes are drawn (and written to the display) first, so the
-  /// image always matches what is on screen. Returns false while
-  /// usesDirectRender() is true - there is no full-screen framebuffer to
-  /// export then.
   /// Milliseconds since start: Arduino's millis() (a real core or the
   /// desktop Arduino-Emulator), or TinyGPU's own clock without any Arduino
   /// core - the same choice TinyGPU/Emulation.h makes.
@@ -179,6 +181,13 @@ class App {
 #endif
   }
 
+  /// Writes the current screen content as an uncompressed 24-bit BMP image
+  /// to `out` - anything that is a `Print`: a `File` on an SD card or
+  /// LittleFS, a network client, Serial, or on the desktop a file stream.
+  /// Pending changes are drawn (and written to the display) first, so the
+  /// image always matches what is on screen. Returns false while
+  /// usesDirectRender() is true - there is no full-screen framebuffer to
+  /// export then.
   bool saveScreenshot(Print& out) {
     if (directRender_) return false;
     if (screen_.isDirty()) {
@@ -235,6 +244,9 @@ class App {
   tinygpu::DeviceOutput<RGB_T> display_;
   tinygpu::GestureDetector gestures_;
   Screen<RGB_T> screen_;
+#if !defined(ARDUINO) && __has_include(<SDL.h>)
+  DesktopKeyboardInput keyboardInput_;
+#endif
   bool directRender_ = false;
 };
 

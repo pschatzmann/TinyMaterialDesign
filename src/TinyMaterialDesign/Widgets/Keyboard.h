@@ -5,6 +5,7 @@
 #include "TinyGPU/Color/RGB565.h"
 #include "TinyGPU/Color/RGB666.h"
 #include "TinyGPU/Color/RGB888.h"
+#include "TinyMaterialDesign/Core/KeyboardInputSink.h"
 #include "TinyMaterialDesign/Core/TextInputTarget.h"
 #include "TinyMaterialDesign/Core/Widget.h"
 
@@ -41,12 +42,15 @@ namespace tinymd {
  * this a two-layer keyboard rather than a deeper multi-page one.
  */
 template <typename RGB_T = TINYMD_DEFAULT_RGB_T>
-class Keyboard : public Widget<RGB_T> {
+class Keyboard : public Widget<RGB_T>, public KeyboardInputSink {
  public:
   Keyboard() = default;
   explicit Keyboard(Bounds bounds) {
     this->bounds = bounds;
     this->visible = false;
+  }
+  ~Keyboard() override {
+    if (activeKeyboardInputSink() == this) activeKeyboardInputSink() = nullptr;
   }
 
   /// Wires `field` so tapping it shows this keyboard targeted at it. `Field`
@@ -64,6 +68,8 @@ class Keyboard : public Widget<RGB_T> {
         mode_ = Mode::kLetters;
       }
       this->visible = true;
+      // Physical keys (desktop builds) go to the keyboard the user is typing on.
+      activeKeyboardInputSink() = this;
     };
   }
 
@@ -110,6 +116,35 @@ class Keyboard : public Widget<RGB_T> {
     });
     if (hit == nullptr) return true;  // swallow the tap either way
     handleKey(*hit);
+    return true;
+  }
+
+  /// Physical-keyboard input (KeyboardInputSink), fed by App on desktop
+  /// builds. Each call acts only while the keyboard is shown and has a
+  /// target, and returns whether it did. typeChar() inserts `c` as typed:
+  /// Shift is not applied, since the operating system has already done it.
+  bool typeChar(char c) override {
+    if (!this->visible || target_ == nullptr) return false;
+    target_->insertChar(c);
+    return true;
+  }
+  /// Deletes the character before the cursor of the target.
+  bool typeBackspace() override {
+    if (!this->visible || target_ == nullptr) return false;
+    target_->backspace();
+    return true;
+  }
+  /// Inserts a literal newline, like the on-screen Enter key.
+  bool typeNewline() override {
+    if (!this->visible || target_ == nullptr) return false;
+    target_->insertChar('\n');
+    return true;
+  }
+  /// Like the on-screen Done key: finishes editing and hides the keyboard
+  /// when the target agrees.
+  bool typeDone() override {
+    if (!this->visible) return false;
+    if (target_ == nullptr || target_->handleEnter()) this->visible = false;
     return true;
   }
 

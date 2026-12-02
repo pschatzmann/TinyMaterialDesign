@@ -50,12 +50,11 @@ LCDBoardGuitionESP32_LVGL_2_4Display board;
 #else
 LCDBoardDesktopSDL board(kWidth, kHeight);
 #endif
-Surface<RGB565> surface(kWidth, kHeight, FontRGB565);
-DeviceOutput<RGB565> display(board.display());
-
-GestureDetector gestures;
 MaterialTheme<RGB565> theme = defaultTheme<RGB565>();
-Screen<RGB565> screen(theme);
+// App owns the surface, display, touch gestures and Screen; `screen` is a
+// shorthand for its Screen so the widget setup below reads as before.
+App<RGB565> app(board, theme);
+Screen<RGB565>& screen = app.screen();
 
 // --- Status bar: date/time on the left; Bluetooth, WiFi and battery on
 // the right, plus a notification bell (see StatusBar.h). The clock stays
@@ -310,9 +309,7 @@ void updateWifiIcon() {
 
 void setup() {
   Serial.begin(115200);
-  board.begin();
-  display.begin();
-  surface.begin();
+  app.begin();
 
   darkSwitch.onChange = [](bool) { applyScheme(); };
   for (int i = 0; i < kSchemeCount; ++i) {
@@ -489,9 +486,6 @@ void setup() {
   // regardless of scroll position, instead of scrolling away with it.
   screen.addFixedWidget(snackbar);
   screen.addFixedWidget(keyboard);
-
-  gestures.onGesture = [](GestureEvent& event) { screen.handleGesture(event); };
-  gestures.isDraggable = [](int16_t x, int16_t y) { return screen.isDraggableAt(x, y); };
 }
 
 void loop() {
@@ -499,14 +493,6 @@ void loop() {
   updateStatusBar();
   updateWifiIcon();
   if (wifiPage.visible && wifiPage.tick(now)) screen.invalidate();
-  gestures.update(*board.touch());
-  screen.update(now);
-  // Screen tracks whether anything actually changed (touch input, ripple/
-  // cursor-blink/progress animation) - see Screen::isDirty() - so an idle
-  // frame skips both the full-screen redraw and the full-framebuffer
-  // display write.
-  if (screen.isDirty()) {
-    screen.draw(surface);
-    display.writeData(surface);
-  }
+  // Touch input, animations and the redraw (only when something changed).
+  app.update();
 }
