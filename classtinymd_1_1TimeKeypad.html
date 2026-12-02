@@ -81,7 +81,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Keypad for a <a class="el" href="classtinymd_1_1TimeField.html" title="Entry field for a time of day (24 hours), used with TimeKeypad.">TimeField</a>: 1-9, ':', 0 and backspace in a 3 x 4 grid, and Done over the full width below. Keys that would not give a valid time are disabled (drawn faded and ignored); Done only when the entry is a time or empty. It takes all touches inside its bounds. Hidden at first.  
+<p>Keypad for a <a class="el" href="classtinymd_1_1TimeField.html" title="Entry field for a time of day (24 hours), used with TimeKeypad.">TimeField</a>: 1-9, ':', 0 and backspace in a 3 x 4 grid, and Done over the full width below (optional: <a class="el" href="classtinymd_1_1TimeKeypad.html#af056d8d82fbdec80ebaf09400a89d223">setDoneVisible()</a>). Keys that would not give a valid time are disabled (drawn faded and ignored); Done only when the entry is a time or empty. It takes all touches inside its bounds. Hidden at first.  
  <a href="classtinymd_1_1TimeKeypad.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="TimeField_8h_source.html">TimeField.h</a>&gt;</code></p>
@@ -120,6 +120,10 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:adc21ddb5c107150591dfd4c3f938fce0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ade42eb4da4eb77db85a8d1e4b92e7be4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TimeKeypad.html#ade42eb4da4eb77db85a8d1e4b92e7be4">hide</a> ()</td></tr>
 <tr class="separator:ade42eb4da4eb77db85a8d1e4b92e7be4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af056d8d82fbdec80ebaf09400a89d223"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TimeKeypad.html#af056d8d82fbdec80ebaf09400a89d223">setDoneVisible</a> (bool <a class="el" href="classtinymd_1_1Widget.html#aa54a57ae048476d840caf6d4d2c47aa3">visible</a>)</td></tr>
+<tr class="separator:af056d8d82fbdec80ebaf09400a89d223"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6e0b9edb9fa684d1f841d53f8dea327"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TimeKeypad.html#af6e0b9edb9fa684d1f841d53f8dea327">isDoneVisible</a> () const</td></tr>
+<tr class="separator:af6e0b9edb9fa684d1f841d53f8dea327"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa1e13c99be2f93f65dac61e23d742cfd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TimeKeypad.html#aa1e13c99be2f93f65dac61e23d742cfd">keyEnabled</a> (int key) const</td></tr>
 <tr class="memdesc:aa1e13c99be2f93f65dac61e23d742cfd"><td class="mdescLeft">&#160;</td><td class="mdescRight">True if the key can be used now.  <br /></td></tr>
 <tr class="separator:aa1e13c99be2f93f65dac61e23d742cfd"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -195,7 +199,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename RGB_T = TINYMD_DEFAULT_RGB_T&gt;<br />
-class tinymd::TimeKeypad&lt; RGB_T &gt;</div><p>Keypad for a <a class="el" href="classtinymd_1_1TimeField.html" title="Entry field for a time of day (24 hours), used with TimeKeypad.">TimeField</a>: 1-9, ':', 0 and backspace in a 3 x 4 grid, and Done over the full width below. Keys that would not give a valid time are disabled (drawn faded and ignored); Done only when the entry is a time or empty. It takes all touches inside its bounds. Hidden at first. </p>
+class tinymd::TimeKeypad&lt; RGB_T &gt;</div><p>Keypad for a <a class="el" href="classtinymd_1_1TimeField.html" title="Entry field for a time of day (24 hours), used with TimeKeypad.">TimeField</a>: 1-9, ':', 0 and backspace in a 3 x 4 grid, and Done over the full width below (optional: <a class="el" href="classtinymd_1_1TimeKeypad.html#af056d8d82fbdec80ebaf09400a89d223">setDoneVisible()</a>). Keys that would not give a valid time are disabled (drawn faded and ignored); Done only when the entry is a time or empty. It takes all touches inside its bounds. Hidden at first. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ac48e421e3b3eb8ea29d0aae8e84f306f" name="ac48e421e3b3eb8ea29d0aae8e84f306f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac48e421e3b3eb8ea29d0aae8e84f306f">&#9670;&#160;</a></span>TimeKeypad() <span class="overload">[1/2]</span></h2>
@@ -292,6 +296,31 @@ class tinymd::TimeKeypad&lt; RGB_T &gt;</div><p>Keypad for a <a class="el" href=
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af6e0b9edb9fa684d1f841d53f8dea327" name="af6e0b9edb9fa684d1f841d53f8dea327"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6e0b9edb9fa684d1f841d53f8dea327">&#9670;&#160;</a></span>isDoneVisible()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool isDoneVisible </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
   </td>
@@ -414,6 +443,33 @@ class tinymd::TimeKeypad&lt; RGB_T &gt;</div><p>Keypad for a <a class="el" href=
 </div><div class="memdoc">
 
 <p>Presses a key (as a tap on it); disabled keys do nothing. </p>
+
+</div>
+</div>
+<a id="af056d8d82fbdec80ebaf09400a89d223" name="af056d8d82fbdec80ebaf09400a89d223"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af056d8d82fbdec80ebaf09400a89d223">&#9670;&#160;</a></span>setDoneVisible()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setDoneVisible </td>
+          <td>(</td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>visible</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Shows the Done row (default). Without it the grid fills the keypad (e.g. when the app confirms elsewhere, like a check mark in its app bar). </p>
 
 </div>
 </div>

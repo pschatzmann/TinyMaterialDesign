@@ -156,6 +156,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a62b786686dd9af77e54792dc861c76ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ade9ededeba0945882fd7ecac29cbd9f0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Screen.html#ade9ededeba0945882fd7ecac29cbd9f0">isDialogPresented</a> () const</td></tr>
 <tr class="separator:ade9ededeba0945882fd7ecac29cbd9f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aef50d1febc047e244f202520cb7fbab8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinymd_1_1Widget.html">Widget</a>&lt; RGB_T &gt; *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Screen.html#aef50d1febc047e244f202520cb7fbab8">presentedDialog</a> () const</td></tr>
+<tr class="separator:aef50d1febc047e244f202520cb7fbab8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classtinymd_1_1Container"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classtinymd_1_1Container')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classtinymd_1_1Container.html">Container&lt; RGB_T &gt;</a></td></tr>
 <tr class="memitem:a68394e5f499e61ad74ab750b362265ca inherit pub_methods_classtinymd_1_1Container"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Container.html#a68394e5f499e61ad74ab750b362265ca">Container</a> ()=default</td></tr>
 <tr class="separator:a68394e5f499e61ad74ab750b362265ca inherit pub_methods_classtinymd_1_1Container"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -746,6 +748,32 @@ class tinymd::Screen&lt; RGB_T &gt;</div><p>Owns a set of widgets, draws them, a
 </table>
 </div><div class="memdoc">
 <p>Shows <code>dialog</code> modally: it receives every gesture and is drawn on top until <a class="el" href="classtinymd_1_1Screen.html#a3bd0375dc3b7c5f6def0ea4ddc5fc87c">dismissDialog()</a> is called (typically from one of the dialog's own action-button callbacks). </p>
+
+</div>
+</div>
+<a id="aef50d1febc047e244f202520cb7fbab8" name="aef50d1febc047e244f202520cb7fbab8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef50d1febc047e244f202520cb7fbab8">&#9670;&#160;</a></span>presentedDialog()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinymd_1_1Widget.html">Widget</a>&lt; RGB_T &gt; * presentedDialog </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The presented dialog (or menu, ...), nullptr if none: e.g. to dismiss one's own dialog only if it was not replaced by another one. </p>
 
 </div>
 </div>

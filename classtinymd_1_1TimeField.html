@@ -129,8 +129,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:ac8bb3912a3ce86b15842e79d0b421204"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a644718bb2fb240de962dc3c9a1fdf0dc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TimeField.html#a644718bb2fb240de962dc3c9a1fdf0dc">empty</a> () const</td></tr>
 <tr class="separator:a644718bb2fb240de962dc3c9a1fdf0dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a215cee23ec0da9386f44a7108d8c5b57"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TimeField.html#a215cee23ec0da9386f44a7108d8c5b57">setLabel</a> (const char *label)</td></tr>
+<tr class="separator:a215cee23ec0da9386f44a7108d8c5b57"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0fd56e7f242d1d27ae38a72e358b84a6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TimeField.html#a0fd56e7f242d1d27ae38a72e358b84a6">setTime</a> (int hour, int minute)</td></tr>
-<tr class="memdesc:a0fd56e7f242d1d27ae38a72e358b84a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the time (shown as HH:MM).  <br /></td></tr>
 <tr class="separator:a0fd56e7f242d1d27ae38a72e358b84a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a98cad965d034fdd2d2c85f35a45e71a7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TimeField.html#a98cad965d034fdd2d2c85f35a45e71a7">time</a> (int &amp;hour, int &amp;minute) const</td></tr>
 <tr class="separator:a98cad965d034fdd2d2c85f35a45e71a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -641,6 +642,33 @@ class tinymd::TimeField&lt; RGB_T &gt;</div><p>Entry field for a time of day (24
 
 </div>
 </div>
+<a id="a215cee23ec0da9386f44a7108d8c5b57" name="a215cee23ec0da9386f44a7108d8c5b57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a215cee23ec0da9386f44a7108d8c5b57">&#9670;&#160;</a></span>setLabel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setLabel </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>label</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Sets the time (shown as HH:MM). Changes the label above the field ("" or nullptr: none). </p>
+
+</div>
+</div>
 <a id="a0fd56e7f242d1d27ae38a72e358b84a6" name="a0fd56e7f242d1d27ae38a72e358b84a6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0fd56e7f242d1d27ae38a72e358b84a6">&#9670;&#160;</a></span>setTime()</h2>
 
@@ -674,8 +702,6 @@ class tinymd::TimeField&lt; RGB_T &gt;</div><p>Entry field for a time of day (24
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Sets the time (shown as HH:MM). </p>
 
 </div>
 </div>
