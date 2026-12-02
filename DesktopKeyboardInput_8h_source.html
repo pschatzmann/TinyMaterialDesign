@@ -78,7 +78,7 @@ $(function() {
 <div class="contents">
 <a href="DesktopKeyboardInput_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#</span><span class="preprocessor">pragma</span> <span class="preprocessor">once</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">// Desktop (SDL) builds only - on Arduino/ESP-IDF this header compiles to nothing.</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#</span><span class="preprocessor">if</span> <span class="preprocessor">!</span><span class="preprocessor">defined</span><span class="preprocessor">(</span><span class="preprocessor">ARDUINO</span><span class="preprocessor">)</span> <span class="preprocessor">&amp;&amp;</span> __has_include<span class="preprocessor">(</span><span class="preprocessor">&lt;</span><span class="preprocessor">SDL</span><span class="preprocessor">.</span><span class="preprocessor">h</span><span class="preprocessor">&gt;</span><span class="preprocessor">)</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#</span><span class="preprocessor">if</span> __has_include<span class="preprocessor">(</span><span class="preprocessor">&lt;</span><span class="preprocessor">SDL</span><span class="preprocessor">.</span><span class="preprocessor">h</span><span class="preprocessor">&gt;</span><span class="preprocessor">)</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#</span><span class="preprocessor">include</span> <span class="preprocessor">&lt;</span><span class="preprocessor">SDL</span><span class="preprocessor">.</span><span class="preprocessor">h</span><span class="preprocessor">&gt;</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#</span><span class="preprocessor">include</span> <span class="preprocessor">&lt;</span><span class="preprocessor">cstddef</span><span class="preprocessor">&gt;</span></div>
@@ -232,7 +232,7 @@ $(function() {
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
 <div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>}  <span class="comment">// namespace tinymd</span></div>
 <div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span> </div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span><span class="preprocessor">#</span><span class="preprocessor">endif</span>  <span class="comment">// !defined(ARDUINO) &amp;&amp; __has_include(&lt;SDL.h&gt;)</span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span><span class="preprocessor">#</span><span class="preprocessor">endif</span>  <span class="comment">// __has_include(&lt;SDL.h&gt;)</span></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
