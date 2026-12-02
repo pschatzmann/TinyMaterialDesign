@@ -6,5 +6,5 @@ var searchData=
   ['next_3',['next',['../classtinymd_1_1FlowLayout.html#a2d1134e50a839b357a63ff30c4635e21',1,'tinymd::FlowLayout']]],
   ['normalized_4',['normalized',['../classtinymd_1_1TimeField.html#af669e16b1f9abb3d8a08d8dc33b2085e',1,'tinymd::TimeField']]],
   ['normalizenetworks_5',['normalizeNetworks',['../namespacetinymd.html#ac5db126f0295f9efab664c41d98528d8',1,'tinymd']]],
-  ['nowmillis_6',['nowMillis',['../classtinymd_1_1App.html#a8dba8d07c804de34bc001668f0be37dc',1,'tinymd::App::nowMillis()'],['../classtinymd_1_1App.html#a8dba8d07c804de34bc001668f0be37dc',1,'tinymd::App::nowMillis()']]]
+  ['nowmillis_6',['nowMillis',['../classtinymd_1_1App.html#a8dba8d07c804de34bc001668f0be37dc',1,'tinymd::App']]]
 ];

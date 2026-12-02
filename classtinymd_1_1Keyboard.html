@@ -90,8 +90,9 @@ Inheritance diagram for Keyboard&lt; RGB_T &gt;:</div>
 <div class="dyncontent">
 <div class="center"><img src="classtinymd_1_1Keyboard__inherit__graph.png" border="0" usemap="#aKeyboard_3_01RGB__T_01_4_inherit__map" alt="Inheritance graph"/></div>
 <map name="aKeyboard_3_01RGB__T_01_4_inherit__map" id="aKeyboard_3_01RGB__T_01_4_inherit__map">
-<area shape="rect" title="On&#45;screen QWERTY keyboard that drives one text input at a time." alt="" coords="5,81,161,109"/>
-<area shape="rect" href="classtinymd_1_1Widget.html" title="Base class every TinyMaterialDesign widget derives from." alt="" coords="13,5,153,33"/>
+<area shape="rect" title="On&#45;screen QWERTY keyboard that drives one text input at a time." alt="" coords="80,81,236,109"/>
+<area shape="rect" href="classtinymd_1_1Widget.html" title="Base class every TinyMaterialDesign widget derives from." alt="" coords="5,5,146,33"/>
+<area shape="rect" href="classtinymd_1_1KeyboardInputSink.html" title="Receives physical key presses (desktop builds). Implemented by Keyboard. Not templated on RGB_T,..." alt="" coords="169,5,312,33"/>
 </map>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <div class="dynheader">
@@ -99,13 +100,14 @@ Collaboration diagram for Keyboard&lt; RGB_T &gt;:</div>
 <div class="dyncontent">
 <div class="center"><img src="classtinymd_1_1Keyboard__coll__graph.png" border="0" usemap="#aKeyboard_3_01RGB__T_01_4_coll__map" alt="Collaboration graph"/></div>
 <map name="aKeyboard_3_01RGB__T_01_4_coll__map" id="aKeyboard_3_01RGB__T_01_4_coll__map">
-<area shape="rect" title="On&#45;screen QWERTY keyboard that drives one text input at a time." alt="" coords="67,302,222,329"/>
+<area shape="rect" title="On&#45;screen QWERTY keyboard that drives one text input at a time." alt="" coords="150,302,305,329"/>
 <area shape="rect" href="classtinymd_1_1Widget.html" title="Base class every TinyMaterialDesign widget derives from." alt="" coords="74,225,215,252"/>
 <area shape="rect" href="structtinymd_1_1Bounds.html" title="Axis&#45;aligned pixel rectangle used for widget bounds and hit&#45;testing." alt="" coords="70,124,139,151"/>
 <area shape="rect" href="structtinymd_1_1MaterialTheme.html" title=" " alt="" coords="163,115,350,160"/>
 <area shape="rect" href="structtinymd_1_1ColorScheme.html" title=" " alt="" coords="5,5,180,50"/>
 <area shape="rect" href="structtinymd_1_1ShapeTokens.html" title="Material 3 shape&#45;scale corner radii, in pixels." alt="" coords="204,14,309,42"/>
 <area shape="rect" href="structtinymd_1_1Typography.html" title=" " alt="" coords="334,5,497,50"/>
+<area shape="rect" href="classtinymd_1_1KeyboardInputSink.html" title="Receives physical key presses (desktop builds). Implemented by Keyboard. Not templated on RGB_T,..." alt="" coords="238,225,382,252"/>
 </map>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -115,6 +117,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a99dbf5d394d3491551f251121dd9de86"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a92ec962ffc071be307673129e4ce73cc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Keyboard.html#a92ec962ffc071be307673129e4ce73cc">Keyboard</a> (<a class="el" href="structtinymd_1_1Bounds.html">Bounds</a> <a class="el" href="classtinymd_1_1Widget.html#a024318f4225ee6bedb20b7f865205d34">bounds</a>)</td></tr>
 <tr class="separator:a92ec962ffc071be307673129e4ce73cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed79dc7f4199213d1eab01b0b95df6a2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Keyboard.html#aed79dc7f4199213d1eab01b0b95df6a2">~Keyboard</a> () override</td></tr>
+<tr class="separator:aed79dc7f4199213d1eab01b0b95df6a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2ace5fe06c0a249ff376b456bb877c2d"><td class="memTemplParams" colspan="2">template&lt;typename Field &gt; </td></tr>
 <tr class="memitem:a2ace5fe06c0a249ff376b456bb877c2d"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Keyboard.html#a2ace5fe06c0a249ff376b456bb877c2d">manage</a> (Field &amp;field)</td></tr>
 <tr class="separator:a2ace5fe06c0a249ff376b456bb877c2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -125,6 +129,16 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a27cc3a69c6b2408aa53101ddb953b9d0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Keyboard.html#a27cc3a69c6b2408aa53101ddb953b9d0">onGesture</a> (const tinygpu::GestureEvent &amp;event) override</td></tr>
 <tr class="memdesc:a27cc3a69c6b2408aa53101ddb953b9d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handles one gesture event. Returns true if this widget consumed it.  <br /></td></tr>
 <tr class="separator:a27cc3a69c6b2408aa53101ddb953b9d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c429aa96d886c1478ea0d22982a1f1d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Keyboard.html#a6c429aa96d886c1478ea0d22982a1f1d">typeChar</a> (char c) override</td></tr>
+<tr class="separator:a6c429aa96d886c1478ea0d22982a1f1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a74585e27241e3149d6aa3790648a66e4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Keyboard.html#a74585e27241e3149d6aa3790648a66e4">typeBackspace</a> () override</td></tr>
+<tr class="memdesc:a74585e27241e3149d6aa3790648a66e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deletes the character before the cursor of the target.  <br /></td></tr>
+<tr class="separator:a74585e27241e3149d6aa3790648a66e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa442d48d3a770306ba17363253619d9d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Keyboard.html#aa442d48d3a770306ba17363253619d9d">typeNewline</a> () override</td></tr>
+<tr class="memdesc:aa442d48d3a770306ba17363253619d9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserts a literal newline, like the on-screen Enter key.  <br /></td></tr>
+<tr class="separator:aa442d48d3a770306ba17363253619d9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6cf73f017518a09a9baf5db365324763"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Keyboard.html#a6cf73f017518a09a9baf5db365324763">typeDone</a> () override</td></tr>
+<tr class="separator:a6cf73f017518a09a9baf5db365324763"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classtinymd_1_1Widget"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classtinymd_1_1Widget')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classtinymd_1_1Widget.html">Widget&lt; RGB_T &gt;</a></td></tr>
 <tr class="memitem:afa742ded5fc44c04c46fc3f0139e31da inherit pub_methods_classtinymd_1_1Widget"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Widget.html#afa742ded5fc44c04c46fc3f0139e31da">~Widget</a> ()=default</td></tr>
 <tr class="separator:afa742ded5fc44c04c46fc3f0139e31da inherit pub_methods_classtinymd_1_1Widget"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -152,6 +166,17 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ac8f7adb49b91d04a161dd7f9671a4e08 inherit pub_methods_classtinymd_1_1Widget"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Widget.html#ac8f7adb49b91d04a161dd7f9671a4e08">isContainer</a> () const</td></tr>
 <tr class="memdesc:ac8f7adb49b91d04a161dd7f9671a4e08 inherit pub_methods_classtinymd_1_1Widget"><td class="mdescLeft">&#160;</td><td class="mdescRight">Provides true if the widget is a container.  <br /></td></tr>
 <tr class="separator:ac8f7adb49b91d04a161dd7f9671a4e08 inherit pub_methods_classtinymd_1_1Widget"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classtinymd_1_1KeyboardInputSink"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classtinymd_1_1KeyboardInputSink')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classtinymd_1_1KeyboardInputSink.html">KeyboardInputSink</a></td></tr>
+<tr class="memitem:a0fca1fc1489586f38230de3e4424edfd inherit pub_methods_classtinymd_1_1KeyboardInputSink"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1KeyboardInputSink.html#a0fca1fc1489586f38230de3e4424edfd">~KeyboardInputSink</a> ()=default</td></tr>
+<tr class="separator:a0fca1fc1489586f38230de3e4424edfd inherit pub_methods_classtinymd_1_1KeyboardInputSink"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad323bc0639c0a22d7ec5fe6248fbcada inherit pub_methods_classtinymd_1_1KeyboardInputSink"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1KeyboardInputSink.html#ad323bc0639c0a22d7ec5fe6248fbcada">typeChar</a> (char c)=0</td></tr>
+<tr class="separator:ad323bc0639c0a22d7ec5fe6248fbcada inherit pub_methods_classtinymd_1_1KeyboardInputSink"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10f51dd7d028e4d2f7f956da0b32456a inherit pub_methods_classtinymd_1_1KeyboardInputSink"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1KeyboardInputSink.html#a10f51dd7d028e4d2f7f956da0b32456a">typeBackspace</a> ()=0</td></tr>
+<tr class="separator:a10f51dd7d028e4d2f7f956da0b32456a inherit pub_methods_classtinymd_1_1KeyboardInputSink"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5163a79a745331331d248870d5420fce inherit pub_methods_classtinymd_1_1KeyboardInputSink"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1KeyboardInputSink.html#a5163a79a745331331d248870d5420fce">typeNewline</a> ()=0</td></tr>
+<tr class="separator:a5163a79a745331331d248870d5420fce inherit pub_methods_classtinymd_1_1KeyboardInputSink"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0f5eb6155d71c22fb1343c793cb46dc inherit pub_methods_classtinymd_1_1KeyboardInputSink"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1KeyboardInputSink.html#ae0f5eb6155d71c22fb1343c793cb46dc">typeDone</a> ()=0</td></tr>
+<tr class="separator:ae0f5eb6155d71c22fb1343c793cb46dc inherit pub_methods_classtinymd_1_1KeyboardInputSink"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -231,6 +256,31 @@ symbols page (no further "more symbols" page) - a deliberate cut to keep this a 
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aed79dc7f4199213d1eab01b0b95df6a2" name="aed79dc7f4199213d1eab01b0b95df6a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed79dc7f4199213d1eab01b0b95df6a2">&#9670;&#160;</a></span>~Keyboard()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">~<a class="el" href="classtinymd_1_1Keyboard.html">Keyboard</a> </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -346,6 +396,121 @@ symbols page (no further "more symbols" page) - a deliberate cut to keep this a 
 <p>Handles one gesture event. Returns true if this widget consumed it. </p>
 
 <p>Reimplemented from <a class="el" href="classtinymd_1_1Widget.html#a53dc8b33ce1b4df20b203c8e3af42a4d">Widget&lt; RGB_T &gt;</a>.</p>
+
+</div>
+</div>
+<a id="a74585e27241e3149d6aa3790648a66e4" name="a74585e27241e3149d6aa3790648a66e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74585e27241e3149d6aa3790648a66e4">&#9670;&#160;</a></span>typeBackspace()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool typeBackspace </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Deletes the character before the cursor of the target. </p>
+
+<p>Implements <a class="el" href="classtinymd_1_1KeyboardInputSink.html#a10f51dd7d028e4d2f7f956da0b32456a">KeyboardInputSink</a>.</p>
+
+</div>
+</div>
+<a id="a6c429aa96d886c1478ea0d22982a1f1d" name="a6c429aa96d886c1478ea0d22982a1f1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c429aa96d886c1478ea0d22982a1f1d">&#9670;&#160;</a></span>typeChar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool typeChar </td>
+          <td>(</td>
+          <td class="paramtype">char&#160;</td>
+          <td class="paramname"><em>c</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Physical-keyboard input (<a class="el" href="classtinymd_1_1KeyboardInputSink.html" title="Receives physical key presses (desktop builds). Implemented by Keyboard. Not templated on RGB_T,...">KeyboardInputSink</a>), fed by <a class="el" href="classtinymd_1_1App.html" title="Bundles the surface + display + gesture routing + Screen boilerplate that every single-widget example...">App</a> on desktop builds. Each call acts only while the keyboard is shown and has a target, and returns whether it did. <a class="el" href="classtinymd_1_1Keyboard.html#a6c429aa96d886c1478ea0d22982a1f1d">typeChar()</a> inserts <code>c</code> as typed: Shift is not applied, since the operating system has already done it. </p>
+
+<p>Implements <a class="el" href="classtinymd_1_1KeyboardInputSink.html#ad323bc0639c0a22d7ec5fe6248fbcada">KeyboardInputSink</a>.</p>
+
+</div>
+</div>
+<a id="a6cf73f017518a09a9baf5db365324763" name="a6cf73f017518a09a9baf5db365324763"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cf73f017518a09a9baf5db365324763">&#9670;&#160;</a></span>typeDone()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool typeDone </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Like the on-screen Done key: finishes editing and hides the keyboard when the target agrees. </p>
+
+<p>Implements <a class="el" href="classtinymd_1_1KeyboardInputSink.html#ae0f5eb6155d71c22fb1343c793cb46dc">KeyboardInputSink</a>.</p>
+
+</div>
+</div>
+<a id="aa442d48d3a770306ba17363253619d9d" name="aa442d48d3a770306ba17363253619d9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa442d48d3a770306ba17363253619d9d">&#9670;&#160;</a></span>typeNewline()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool typeNewline </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Inserts a literal newline, like the on-screen Enter key. </p>
+
+<p>Implements <a class="el" href="classtinymd_1_1KeyboardInputSink.html#a5163a79a745331331d248870d5420fce">KeyboardInputSink</a>.</p>
 
 </div>
 </div>

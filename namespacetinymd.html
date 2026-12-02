@@ -168,6 +168,9 @@ sheet". Holds a list of items (typically <a class="el" href="classtinymd_1_1List
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Keyboard.html">Keyboard</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">On-screen QWERTY keyboard that drives one text input at a time.  <a href="classtinymd_1_1Keyboard.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1KeyboardInputSink.html">KeyboardInputSink</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives physical key presses (desktop builds). Implemented by <a class="el" href="classtinymd_1_1Keyboard.html" title="On-screen QWERTY keyboard that drives one text input at a time.">Keyboard</a>. Not templated on RGB_T, so <a class="el" href="classtinymd_1_1App.html" title="Bundles the surface + display + gesture routing + Screen boilerplate that every single-widget example...">App</a> can hold a single pointer to whichever keyboard is active.  <a href="classtinymd_1_1KeyboardInputSink.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1KeyValueRow.html">KeyValueRow</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Key on the left, value on the right (label font).  <a href="classtinymd_1_1KeyValueRow.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -638,6 +641,8 @@ Enumerations</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:a358dcca1be5f5d59952385a01ac145e2"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a358dcca1be5f5d59952385a01ac145e2">toPx</a> (int32_t v)</td></tr>
 <tr class="separator:a358dcca1be5f5d59952385a01ac145e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a88a29f521c0d2e346910590a59ce90f3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classtinymd_1_1KeyboardInputSink.html">KeyboardInputSink</a> *&amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a88a29f521c0d2e346910590a59ce90f3">activeKeyboardInputSink</a> ()</td></tr>
+<tr class="separator:a88a29f521c0d2e346910590a59ce90f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aebdfc373e32c4bb0f638a4f38f6288bb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#aebdfc373e32c4bb0f638a4f38f6288bb">isTapGesture</a> (tinygpu::GestureType type)</td></tr>
 <tr class="separator:aebdfc373e32c4bb0f638a4f38f6288bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6fad23f8d0b0ff99da7c4da2a4c2a546"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a6fad23f8d0b0ff99da7c4da2a4c2a546">isSwipeGesture</a> (tinygpu::GestureType type)</td></tr>
@@ -2700,6 +2705,32 @@ Functions</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
+<a id="a88a29f521c0d2e346910590a59ce90f3" name="a88a29f521c0d2e346910590a59ce90f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88a29f521c0d2e346910590a59ce90f3">&#9670;&#160;</a></span>activeKeyboardInputSink()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classtinymd_1_1KeyboardInputSink.html">KeyboardInputSink</a> *&amp; activeKeyboardInputSink </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The keyboard that physical keys go to: the one most recently shown for a text field (set by <a class="el" href="classtinymd_1_1Keyboard.html#a2ace5fe06c0a249ff376b456bb877c2d">Keyboard::manage()</a>). nullptr when none is. </p>
+
+</div>
+</div>
 <a id="a24d08b78f23d5ff159fd9b48e3dfdce0" name="a24d08b78f23d5ff159fd9b48e3dfdce0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a24d08b78f23d5ff159fd9b48e3dfdce0">&#9670;&#160;</a></span>blend()</h2>
 

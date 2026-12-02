@@ -1,0 +1,5 @@
+<map id="KeyboardInputSink" name="KeyboardInputSink">
+<area shape="rect" id="node1" title="Receives physical key presses (desktop builds). Implemented by Keyboard. Not templated on RGB_T,..." alt="" coords="144,5,288,33"/>
+<area shape="rect" id="node2" href="$classtinymd_1_1Keyboard.html" title=" " alt="" coords="5,81,219,126"/>
+<area shape="rect" id="node3" href="$classtinymd_1_1Keyboard.html" title="On&#45;screen QWERTY keyboard that drives one text input at a time." alt="" coords="242,90,398,117"/>
+</map>
