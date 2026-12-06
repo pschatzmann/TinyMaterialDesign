@@ -6,6 +6,6 @@ var searchData=
   ['hasdialog_3',['hasDialog',['../classtinymd_1_1Screen.html#a62b786686dd9af77e54792dc861c76ec',1,'tinymd::Screen']]],
   ['haserror_4',['hasError',['../classtinymd_1_1TextField.html#a81dd125e253592aaef5fea33dfc50c42',1,'tinymd::TextField']]],
   ['height_5',['height',['../classtinymd_1_1App.html#adc662cea5b05cd9852d5a4538586d662',1,'tinymd::App']]],
-  ['heightfor_6',['heightFor',['../classtinymd_1_1TextBlock.html#a236b11ce1bf6d28dae582c3fbd40a49f',1,'tinymd::TextBlock']]],
+  ['heightfor_6',['heightFor',['../classtinymd_1_1Bubble.html#a236b11ce1bf6d28dae582c3fbd40a49f',1,'tinymd::Bubble::heightFor()'],['../classtinymd_1_1TextBlock.html#a236b11ce1bf6d28dae582c3fbd40a49f',1,'tinymd::TextBlock::heightFor()']]],
   ['hide_7',['hide',['../classtinymd_1_1Keyboard.html#ade42eb4da4eb77db85a8d1e4b92e7be4',1,'tinymd::Keyboard::hide()'],['../classtinymd_1_1TimeKeypad.html#ade42eb4da4eb77db85a8d1e4b92e7be4',1,'tinymd::TimeKeypad::hide()'],['../classtinymd_1_1Tooltip.html#ade42eb4da4eb77db85a8d1e4b92e7be4',1,'tinymd::Tooltip::hide()']]]
 ];

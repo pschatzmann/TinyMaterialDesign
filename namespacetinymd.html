@@ -102,6 +102,12 @@ sheet". Holds a list of items (typically <a class="el" href="classtinymd_1_1List
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtinymd_1_1Bounds.html">Bounds</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Axis-aligned pixel rectangle used for widget bounds and hit-testing.  <a href="structtinymd_1_1Bounds.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Bubble.html">Bubble</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Text in a rounded bubble on one side of the widget, with an optional caption under it - e.g. the messages of a conversation ("Delivered" under a sent one), hints, or a step of a dialog.  <a href="classtinymd_1_1Bubble.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1BubbleView.html">BubbleView</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bubbles stacked from the bottom (the newest at the bottom edge), e.g. a conversation; scrolled with the finger (drag or swipe) and cut at the edges of the view.  <a href="classtinymd_1_1BubbleView.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Button.html">Button</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Material Design button: Filled / Tonal / Outlined / Text / Elevated.  <a href="classtinymd_1_1Button.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -605,6 +611,11 @@ Enumerations</h2></td></tr>
  }</td></tr>
 <tr class="memdesc:a5fc772c800c3d40d2b95564e8a839bab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minimal interface a Keyboard drives.  <a href="namespacetinymd.html#a5fc772c800c3d40d2b95564e8a839bab">More...</a><br /></td></tr>
 <tr class="separator:a5fc772c800c3d40d2b95564e8a839bab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a884f58d9fea4acd2f81d53542f8fdf47"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a884f58d9fea4acd2f81d53542f8fdf47">BubbleSide</a> : uint8_t { <a class="el" href="namespacetinymd.html#a884f58d9fea4acd2f81d53542f8fdf47a127f8e8149d57253ad94c9d2c752113d">kStart</a>
+, <a class="el" href="namespacetinymd.html#a884f58d9fea4acd2f81d53542f8fdf47a374bf9ba57a441a600d65b212cf9d13c">kEnd</a>
+ }</td></tr>
+<tr class="memdesc:a884f58d9fea4acd2f81d53542f8fdf47"><td class="mdescLeft">&#160;</td><td class="mdescRight">The side of the widget a Bubble sits on.  <a href="namespacetinymd.html#a884f58d9fea4acd2f81d53542f8fdf47">More...</a><br /></td></tr>
+<tr class="separator:a884f58d9fea4acd2f81d53542f8fdf47"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a605b71183edaa7b49bd2b485f1e92305"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a605b71183edaa7b49bd2b485f1e92305">ButtonVariant</a> { <br />
 &#160;&#160;<a class="el" href="namespacetinymd.html#a605b71183edaa7b49bd2b485f1e92305a8dcd5c2d43b21d235245b39d1b1fe116">kFilled</a>
 , <a class="el" href="namespacetinymd.html#a605b71183edaa7b49bd2b485f1e92305a12728919bfdf94fe5d916aaebbf2c3d4">kTonal</a>
@@ -2507,6 +2518,36 @@ Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a31212c0e97573d350c4420f8d1679c9fa98e5a1c44509157ebcaf46c515c78875" name="a31212c0e97573d350c4420f8d1679c9fa98e5a1c44509157ebcaf46c515c78875"></a>BottomLeft&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a31212c0e97573d350c4420f8d1679c9fabf7d9c8ad2f89a37cf5378b5fec0b420" name="a31212c0e97573d350c4420f8d1679c9fabf7d9c8ad2f89a37cf5378b5fec0b420"></a>BottomCenter&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a31212c0e97573d350c4420f8d1679c9fa9146bfc669fddc88db2c4d89297d0e9a" name="a31212c0e97573d350c4420f8d1679c9fa9146bfc669fddc88db2c4d89297d0e9a"></a>BottomRight&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a884f58d9fea4acd2f81d53542f8fdf47" name="a884f58d9fea4acd2f81d53542f8fdf47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a884f58d9fea4acd2f81d53542f8fdf47">&#9670;&#160;</a></span>BubbleSide</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="namespacetinymd.html#a884f58d9fea4acd2f81d53542f8fdf47">BubbleSide</a> : uint8_t</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The side of the widget a <a class="el" href="classtinymd_1_1Bubble.html" title="Text in a rounded bubble on one side of the widget, with an optional caption under it - e....">Bubble</a> sits on. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a884f58d9fea4acd2f81d53542f8fdf47a127f8e8149d57253ad94c9d2c752113d" name="a884f58d9fea4acd2f81d53542f8fdf47a127f8e8149d57253ad94c9d2c752113d"></a>kStart&#160;</td><td class="fielddoc"><p>left, surfaceVariant (e.g. a message that came in) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a884f58d9fea4acd2f81d53542f8fdf47a374bf9ba57a441a600d65b212cf9d13c" name="a884f58d9fea4acd2f81d53542f8fdf47a374bf9ba57a441a600d65b212cf9d13c"></a>kEnd&#160;</td><td class="fielddoc"><p>right, primary (e.g. a message this side sent) </p>
+</td></tr>
 </table>
 
 </div>

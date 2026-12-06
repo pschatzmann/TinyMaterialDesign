@@ -1,9 +1,10 @@
 <map id="src/TinyMaterialDesign/Widgets/Label.h" name="src/TinyMaterialDesign/Widgets/Label.h">
-<area shape="rect" id="node1" title=" " alt="" coords="210,5,381,50"/>
-<area shape="rect" id="node2" href="$TinyMaterialDesign_8h.html" title=" " alt="" coords="141,283,325,311"/>
-<area shape="rect" id="node3" href="$FileDialog_8h.html" title=" " alt="" coords="25,191,196,235"/>
-<area shape="rect" id="node4" href="$ListItem_8h.html" title=" " alt="" coords="149,98,320,143"/>
-<area shape="rect" id="node5" href="$WifiLoginPage_8h.html" title=" " alt="" coords="271,191,456,235"/>
-<area shape="rect" id="node6" href="$StatTile_8h.html" title=" " alt="" coords="481,191,652,235"/>
-<area shape="rect" id="node7" href="$TextBlock_8h.html" title=" " alt="" coords="565,98,736,143"/>
+<area shape="rect" id="node1" title=" " alt="" coords="313,5,485,50"/>
+<area shape="rect" id="node2" href="$TinyMaterialDesign_8h.html" title=" " alt="" coords="517,283,700,311"/>
+<area shape="rect" id="node3" href="$Bubble_8h.html" title=" " alt="" coords="461,191,633,235"/>
+<area shape="rect" id="node4" href="$FileDialog_8h.html" title=" " alt="" coords="5,191,177,235"/>
+<area shape="rect" id="node5" href="$ListItem_8h.html" title=" " alt="" coords="132,98,303,143"/>
+<area shape="rect" id="node6" href="$WifiLoginPage_8h.html" title=" " alt="" coords="252,191,437,235"/>
+<area shape="rect" id="node7" href="$StatTile_8h.html" title=" " alt="" coords="632,98,803,143"/>
+<area shape="rect" id="node8" href="$TextBlock_8h.html" title=" " alt="" coords="436,98,607,143"/>
 </map>

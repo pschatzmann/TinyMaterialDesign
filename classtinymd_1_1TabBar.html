@@ -120,6 +120,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a497b9dd083f705c2aa7d18aa7eede014"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TabBar.html#a497b9dd083f705c2aa7d18aa7eede014">clearTabs</a> ()</td></tr>
 <tr class="separator:a497b9dd083f705c2aa7d18aa7eede014"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aae51899891ef8c982c44f238400aa05d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TabBar.html#aae51899891ef8c982c44f238400aa05d">selectedIndex</a> () const</td></tr>
+<tr class="memdesc:aae51899891ef8c982c44f238400aa05d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The selected tab, -1 when none is (see <a class="el" href="classtinymd_1_1TabBar.html#a9f838f41a4abc5775bfe28fea7cf1750">setSelectedIndex()</a>).  <br /></td></tr>
 <tr class="separator:aae51899891ef8c982c44f238400aa05d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9f838f41a4abc5775bfe28fea7cf1750"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TabBar.html#a9f838f41a4abc5775bfe28fea7cf1750">setSelectedIndex</a> (int index)</td></tr>
 <tr class="separator:a9f838f41a4abc5775bfe28fea7cf1750"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -368,6 +369,8 @@ class tinymd::TabBar&lt; RGB_T &gt;</div><p>Row of evenly-spaced exclusive-selec
 </table>
 </div><div class="memdoc">
 
+<p>The selected tab, -1 when none is (see <a class="el" href="classtinymd_1_1TabBar.html#a9f838f41a4abc5775bfe28fea7cf1750">setSelectedIndex()</a>). </p>
+
 </div>
 </div>
 <a id="a9f838f41a4abc5775bfe28fea7cf1750" name="a9f838f41a4abc5775bfe28fea7cf1750"></a>
@@ -393,6 +396,7 @@ class tinymd::TabBar&lt; RGB_T &gt;</div><p>Row of evenly-spaced exclusive-selec
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Selects a tab without firing onChange. -1 selects none: the page shown is not one of the tabs (e.g. one opened from a menu); a tap on any tab then fires onChange. </p>
 
 </div>
 </div>
