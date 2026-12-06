@@ -27,9 +27,12 @@ class TabBar : public Widget<RGB_T> {
   void addTab(const char* label) { tabs_.push_back(label); }
   void clearTabs() { tabs_.clear(); }
 
+  /// The selected tab, -1 when none is (see setSelectedIndex()).
   int selectedIndex() const { return selectedIndex_; }
+  /// Selects a tab without firing onChange. -1 selects none: the page shown is not one of the
+  /// tabs (e.g. one opened from a menu); a tap on any tab then fires onChange.
   void setSelectedIndex(int index) {
-    if (index >= 0 && index < static_cast<int>(tabs_.size())) selectedIndex_ = index;
+    if (index >= -1 && index < static_cast<int>(tabs_.size())) selectedIndex_ = index;
   }
 
   void draw(tinygpu::ISurface<RGB_T>& target) override {
@@ -52,6 +55,7 @@ class TabBar : public Widget<RGB_T> {
     }
 
     constexpr int32_t kIndicatorHeight = 3;
+    if (selectedIndex_ < 0 || selectedIndex_ >= count) return;  // no tab selected
     const Bounds selectedSlot = slots.itemRect(selectedIndex_, count);
     RGB_T indicatorColor =
         this->enabled ? this->theme().colors.primary

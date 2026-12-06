@@ -61,6 +61,7 @@
 #include "TinyMaterialDesign/Widgets/Carousel.h"
 #include "TinyMaterialDesign/Widgets/LineChart.h"
 #include "TinyMaterialDesign/Widgets/TextBlock.h"
+#include "TinyMaterialDesign/Widgets/Bubble.h"
 #include "TinyMaterialDesign/Widgets/StatTile.h"
 #include "TinyMaterialDesign/Widgets/SettingRows.h"
 #include "TinyMaterialDesign/Core/Page.h"

@@ -64,16 +64,30 @@ class ListItem : public Widget<RGB_T> {
     titleColor_ = color;
     hasTitleColor_ = true;
   }
+  /// Back to the default colour of the headline.
+  void clearTitleColor() { hasTitleColor_ = false; }
 
   // ---- leading: avatar with a letter, or an icon ------------------------------
   /// A 40 dp circle with this text (typically one letter) at the start of the row.
   void setLeadingText(const char* text) { leadingText_ = text != nullptr ? text : ""; }
   /// A 24 dp icon at the start of the row (ignored when there is a leading text).
   void setIcon(IconPainter<RGB_T> icon) { icon_ = icon; }
+  /// Colours of the avatar circle and its text (default: primaryContainer and onPrimaryContainer).
+  void setLeadingColors(RGB_T background, RGB_T text) {
+    leadingBackground_ = background;
+    leadingTextColor_ = text;
+    hasLeadingColors_ = true;
+  }
+  void clearLeadingColors() { hasLeadingColors_ = false; }
 
   // ---- trailing: text or a 24 dp icon at the end of the row -------------------
   void setTrailingText(const char* text) { trailingText_ = text != nullptr ? text : ""; }
   void setTrailingIcon(IconPainter<RGB_T> icon) { trailingIcon_ = icon; }
+  /// A small pill in the primary colour with this text (e.g. a count of unread items) at the end of
+  /// the row; "" removes it. In a two-line item it sits on the supporting line, under the trailing
+  /// text (which then moves up to the headline), as in a list of conversations.
+  void setBadge(const char* text) { badge_ = text != nullptr ? text : ""; }
+  const std::string& badge() const { return badge_; }
 
   // ---- dividers ------------------------------------------------------------------
   /// A 1 dp line along the bottom edge of the row.
@@ -142,13 +156,14 @@ class ListItem : public Widget<RGB_T> {
       const int32_t r = avatarSize / 2;
       const int32_t cx = pill.x + pad + r;
       const int32_t cy = pill.centerY();
-      target.fillCircle(static_cast<size_t>(cx), static_cast<size_t>(cy), static_cast<size_t>(r),
-                        t.colors.primaryContainer);
+      const RGB_T circle = hasLeadingColors_ ? leadingBackground_ : t.colors.primaryContainer;
+      const RGB_T letter = hasLeadingColors_ ? leadingTextColor_ : t.colors.onPrimaryContainer;
+      target.fillCircle(static_cast<size_t>(cx), static_cast<size_t>(cy), static_cast<size_t>(r), circle);
       tinygpu::IFont<RGB_T>& letters = *fontForTypographyRole(TypographyRole::kLabel, t);
       const int32_t lw = static_cast<int32_t>(letters.measureTextWidth(leadingText_.c_str()));
       const int32_t lh = static_cast<int32_t>(letters.getHeight(1));
       letters.drawText(target, static_cast<int16_t>(cx - lw / 2), static_cast<int16_t>(cy - lh / 2),
-                       leadingText_.c_str(), t.colors.onPrimaryContainer, t.colors.primaryContainer, false);
+                       leadingText_.c_str(), letter, circle, false);
       textX = pill.x + pad + avatarSize + pad;
     } else if (icon_ != nullptr) {
       const Bounds iconRect(pill.x + pad, pill.centerY() - iconSize / 2, iconSize, iconSize);
@@ -156,15 +171,43 @@ class ListItem : public Widget<RGB_T> {
       textX = iconRect.right() + pad;
     }
 
+    // the lines of the headline and of the supporting text
+    tinygpu::IFont<RGB_T>& font = titleFont_ != nullptr ? *titleFont_ : *fontForTypographyRole(role_, t);
+    tinygpu::IFont<RGB_T>& small = subtitleFont_ != nullptr ? *subtitleFont_ : *fontForTypographyRole(TypographyRole::kLabel, t);
+    const int32_t titleH = static_cast<int32_t>(font.getHeight(1));
+    const int32_t smallH = static_cast<int32_t>(small.getHeight(1));
+    const int32_t gap = 2;
+    const int32_t top = supporting_.empty() ? pill.centerY() - titleH / 2 : pill.centerY() - (titleH + gap + smallH) / 2;
+    const int32_t secondLine = top + titleH + gap;
+
     // ---- trailing slot (drawn first so the headline can stop before it)
     int32_t textRight = pill.right() - pad;
+    tinygpu::IFont<RGB_T>& label = *fontForTypographyRole(TypographyRole::kLabel, t);
+    const int32_t labelH = static_cast<int32_t>(label.getHeight(1));
+    const bool stacked = !badge_.empty() && !supporting_.empty();  // trailing text over the badge
+    int32_t badgeLeft = textRight;
+    if (!badge_.empty()) {
+      const int32_t bh = labelH + 4;
+      int32_t bw = static_cast<int32_t>(label.measureTextWidth(badge_.c_str())) + 12;
+      if (bw < bh) bw = bh;  // one digit: a circle
+      const int32_t by = stacked ? secondLine + smallH / 2 - bh / 2 : pill.centerY() - bh / 2;
+      const RGB_T fill = this->enabled ? t.colors.primary : blend(t.colors.primary, t.colors.surface, 0.5f);
+      target.fillRoundRect(toPx(textRight - bw), toPx(by), toPx(bw), toPx(bh), toPx(bh / 2), fill);
+      const int32_t lw = static_cast<int32_t>(label.measureTextWidth(badge_.c_str()));
+      label.drawText(target, static_cast<int16_t>(textRight - bw + (bw - lw) / 2), static_cast<int16_t>(by + (bh - labelH) / 2),
+                     badge_.c_str(), t.colors.onPrimary, fill, false);
+      badgeLeft = textRight - bw - pad / 2;
+      if (!stacked) textRight = badgeLeft;
+    }
     if (!trailingText_.empty()) {
-      tinygpu::IFont<RGB_T>& small = *fontForTypographyRole(TypographyRole::kLabel, t);
-      const int32_t w = static_cast<int32_t>(small.measureTextWidth(trailingText_.c_str()));
-      const int32_t h = static_cast<int32_t>(small.getHeight(1));
-      small.drawText(target, static_cast<int16_t>(textRight - w), static_cast<int16_t>(pill.centerY() - h / 2),
+      const int32_t w = static_cast<int32_t>(label.measureTextWidth(trailingText_.c_str()));
+      const int32_t y = stacked ? top + (titleH - labelH) / 2 : pill.centerY() - labelH / 2;
+      label.drawText(target, static_cast<int16_t>(textRight - w), static_cast<int16_t>(y),
                      trailingText_.c_str(), foreground, background, false);
       textRight -= w + pad;
+      if (stacked && badgeLeft < textRight) textRight = badgeLeft;
+    } else if (stacked) {
+      textRight = badgeLeft;
     }
     if (trailingIcon_ != nullptr) {
       const Bounds iconRect(textRight - iconSize, pill.centerY() - iconSize / 2, iconSize, iconSize);
@@ -174,22 +217,10 @@ class ListItem : public Widget<RGB_T> {
 
     // ---- headline and supporting text, centred as one block, clipped to the space left
     target.pushClipRect(toPx(textX), toPx(pill.y), toPx(textRight - textX), toPx(pill.h));
-    tinygpu::IFont<RGB_T>& font = titleFont_ != nullptr ? *titleFont_ : *fontForTypographyRole(role_, t);
-    const int32_t titleH = static_cast<int32_t>(font.getHeight(1));
-    const int32_t textWidth = textRight - textX;
-    if (supporting_.empty()) {
-      const int32_t textY = pill.centerY() - titleH / 2;
-      font.drawText(target, static_cast<int16_t>(textX), static_cast<int16_t>(textY), title_.c_str(),
-                    titleColor(textColor), background, false);
-    } else {
-      tinygpu::IFont<RGB_T>& small = subtitleFont_ != nullptr ? *subtitleFont_ : *fontForTypographyRole(TypographyRole::kLabel, t);
-      const int32_t smallH = static_cast<int32_t>(small.getHeight(1));
-      const int32_t gap = 2;
-      const int32_t top = pill.centerY() - (titleH + gap + smallH) / 2;
-      font.drawText(target, static_cast<int16_t>(textX), static_cast<int16_t>(top), title_.c_str(), titleColor(textColor),
-                    background, false);
-      (void)textWidth;  // long supporting text is clipped by the list
-      small.drawText(target, static_cast<int16_t>(textX), static_cast<int16_t>(top + titleH + gap),
+    font.drawText(target, static_cast<int16_t>(textX), static_cast<int16_t>(top), title_.c_str(),
+                  titleColor(textColor), background, false);
+    if (!supporting_.empty()) {  // a long supporting text is clipped
+      small.drawText(target, static_cast<int16_t>(textX), static_cast<int16_t>(secondLine),
                      supporting_.c_str(), foreground, background, false);
     }
 
@@ -230,6 +261,10 @@ class ListItem : public Widget<RGB_T> {
   tinygpu::IFont<RGB_T>* subtitleFont_ = nullptr;
   RGB_T titleColor_{};
   bool hasTitleColor_ = false;
+  std::string badge_;
+  RGB_T leadingBackground_{};
+  RGB_T leadingTextColor_{};
+  bool hasLeadingColors_ = false;
 
   RGB_T titleColor(RGB_T textColor) const { return hasTitleColor_ ? titleColor_ : textColor; }
 };
