@@ -185,13 +185,43 @@ void fillTriangle(tinygpu::ISurface<RGB_T>& target, int32_t x0, int32_t y0, int3
   fillTriangleSplit(target, x0, y0, x1, y1, x2, y2, color, color, INT32_MAX);
 }
 
+/// Wifi fan as `maxLevel` solid rings around the arc centre (cx, cy). The
+/// radius is cut into 2 * maxLevel bands of equal width: rings and gaps
+/// alternate, so every ring is as wide as the gap after it. The first `level`
+/// rings are drawn in `on`, the rest in `off`, so the colour of the rings
+/// shows the strength.
+template <typename RGB_T>
+void drawWifiRings(tinygpu::ISurface<RGB_T>& target, int32_t cx, int32_t cy, int32_t radius,
+                   int level, int maxLevel, RGB_T on, RGB_T off) {
+  const float R = static_cast<float>(radius);
+  for (int32_t dy = 1; dy <= radius; ++dy) {
+    // Same wedge as the solid version: |dx| <= dy and dx^2 + dy^2 <= R^2.
+    const int32_t arcHalf = static_cast<int32_t>(sqrtf(static_cast<float>(radius * radius - dy * dy)));
+    const int32_t half = dy < arcHalf ? dy : arcHalf;
+    const int32_t y = cy - dy;
+    for (int32_t dx = -half; dx <= half; ++dx) {
+      const float d = sqrtf(static_cast<float>(dx * dx + dy * dy));
+      if (d >= R) continue;
+      // band b covers distances [b*R/(2*maxLevel), (b+1)*R/(2*maxLevel)):
+      // even bands are rings, odd bands are the gaps between them
+      const int32_t band = static_cast<int32_t>(d * 2 * maxLevel / R);
+      if ((band & 1) != 0) continue;
+      const int32_t k = band / 2 + 1;  // ring 1 is the innermost
+      const int32_t x = cx + dx;
+      target.fillRect(toPx(x), toPx(y), 1, 1, k <= level ? on : off);
+    }
+  }
+}
+
 /// Filled WiFi "fan" (the Android status-bar style): a 90 degree wedge
 /// pointing down to the bottom center of `r`, with the inner `level` of
 /// `maxLevel` rings in `on` and the rest in `off`. `level` 0 draws only
-/// the `off` wedge.
+/// the `off` wedge. With `striped` (the default) the rings are drawn as
+/// described in drawWifiRings(): solid for the strength, outlined for the
+/// rest.
 template <typename RGB_T>
 void drawWifiStrength(tinygpu::ISurface<RGB_T>& target, const Bounds& r, int level, RGB_T on,
-                      RGB_T off, int maxLevel = 4) {
+                      RGB_T off, int maxLevel = 4, bool striped = true) {
   if (maxLevel < 1) maxLevel = 1;
   if (level < 0) level = 0;
   if (level > maxLevel) level = maxLevel;
@@ -200,9 +230,13 @@ void drawWifiStrength(tinygpu::ISurface<RGB_T>& target, const Bounds& r, int lev
   const int32_t byWidth = static_cast<int32_t>(r.w * 0.70f);
   const int32_t radius = byWidth < r.h ? byWidth : r.h;
   if (radius <= 0) return;
-  const int32_t onRadius = radius * level / maxLevel;
   const int32_t cx = r.centerX();
   const int32_t tipY = r.y + radius;
+  if (striped) {
+    drawWifiRings(target, cx, tipY, radius, level, maxLevel, on, off);
+    return;
+  }
+  const int32_t onRadius = radius * level / maxLevel;
   // Row by row: inside the wedge means |dx| <= dy (45 degree sides) and
   // dx^2 + dy^2 <= R^2 (the rounded top).
   for (int32_t dy = 1; dy <= radius; ++dy) {
