@@ -705,9 +705,12 @@ Functions</h2></td></tr>
 <tr class="memitem:ae77419c9a67b559e4ba826a40f7a22c3"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#ae77419c9a67b559e4ba826a40f7a22c3">fillTriangle</a> (tinygpu::ISurface&lt; RGB_T &gt; &amp;target, int32_t x0, int32_t y0, int32_t x1, int32_t y1, int32_t x2, int32_t y2, RGB_T color)</td></tr>
 <tr class="memdesc:ae77419c9a67b559e4ba826a40f7a22c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills the triangle (x0,y0)-(x1,y1)-(x2,y2) in <code>color</code>.  <br /></td></tr>
 <tr class="separator:ae77419c9a67b559e4ba826a40f7a22c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae5cd929915c1232264d3d9b82a321585"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
-<tr class="memitem:ae5cd929915c1232264d3d9b82a321585"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#ae5cd929915c1232264d3d9b82a321585">drawWifiStrength</a> (tinygpu::ISurface&lt; RGB_T &gt; &amp;target, const <a class="el" href="structtinymd_1_1Bounds.html">Bounds</a> &amp;r, int level, RGB_T on, RGB_T off, int maxLevel=4)</td></tr>
-<tr class="separator:ae5cd929915c1232264d3d9b82a321585"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a63dc168ffcd1df14baf8b55f67b5eabb"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
+<tr class="memitem:a63dc168ffcd1df14baf8b55f67b5eabb"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a63dc168ffcd1df14baf8b55f67b5eabb">drawWifiRings</a> (tinygpu::ISurface&lt; RGB_T &gt; &amp;target, int32_t cx, int32_t cy, int32_t radius, int level, int maxLevel, RGB_T on, RGB_T off)</td></tr>
+<tr class="separator:a63dc168ffcd1df14baf8b55f67b5eabb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acfa2d191f4d86144bb7dd6affed94638"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
+<tr class="memitem:acfa2d191f4d86144bb7dd6affed94638"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#acfa2d191f4d86144bb7dd6affed94638">drawWifiStrength</a> (tinygpu::ISurface&lt; RGB_T &gt; &amp;target, const <a class="el" href="structtinymd_1_1Bounds.html">Bounds</a> &amp;r, int level, RGB_T on, RGB_T off, int maxLevel=4, bool striped=true)</td></tr>
+<tr class="separator:acfa2d191f4d86144bb7dd6affed94638"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4fe3d3ecf49974861e5f4b2df3f1f74a"><td class="memTemplParams" colspan="2">template&lt;typename RGB_T &gt; </td></tr>
 <tr class="memitem:a4fe3d3ecf49974861e5f4b2df3f1f74a"><td class="memTemplItemLeft" align="right" valign="top">void&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a4fe3d3ecf49974861e5f4b2df3f1f74a">drawBluetooth</a> (tinygpu::ISurface&lt; RGB_T &gt; &amp;target, const <a class="el" href="structtinymd_1_1Bounds.html">Bounds</a> &amp;r, RGB_T color, uint8_t thickness=1, bool connected=false)</td></tr>
 <tr class="separator:a4fe3d3ecf49974861e5f4b2df3f1f74a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -3780,8 +3783,73 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ae5cd929915c1232264d3d9b82a321585" name="ae5cd929915c1232264d3d9b82a321585"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae5cd929915c1232264d3d9b82a321585">&#9670;&#160;</a></span>drawWifiStrength()</h2>
+<a id="a63dc168ffcd1df14baf8b55f67b5eabb" name="a63dc168ffcd1df14baf8b55f67b5eabb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63dc168ffcd1df14baf8b55f67b5eabb">&#9670;&#160;</a></span>drawWifiRings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void drawWifiRings </td>
+          <td>(</td>
+          <td class="paramtype">tinygpu::ISurface&lt; RGB_T &gt; &amp;&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int32_t&#160;</td>
+          <td class="paramname"><em>cx</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int32_t&#160;</td>
+          <td class="paramname"><em>cy</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int32_t&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>level</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>maxLevel</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">RGB_T&#160;</td>
+          <td class="paramname"><em>on</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">RGB_T&#160;</td>
+          <td class="paramname"><em>off</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Wifi fan as <code>maxLevel</code> solid rings around the arc centre (cx, cy). The radius is cut into 2 * maxLevel bands of equal width: rings and gaps alternate, so every ring is as wide as the gap after it. The first <code>level</code> rings are drawn in <code>on</code>, the rest in <code>off</code>, so the colour of the rings shows the strength. </p>
+
+</div>
+</div>
+<a id="acfa2d191f4d86144bb7dd6affed94638" name="acfa2d191f4d86144bb7dd6affed94638"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfa2d191f4d86144bb7dd6affed94638">&#9670;&#160;</a></span>drawWifiStrength()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -3820,7 +3888,13 @@ Functions</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>maxLevel</em> = <code>4</code>&#160;</td>
+          <td class="paramname"><em>maxLevel</em> = <code>4</code>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>striped</em> = <code>true</code>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -3829,7 +3903,7 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Filled WiFi "fan" (the Android status-bar style): a 90 degree wedge pointing down to the bottom center of <code>r</code>, with the inner <code>level</code> of <code>maxLevel</code> rings in <code>on</code> and the rest in <code>off</code>. <code>level</code> 0 draws only the <code>off</code> wedge. </p>
+<p>Filled WiFi "fan" (the Android status-bar style): a 90 degree wedge pointing down to the bottom center of <code>r</code>, with the inner <code>level</code> of <code>maxLevel</code> rings in <code>on</code> and the rest in <code>off</code>. <code>level</code> 0 draws only the <code>off</code> wedge. With <code>striped</code> (the default) the rings are drawn as described in <a class="el" href="namespacetinymd.html#a63dc168ffcd1df14baf8b55f67b5eabb">drawWifiRings()</a>: solid for the strength, outlined for the rest. </p>
 
 </div>
 </div>

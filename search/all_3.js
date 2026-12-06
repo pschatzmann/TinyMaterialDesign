@@ -49,5 +49,6 @@ var searchData=
   ['drawsignalbars_46',['drawSignalBars',['../namespacetinymd.html#ab2c0dca7bc296b919c8b88c14e39ff6d',1,'tinymd']]],
   ['drawtextcentered_47',['drawTextCentered',['../classtinymd_1_1StatusBarItem.html#af4548d9a53b37ef4964c191bfe7d8bd9',1,'tinymd::StatusBarItem']]],
   ['drawwifi_48',['drawWifi',['../namespacetinymd.html#a77eba76311f5e6a2c4fee0d831279c2f',1,'tinymd']]],
-  ['drawwifistrength_49',['drawWifiStrength',['../namespacetinymd.html#ae5cd929915c1232264d3d9b82a321585',1,'tinymd']]]
+  ['drawwifirings_49',['drawWifiRings',['../namespacetinymd.html#a63dc168ffcd1df14baf8b55f67b5eabb',1,'tinymd']]],
+  ['drawwifistrength_50',['drawWifiStrength',['../namespacetinymd.html#acfa2d191f4d86144bb7dd6affed94638',1,'tinymd']]]
 ];
