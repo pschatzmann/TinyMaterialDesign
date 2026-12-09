@@ -69,8 +69,15 @@ class Button : public Widget<RGB_T> {
     }
 
     if (!this->enabled) {
-      foreground = blend(foreground, this->theme().colors.onSurface, 0.5f);
-      background = blend(background, this->theme().colors.onSurface, 0.7f);
+      // Material 3: the container a faint tint of onSurface (12%), the label
+      // onSurface faded into the surface: readable in the light and the dark
+      // theme (blending the colors themselves gave dark on dark)
+      const RGB_T surface = this->theme().colors.surface;
+      const RGB_T onSurface = this->theme().colors.onSurface;
+      foreground = blend(surface, onSurface, 0.5f);
+      background = variant_ == ButtonVariant::kFilled || variant_ == ButtonVariant::kTonal
+                       ? blend(surface, onSurface, 0.12f)
+                       : surface;
     }
 
     const int32_t radius = this->theme().shape.full;  // pill-shaped, standard M3

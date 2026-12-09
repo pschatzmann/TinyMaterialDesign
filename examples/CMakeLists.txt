@@ -1,6 +1,10 @@
 # examples/esp32-touch-buttons is a reference-only sketch for real touch
 # hardware (XPT2046/CST816S) and is intentionally not built here - there's
 # no hardware or emulator path to run it against.
+#
+# examples/hid-input (mouse and keyboard via TinyHID, BLE on the ESP32) is
+# Arduino/ESP32 only as well and not built here; the desktop SDL examples
+# already take the computer's mouse and keyboard.
 add_subdirectory(kitchen-sink)
 
 # WiFi selection and login (WifiLoginPage) with a simulated WiFi.

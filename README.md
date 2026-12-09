@@ -35,6 +35,10 @@ for touch interaction.
   rolling "newest at the right" mode
 - Screenshots: `App::saveScreenshot()` writes the screen as a BMP image to
   any `Print` (SD card file, Serial, ...)
+- Mouse and keyboard besides the touch screen: with
+  [TinyHID](https://github.com/pschatzmann/TinyHID), BLE, Bluetooth or USB
+  keyboards and mice type into text fields, move a pointer, click, drag and
+  scroll (`Input/TinyHIDInput.h`, see the `hid-input` example)
 - Runs on microcontrollers (Arduino, ESP-IDF) and on the desktop: the
   examples build with CMake and run in an SDL window (`LCDBoardDesktopSDL`),
   so you can develop and test a UI before flashing hardware
@@ -51,6 +55,9 @@ for touch interaction.
 - [TinyGPU](https://github.com/pschatzmann/TinyGPU) 0.4.0 or newer (this
   library uses TinyGPU's `fillRoundRect`/`drawRoundRect`/`drawArc`/
   `pushClipRect`/`popClipRect`)
+- Optional: [TinyHID](https://github.com/pschatzmann/TinyHID) for a mouse
+  and keyboard (only needed by sketches that include
+  `TinyMaterialDesign/Input/TinyHIDInput.h`)
 
 ## Installation
 

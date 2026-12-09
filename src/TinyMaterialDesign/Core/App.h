@@ -7,9 +7,12 @@
 #include "TinyMaterialDesignConfig.h"
 #include "TinyMaterialDesign/Core/Screen.h"
 #include "TinyMaterialDesign/Core/DesktopKeyboardInput.h"
+#include "TinyMaterialDesign/Core/InputExtension.h"
 #include "TinyMaterialDesign/Theme/MaterialTheme.h"
 
 #include <stdio.h>
+
+#include <vector>
 #if !(defined(ARDUINO) || __has_include(<Print.h>))
 // Plain desktop build: TinyGPU's byte-output interface stands in for Arduino's Print.
 #include "TinyGPU/IO/AVIWriter.h"
@@ -143,12 +146,22 @@ class App {
   /// and redraws only if something actually changed - see
   /// Screen::isDirty().
   void update() {
-    gestures_.update(*board_.touch());
+    const uint32_t now = nowMillis();
+    // extra input devices (mouse, keyboard - see addInput()): apply what
+    // they received, and let them stand in for the touch source
+    tinygpu::TouchDriver* touch = board_.touch();
+    for (Input& input : inputs_) {
+      if (input.ext->update(now, screen_, static_cast<int32_t>(width()), static_cast<int32_t>(height()))) {
+        screen_.invalidate();
+      }
+      touch = input.ext->touch(touch);
+    }
+    if (touch != nullptr) gestures_.update(*touch);
 #if __has_include(<SDL.h>)
     // Physical keys (desktop) go to the active Keyboard's focused field.
     if (keyboardInput_.update()) screen_.invalidate();
 #endif
-    screen_.update(nowMillis());
+    screen_.update(now);
     // the board changed its size (e.g. a viewport that became full screen):
     // the framebuffer follows it
     if (!directRender_ && (surface_.width() != width() || surface_.height() != height())) {
@@ -164,10 +177,21 @@ class App {
         screen_.drawDirect(board_.display(), scratch_, static_cast<int32_t>(width()),
                            static_cast<int32_t>(height()));
       } else {
-        screen_.draw(surface_);
-        display_.writeData(surface_);
+        drawFrame();
       }
+    } else if (!directRender_) {
+      // only an overlay (the mouse pointer) moved: small sprite writes
+      for (Input& input : inputs_) moveOverlay(input);
     }
+  }
+
+  /// Adds an input device besides the board's touch screen, e.g. a mouse
+  /// and keyboard via TinyHID (see Input/TinyHIDInput.h). `input` must
+  /// outlive this App; update() polls it - see InputExtension.
+  void addInput(InputExtension<RGB_T>& input) {
+    Input entry;
+    entry.ext = &input;
+    inputs_.push_back(entry);
   }
 
   /// Milliseconds since start: Arduino's millis() (a real core or the
@@ -190,10 +214,8 @@ class App {
   /// export then.
   bool saveScreenshot(Print& out) {
     if (directRender_) return false;
-    if (screen_.isDirty()) {
-      screen_.draw(surface_);
-      display_.writeData(surface_);
-    }
+    if (screen_.isDirty()) drawFrame();
+    // the framebuffer holds the widgets only: no mouse pointer in the image
     tinygpu::BMPExporter<RGB_T> exporter(surface_);
     return exporter.save(out);
   }
@@ -231,6 +253,77 @@ class App {
   size_t height() const { return board_.height(); }
 
  private:
+  /// A registered InputExtension and the state of its overlay on the display.
+  struct Input {
+    InputExtension<RGB_T>* ext = nullptr;
+    Bounds shownAt;            // where the overlay is on the display
+    bool shown = false;
+    std::vector<RGB_T> under;  // framebuffer pixels under it during a full write
+  };
+
+  /// The overlay's area now, if it has one that lies inside the screen.
+  bool overlayArea(Input& input, Bounds& area) {
+    if (!input.ext->overlayBounds(area)) return false;
+    return area.w > 0 && area.h > 0 && area.x >= 0 && area.y >= 0 &&
+           area.right() <= static_cast<int32_t>(surface_.width()) &&
+           area.bottom() <= static_cast<int32_t>(surface_.height());
+  }
+
+  /// Draws the widgets and sends the whole frame. The overlays are drawn
+  /// into the framebuffer for this one write only (saving the pixels under
+  /// them first), so the framebuffer keeps holding the widgets alone - what
+  /// moveOverlay() restores the background from.
+  void drawFrame() {
+    screen_.draw(surface_);
+    for (Input& input : inputs_) {
+      Bounds area;
+      input.shown = overlayArea(input, area);
+      if (!input.shown) continue;
+      input.shownAt = area;
+      input.under.resize(static_cast<size_t>(area.w) * static_cast<size_t>(area.h));
+      for (int32_t y = 0; y < area.h; ++y)
+        for (int32_t x = 0; x < area.w; ++x)
+          input.under[static_cast<size_t>(y * area.w + x)] = surface_.getPixel(area.x + x, area.y + y);
+      input.ext->drawOverlay(surface_, 0, 0);
+    }
+    display_.writeData(surface_);
+    for (auto it = inputs_.rbegin(); it != inputs_.rend(); ++it) {  // reverse: overlapping overlays
+      if (!it->shown) continue;
+      const Bounds& area = it->shownAt;
+      for (int32_t y = 0; y < area.h; ++y)
+        for (int32_t x = 0; x < area.w; ++x)
+          surface_.setPixel(area.x + x, area.y + y, it->under[static_cast<size_t>(y * area.w + x)]);
+    }
+  }
+
+  /// Moves an overlay without a full redraw: writes the background at its
+  /// old area and the overlay at its new one - two small rectangles.
+  void moveOverlay(Input& input) {
+    Bounds area;
+    const bool show = overlayArea(input, area);
+    const Bounds& was = input.shownAt;
+    const bool same = area.x == was.x && area.y == was.y && area.w == was.w && area.h == was.h;
+    if (show == input.shown && (!show || same)) return;
+    if (input.shown) writeArea(was, nullptr);
+    if (show) writeArea(area, input.ext);
+    input.shown = show;
+    input.shownAt = area;
+  }
+
+  /// Sends one area of the framebuffer to the display, with `overlay` drawn
+  /// on top (if not nullptr), through a small sprite.
+  void writeArea(const Bounds& area, InputExtension<RGB_T>* overlay) {
+    if (overlaySprite_.width() != static_cast<size_t>(area.w) ||
+        overlaySprite_.height() != static_cast<size_t>(area.h)) {
+      overlaySprite_.resize(area.w, area.h);
+      if (!overlaySprite_.begin()) return;
+    }
+    for (int32_t y = 0; y < area.h; ++y)
+      for (int32_t x = 0; x < area.w; ++x) overlaySprite_.setPixel(x, y, surface_.getPixel(area.x + x, area.y + y));
+    if (overlay != nullptr) overlay->drawOverlay(overlaySprite_, area.x, area.y);
+    board_.display().writeData(overlaySprite_, area.x, area.y);
+  }
+
   static void onGestureTrampoline(tinygpu::GestureEvent& event) { instance_->screen_.handleGesture(event); }
   static bool isDraggableTrampoline(int16_t x, int16_t y) {
     return instance_->screen_.isDraggableAt(x, y);
@@ -244,6 +337,8 @@ class App {
   tinygpu::DeviceOutput<RGB_T> display_;
   tinygpu::GestureDetector gestures_;
   Screen<RGB_T> screen_;
+  std::vector<Input> inputs_;
+  tinygpu::Surface<RGB_T> overlaySprite_{1, 1, tinygpu::FontRGB565};  // see writeArea()
 #if __has_include(<SDL.h>)
   DesktopKeyboardInput keyboardInput_;
 #endif
