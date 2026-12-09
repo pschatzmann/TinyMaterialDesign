@@ -215,6 +215,11 @@ class TinyHIDInput : public thid::HIDOutput, public InputExtension<RGB_T> {
     return changed;
   }
 
+  void setScreenOrigin(int32_t x, int32_t y) override {
+    originX_ = x;
+    originY_ = y;
+  }
+
   tinygpu::TouchDriver* touch(tinygpu::TouchDriver* previous) override {
     touch_.previous = previous;
     return &touch_;
@@ -292,6 +297,8 @@ class TinyHIDInput : public thid::HIDOutput, public InputExtension<RGB_T> {
 
   int32_t width_ = 0;
   int32_t height_ = 0;
+  int32_t originX_ = 0;  // setScreenOrigin(): where the screen of update() starts
+  int32_t originY_ = 0;
   float pointerX_ = 0;
   float pointerY_ = 0;
   float speed_ = 1.0f;
@@ -359,6 +366,8 @@ class TinyHIDInput : public thid::HIDOutput, public InputExtension<RGB_T> {
     tinygpu::GestureEvent e;
     e.type = tinygpu::GestureType::kScroll;
     e.point = pointer();
+    e.point.x = static_cast<int16_t>(e.point.x - originX_);
+    e.point.y = static_cast<int16_t>(e.point.y - originY_);
     e.startPoint = e.point;
     e.phase = tinygpu::GesturePhase::kBegan;
     screen.handleGesture(e);

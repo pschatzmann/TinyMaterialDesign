@@ -44,6 +44,14 @@ class InputExtension {
     return false;
   }
 
+  /// The screen given to update() starts at (x, y) of the pointer's
+  /// coordinates, e.g. an app below a status bar while the pointer moves
+  /// over the whole display (TinyOS). Default (App): 0, 0.
+  virtual void setScreenOrigin(int32_t x, int32_t y) {
+    (void)x;
+    (void)y;
+  }
+
   /// The touch source the gestures are read from. `previous` is the
   /// board's touch driver (or what an earlier extension returned; may be
   /// nullptr). Default: unchanged.
