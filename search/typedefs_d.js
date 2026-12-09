@@ -9,8 +9,12 @@ var searchData=
   ['textfieldrgb565_6',['TextFieldRGB565',['../namespacetinymd.html#a2669665020a16904a319d3c460abe26e',1,'tinymd']]],
   ['textfieldrgb666_7',['TextFieldRGB666',['../namespacetinymd.html#aab8d5b106bc2c44f52985d3ef6489297',1,'tinymd']]],
   ['textfieldrgb888_8',['TextFieldRGB888',['../namespacetinymd.html#aa2c8033502def5c1f4e101b73a222ef2',1,'tinymd']]],
-  ['tinymd_5fdefault_5frgb_5ft_9',['TINYMD_DEFAULT_RGB_T',['../namespacetinymd.html#ad055acc1945e68bf5a4cd141400207ee',1,'tinymd']]],
-  ['tooltiprgb565_10',['TooltipRGB565',['../namespacetinymd.html#ab136d61acc02ca45ce34581ec187f646',1,'tinymd']]],
-  ['tooltiprgb666_11',['TooltipRGB666',['../namespacetinymd.html#af9e044915eabd986bb17d0c1cf781ab9',1,'tinymd']]],
-  ['tooltiprgb888_12',['TooltipRGB888',['../namespacetinymd.html#a4f861d5b493ff4087ee141b2675b2a21',1,'tinymd']]]
+  ['tinyhidinputrgb565_9',['TinyHIDInputRGB565',['../namespacetinymd.html#a175ea86e17b28e863a0d3bcba972fbb4',1,'tinymd']]],
+  ['tinyhidinputrgb666_10',['TinyHIDInputRGB666',['../namespacetinymd.html#ad3de670a2a8cf3b2603c8b3d21a63582',1,'tinymd']]],
+  ['tinyhidinputrgb888_11',['TinyHIDInputRGB888',['../namespacetinymd.html#adf83aa2988b3ecaf224e7681daf6bc21',1,'tinymd']]],
+  ['tinymd_5fdefault_5frgb_5ft_12',['TINYMD_DEFAULT_RGB_T',['../namespacetinymd.html#ad055acc1945e68bf5a4cd141400207ee',1,'tinymd']]],
+  ['tooltiprgb565_13',['TooltipRGB565',['../namespacetinymd.html#ab136d61acc02ca45ce34581ec187f646',1,'tinymd']]],
+  ['tooltiprgb666_14',['TooltipRGB666',['../namespacetinymd.html#af9e044915eabd986bb17d0c1cf781ab9',1,'tinymd']]],
+  ['tooltiprgb888_15',['TooltipRGB888',['../namespacetinymd.html#a4f861d5b493ff4087ee141b2675b2a21',1,'tinymd']]],
+  ['translator_16',['Translator',['../classtinymd_1_1TinyHIDInput.html#a05e9c7daff6e523d8d4af0094ed93241',1,'tinymd::TinyHIDInput']]]
 ];

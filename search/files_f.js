@@ -8,7 +8,8 @@ var searchData=
   ['textfield_2eh_5',['TextField.h',['../TextField_8h.html',1,'']]],
   ['textinputtarget_2eh_6',['TextInputTarget.h',['../TextInputTarget_8h.html',1,'']]],
   ['timefield_2eh_7',['TimeField.h',['../TimeField_8h.html',1,'']]],
-  ['tinymaterialdesign_2eh_8',['TinyMaterialDesign.h',['../TinyMaterialDesign_8h.html',1,'']]],
-  ['tinymaterialdesignconfig_2eh_9',['TinyMaterialDesignConfig.h',['../TinyMaterialDesignConfig_8h.html',1,'']]],
-  ['tooltip_2eh_10',['Tooltip.h',['../Tooltip_8h.html',1,'']]]
+  ['tinyhidinput_2eh_8',['TinyHIDInput.h',['../TinyHIDInput_8h.html',1,'']]],
+  ['tinymaterialdesign_2eh_9',['TinyMaterialDesign.h',['../TinyMaterialDesign_8h.html',1,'']]],
+  ['tinymaterialdesignconfig_2eh_10',['TinyMaterialDesignConfig.h',['../TinyMaterialDesignConfig_8h.html',1,'']]],
+  ['tooltip_2eh_11',['Tooltip.h',['../Tooltip_8h.html',1,'']]]
 ];

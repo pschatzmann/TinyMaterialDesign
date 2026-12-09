@@ -15,5 +15,6 @@ var searchData=
   ['wifiloginpage_2eh_12',['WifiLoginPage.h',['../WifiLoginPage_8h.html',1,'']]],
   ['wifinetwork_13',['WifiNetwork',['../structtinymd_1_1WifiNetwork.html',1,'tinymd']]],
   ['wifinetworkrow_14',['WifiNetworkRow',['../classtinymd_1_1WifiNetworkRow.html',1,'tinymd']]],
-  ['wifinetworkrow_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_15',['WifiNetworkRow&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinymd_1_1WifiNetworkRow.html',1,'tinymd']]]
+  ['wifinetworkrow_3c_20tinymd_5fdefault_5frgb_5ft_20_3e_15',['WifiNetworkRow&lt; TINYMD_DEFAULT_RGB_T &gt;',['../classtinymd_1_1WifiNetworkRow.html',1,'tinymd']]],
+  ['write_16',['write',['../classtinymd_1_1TinyHIDInput.html#ac86ae72e40fdbb47d4c80abc5fdb4741',1,'tinymd::TinyHIDInput']]]
 ];

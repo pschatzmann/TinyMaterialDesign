@@ -1,0 +1,4 @@
+<map id="InputExtension&lt; RGB_T &gt;" name="InputExtension&lt; RGB_T &gt;">
+<area shape="rect" id="node1" title="An extra input device that App polls besides the board&#39;s touch screen &#45; e.g. a mouse and keyboard (se..." alt="" coords="5,5,197,33"/>
+<area shape="rect" id="node2" href="$classtinymd_1_1TinyHIDInput.html" title="Connects TinyHID keyboards and mice to a TinyMaterialDesign App." alt="" coords="11,81,191,109"/>
+</map>

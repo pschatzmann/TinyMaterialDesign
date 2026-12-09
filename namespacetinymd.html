@@ -171,6 +171,9 @@ sheet". Holds a list of items (typically <a class="el" href="classtinymd_1_1List
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1IconButton.html">IconButton</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Circular tap target hosting one vector glyph from <a class="el" href="Icons_8h.html">Draw/Icons.h</a> (or any function matching IconPainter). Tap feedback is a ripple, same rationale as <a class="el" href="classtinymd_1_1Button.html" title="Material Design button: Filled / Tonal / Outlined / Text / Elevated.">Button</a> (see <a class="el" href="Button_8h.html">Button.h</a>'s class comment).  <a href="classtinymd_1_1IconButton.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1InputExtension.html">InputExtension</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">An extra input device that <a class="el" href="classtinymd_1_1App.html" title="Bundles the surface + display + gesture routing + Screen boilerplate that every single-widget example...">App</a> polls besides the board's touch screen - e.g. a mouse and keyboard (see <a class="el" href="TinyHIDInput_8h.html" title="Mouse and keyboard for a TinyMaterialDesign UI via the TinyHID library (https://github....">Input/TinyHIDInput.h</a>). Register it with <a class="el" href="classtinymd_1_1App.html#a5daa3f6bb335d2620e1cb258471ce178">App::addInput()</a>.  <a href="classtinymd_1_1InputExtension.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Keyboard.html">Keyboard</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">On-screen QWERTY keyboard that drives one text input at a time.  <a href="classtinymd_1_1Keyboard.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -323,6 +326,9 @@ one rect relative to another rect it sits on top of or overlaps":  <a href="clas
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TimeKeypad.html">TimeKeypad</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keypad for a <a class="el" href="classtinymd_1_1TimeField.html" title="Entry field for a time of day (24 hours), used with TimeKeypad.">TimeField</a>: 1-9, ':', 0 and backspace in a 3 x 4 grid, and Done over the full width below (optional: <a class="el" href="classtinymd_1_1TimeKeypad.html#af056d8d82fbdec80ebaf09400a89d223">setDoneVisible()</a>). Keys that would not give a valid time are disabled (drawn faded and ignored); Done only when the entry is a time or empty. It takes all touches inside its bounds. Hidden at first.  <a href="classtinymd_1_1TimeKeypad.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TinyHIDInput.html">TinyHIDInput</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Connects TinyHID keyboards and mice to a TinyMaterialDesign <a class="el" href="classtinymd_1_1App.html" title="Bundles the surface + display + gesture routing + Screen boilerplate that every single-widget example...">App</a>.  <a href="classtinymd_1_1TinyHIDInput.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1Tooltip.html">Tooltip</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Small floating label, shown briefly above an anchor widget.  <a href="classtinymd_1_1Tooltip.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -349,6 +355,12 @@ one rect relative to another rect it sits on top of or overlaps":  <a href="clas
 Typedefs</h2></td></tr>
 <tr class="memitem:a1fee7fd2d38fb4a66b1c3032ac865928"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a1fee7fd2d38fb4a66b1c3032ac865928">Print</a> = tinygpu::Print</td></tr>
 <tr class="separator:a1fee7fd2d38fb4a66b1c3032ac865928"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a175ea86e17b28e863a0d3bcba972fbb4"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a175ea86e17b28e863a0d3bcba972fbb4">TinyHIDInputRGB565</a> = <a class="el" href="classtinymd_1_1TinyHIDInput.html">TinyHIDInput</a>&lt; tinygpu::RGB565 &gt;</td></tr>
+<tr class="separator:a175ea86e17b28e863a0d3bcba972fbb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad3de670a2a8cf3b2603c8b3d21a63582"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#ad3de670a2a8cf3b2603c8b3d21a63582">TinyHIDInputRGB666</a> = <a class="el" href="classtinymd_1_1TinyHIDInput.html">TinyHIDInput</a>&lt; tinygpu::RGB666 &gt;</td></tr>
+<tr class="separator:ad3de670a2a8cf3b2603c8b3d21a63582"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf83aa2988b3ecaf224e7681daf6bc21"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#adf83aa2988b3ecaf224e7681daf6bc21">TinyHIDInputRGB888</a> = <a class="el" href="classtinymd_1_1TinyHIDInput.html">TinyHIDInput</a>&lt; tinygpu::RGB888 &gt;</td></tr>
+<tr class="separator:adf83aa2988b3ecaf224e7681daf6bc21"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7a19a3d2ce51a6e0bb7f73870ab52b55"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a7a19a3d2ce51a6e0bb7f73870ab52b55">MaterialThemeRGB565</a> = <a class="el" href="structtinymd_1_1MaterialTheme.html">MaterialTheme</a>&lt; tinygpu::RGB565 &gt;</td></tr>
 <tr class="separator:a7a19a3d2ce51a6e0bb7f73870ab52b55"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5f1238e26c2a09675bcf21bfe47e7f95"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetinymd.html#a5f1238e26c2a09675bcf21bfe47e7f95">MaterialThemeRGB666</a> = <a class="el" href="structtinymd_1_1MaterialTheme.html">MaterialTheme</a>&lt; tinygpu::RGB666 &gt;</td></tr>
@@ -2426,6 +2438,48 @@ Functions</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">using <a class="el" href="namespacetinymd.html#aa2c8033502def5c1f4e101b73a222ef2">TextFieldRGB888</a> =  <a class="el" href="classtinymd_1_1TextField.html">TextField</a>&lt;tinygpu::RGB888&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a175ea86e17b28e863a0d3bcba972fbb4" name="a175ea86e17b28e863a0d3bcba972fbb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a175ea86e17b28e863a0d3bcba972fbb4">&#9670;&#160;</a></span>TinyHIDInputRGB565</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespacetinymd.html#a175ea86e17b28e863a0d3bcba972fbb4">TinyHIDInputRGB565</a> =  <a class="el" href="classtinymd_1_1TinyHIDInput.html">TinyHIDInput</a>&lt;tinygpu::RGB565&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad3de670a2a8cf3b2603c8b3d21a63582" name="ad3de670a2a8cf3b2603c8b3d21a63582"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3de670a2a8cf3b2603c8b3d21a63582">&#9670;&#160;</a></span>TinyHIDInputRGB666</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespacetinymd.html#ad3de670a2a8cf3b2603c8b3d21a63582">TinyHIDInputRGB666</a> =  <a class="el" href="classtinymd_1_1TinyHIDInput.html">TinyHIDInput</a>&lt;tinygpu::RGB666&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adf83aa2988b3ecaf224e7681daf6bc21" name="adf83aa2988b3ecaf224e7681daf6bc21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf83aa2988b3ecaf224e7681daf6bc21">&#9670;&#160;</a></span>TinyHIDInputRGB888</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespacetinymd.html#adf83aa2988b3ecaf224e7681daf6bc21">TinyHIDInputRGB888</a> =  <a class="el" href="classtinymd_1_1TinyHIDInput.html">TinyHIDInput</a>&lt;tinygpu::RGB888&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">

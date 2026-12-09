@@ -9,7 +9,9 @@ var searchData=
   ['kkeycount_6',['kKeyCount',['../classtinymd_1_1TimeKeypad.html#a0787b0e4632a39adcf00a6fca57fe5c8',1,'tinymd::TimeKeypad']]],
   ['kmaxnetworks_7',['kMaxNetworks',['../classtinymd_1_1WifiLoginPage.html#acba167811391adc4e12e1b52141d5e6a',1,'tinymd::WifiLoginPage']]],
   ['konelineheight_8',['kOneLineHeight',['../classtinymd_1_1ListItem.html#a1d79dfd15db1fa2e66455dc6f5b037d0',1,'tinymd::ListItem']]],
-  ['kscrollbartouchwidth_9',['kScrollbarTouchWidth',['../classtinymd_1_1Container.html#a46480176e3e5d17ce72da65e6da2665f',1,'tinymd::Container']]],
-  ['ktwolineheight_10',['kTwoLineHeight',['../classtinymd_1_1ListItem.html#a4b7ccd26043d59b45c767d3449b70079',1,'tinymd::ListItem']]],
-  ['kzero_11',['kZero',['../classtinymd_1_1TimeKeypad.html#ab19ffa4805c0d0056d683c20596aea54',1,'tinymd::TimeKeypad']]]
+  ['kpointerheight_9',['kPointerHeight',['../classtinymd_1_1TinyHIDInput.html#aa5f58b2a0f9070d11cd135152febf4ba',1,'tinymd::TinyHIDInput']]],
+  ['kpointerwidth_10',['kPointerWidth',['../classtinymd_1_1TinyHIDInput.html#a35788888ce08990ca46e1caac74b096f',1,'tinymd::TinyHIDInput']]],
+  ['kscrollbartouchwidth_11',['kScrollbarTouchWidth',['../classtinymd_1_1Container.html#a46480176e3e5d17ce72da65e6da2665f',1,'tinymd::Container']]],
+  ['ktwolineheight_12',['kTwoLineHeight',['../classtinymd_1_1ListItem.html#a4b7ccd26043d59b45c767d3449b70079',1,'tinymd::ListItem']]],
+  ['kzero_13',['kZero',['../classtinymd_1_1TimeKeypad.html#ab19ffa4805c0d0056d683c20596aea54',1,'tinymd::TimeKeypad']]]
 ];

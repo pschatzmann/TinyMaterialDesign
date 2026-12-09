@@ -1,7 +1,9 @@
 <map id="src/TinyMaterialDesign/Core/Screen.h" name="src/TinyMaterialDesign/Core/Screen.h">
-<area shape="rect" id="node1" title=" " alt="" coords="122,5,294,50"/>
-<area shape="rect" id="node2" href="$TinyMaterialDesign_8h.html" title=" " alt="" coords="19,199,202,227"/>
-<area shape="rect" id="node3" href="$App_8h.html" title=" " alt="" coords="25,98,196,143"/>
-<area shape="rect" id="node4" href="$Page_8h.html" title=" " alt="" coords="221,98,392,143"/>
-<area shape="rect" id="node5" href="$WifiLoginPage_8h.html" title=" " alt="" coords="281,191,466,235"/>
+<area shape="rect" id="node1" title=" " alt="" coords="159,5,331,50"/>
+<area shape="rect" id="node2" href="$TinyMaterialDesign_8h.html" title=" " alt="" coords="17,283,201,311"/>
+<area shape="rect" id="node3" href="$App_8h.html" title=" " alt="" coords="23,191,195,235"/>
+<area shape="rect" id="node4" href="$InputExtension_8h.html" title=" " alt="" coords="98,98,269,143"/>
+<area shape="rect" id="node5" href="$TinyHIDInput_8h.html" title="Mouse and keyboard for a TinyMaterialDesign UI via the TinyHID library (https://github...." alt="" coords="219,191,391,235"/>
+<area shape="rect" id="node6" href="$Page_8h.html" title=" " alt="" coords="343,98,515,143"/>
+<area shape="rect" id="node7" href="$WifiLoginPage_8h.html" title=" " alt="" coords="466,191,651,235"/>
 </map>

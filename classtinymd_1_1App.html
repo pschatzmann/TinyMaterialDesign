@@ -74,6 +74,7 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-static-methods">Static Public Member Functions</a> &#124;
 <a href="classtinymd_1_1App-members.html">List of all members</a>  </div>
@@ -94,6 +95,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:ab0bdf5cca484fb2ba637c39384b27fb2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac5c54df7ed3b930268c8d7752c101725"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1App.html#ac5c54df7ed3b930268c8d7752c101725">update</a> ()</td></tr>
 <tr class="separator:ac5c54df7ed3b930268c8d7752c101725"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5daa3f6bb335d2620e1cb258471ce178"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1App.html#a5daa3f6bb335d2620e1cb258471ce178">addInput</a> (<a class="el" href="classtinymd_1_1InputExtension.html">InputExtension</a>&lt; RGB_T &gt; &amp;input)</td></tr>
+<tr class="separator:a5daa3f6bb335d2620e1cb258471ce178"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a238e0c16e59458f19772cf647bc8da6a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1App.html#a238e0c16e59458f19772cf647bc8da6a">saveScreenshot</a> (<a class="el" href="namespacetinymd.html#a1fee7fd2d38fb4a66b1c3032ac865928">Print</a> &amp;out)</td></tr>
 <tr class="separator:a238e0c16e59458f19772cf647bc8da6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a209db6f1800a11219113bab5da02cea3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1App.html#a209db6f1800a11219113bab5da02cea3">usesDirectRender</a> () const</td></tr>
@@ -168,6 +171,33 @@ class tinymd::App&lt; RGB_T &gt;</div><p>Bundles the surface + display + gesture
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a5daa3f6bb335d2620e1cb258471ce178" name="a5daa3f6bb335d2620e1cb258471ce178"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5daa3f6bb335d2620e1cb258471ce178">&#9670;&#160;</a></span>addInput()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void addInput </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classtinymd_1_1InputExtension.html">InputExtension</a>&lt; RGB_T &gt; &amp;&#160;</td>
+          <td class="paramname"><em>input</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Adds an input device besides the board's touch screen, e.g. a mouse and keyboard via TinyHID (see <a class="el" href="TinyHIDInput_8h.html" title="Mouse and keyboard for a TinyMaterialDesign UI via the TinyHID library (https://github....">Input/TinyHIDInput.h</a>). <code>input</code> must outlive this <a class="el" href="classtinymd_1_1App.html" title="Bundles the surface + display + gesture routing + Screen boilerplate that every single-widget example...">App</a>; <a class="el" href="classtinymd_1_1App.html#ac5c54df7ed3b930268c8d7752c101725">update()</a> polls it - see <a class="el" href="classtinymd_1_1InputExtension.html" title="An extra input device that App polls besides the board&#39;s touch screen - e.g. a mouse and keyboard (se...">InputExtension</a>. </p>
+
+</div>
+</div>
 <a id="ab0bdf5cca484fb2ba637c39384b27fb2" name="ab0bdf5cca484fb2ba637c39384b27fb2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab0bdf5cca484fb2ba637c39384b27fb2">&#9670;&#160;</a></span>begin()</h2>
 
