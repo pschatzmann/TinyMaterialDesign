@@ -160,6 +160,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:ac86ae72e40fdbb47d4c80abc5fdb4741"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afd705afc97a11f264aa75207c04577d9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TinyHIDInput.html#afd705afc97a11f264aa75207c04577d9">update</a> (uint32_t nowMs, <a class="el" href="classtinymd_1_1Screen.html">Screen</a>&lt; RGB_T &gt; &amp;screen, int32_t width, int32_t height) override</td></tr>
 <tr class="separator:afd705afc97a11f264aa75207c04577d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23bfae57aa66814d344271220712f8f9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TinyHIDInput.html#a23bfae57aa66814d344271220712f8f9">setScreenOrigin</a> (int32_t x, int32_t y) override</td></tr>
+<tr class="separator:a23bfae57aa66814d344271220712f8f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a28e5d759832115db1858a1488044c3c0"><td class="memItemLeft" align="right" valign="top">tinygpu::TouchDriver *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TinyHIDInput.html#a28e5d759832115db1858a1488044c3c0">touch</a> (tinygpu::TouchDriver *previous) override</td></tr>
 <tr class="separator:a28e5d759832115db1858a1488044c3c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a661435eccf44fa6339042ff8fae5d84d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1TinyHIDInput.html#a661435eccf44fa6339042ff8fae5d84d">overlayBounds</a> (<a class="el" href="structtinymd_1_1Bounds.html">Bounds</a> &amp;out) override</td></tr>
@@ -171,6 +173,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a64276b5abe17f93bccaf92e14e54c499 inherit pub_methods_classtinymd_1_1InputExtension"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa5e51e4822de38c9826ed80a44ea794e inherit pub_methods_classtinymd_1_1InputExtension"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1InputExtension.html#aa5e51e4822de38c9826ed80a44ea794e">update</a> (uint32_t nowMs, <a class="el" href="classtinymd_1_1Screen.html">Screen</a>&lt; RGB_T &gt; &amp;screen, int32_t width, int32_t height)</td></tr>
 <tr class="separator:aa5e51e4822de38c9826ed80a44ea794e inherit pub_methods_classtinymd_1_1InputExtension"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd34ea89e72702fd226e0b17066b47d3 inherit pub_methods_classtinymd_1_1InputExtension"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1InputExtension.html#acd34ea89e72702fd226e0b17066b47d3">setScreenOrigin</a> (int32_t x, int32_t y)</td></tr>
+<tr class="separator:acd34ea89e72702fd226e0b17066b47d3 inherit pub_methods_classtinymd_1_1InputExtension"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a14d0286e5507ae9c635f50fb50ce5d57 inherit pub_methods_classtinymd_1_1InputExtension"><td class="memItemLeft" align="right" valign="top">virtual tinygpu::TouchDriver *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1InputExtension.html#a14d0286e5507ae9c635f50fb50ce5d57">touch</a> (tinygpu::TouchDriver *previous)</td></tr>
 <tr class="separator:a14d0286e5507ae9c635f50fb50ce5d57 inherit pub_methods_classtinymd_1_1InputExtension"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad372d393bde0a31668b26f6b60044552 inherit pub_methods_classtinymd_1_1InputExtension"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1InputExtension.html#ad372d393bde0a31668b26f6b60044552">overlayBounds</a> (<a class="el" href="structtinymd_1_1Bounds.html">Bounds</a> &amp;out)</td></tr>
@@ -683,6 +687,45 @@ class tinymd::TinyHIDInput&lt; RGB_T &gt;</div><p>Connects TinyHID keyboards and
 </table>
 </div><div class="memdoc">
 <p>Key repeat while a character or Backspace is held: the first repeat after <code>delayMs</code>, then every <code>intervalMs</code> (default 500 / 40 ms; 0 = no repeat). </p>
+
+</div>
+</div>
+<a id="a23bfae57aa66814d344271220712f8f9" name="a23bfae57aa66814d344271220712f8f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23bfae57aa66814d344271220712f8f9">&#9670;&#160;</a></span>setScreenOrigin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setScreenOrigin </td>
+          <td>(</td>
+          <td class="paramtype">int32_t&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int32_t&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The screen given to <a class="el" href="classtinymd_1_1TinyHIDInput.html#afd705afc97a11f264aa75207c04577d9">update()</a> starts at (x, y) of the pointer's coordinates, e.g. an app below a status bar while the pointer moves over the whole display (TinyOS). Default (<a class="el" href="classtinymd_1_1App.html" title="Bundles the surface + display + gesture routing + Screen boilerplate that every single-widget example...">App</a>): 0, 0. </p>
+
+<p>Reimplemented from <a class="el" href="classtinymd_1_1InputExtension.html#acd34ea89e72702fd226e0b17066b47d3">InputExtension&lt; RGB_T &gt;</a>.</p>
 
 </div>
 </div>

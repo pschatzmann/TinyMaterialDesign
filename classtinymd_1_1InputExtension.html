@@ -100,6 +100,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a64276b5abe17f93bccaf92e14e54c499"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa5e51e4822de38c9826ed80a44ea794e"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1InputExtension.html#aa5e51e4822de38c9826ed80a44ea794e">update</a> (uint32_t nowMs, <a class="el" href="classtinymd_1_1Screen.html">Screen</a>&lt; RGB_T &gt; &amp;screen, int32_t width, int32_t height)</td></tr>
 <tr class="separator:aa5e51e4822de38c9826ed80a44ea794e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd34ea89e72702fd226e0b17066b47d3"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1InputExtension.html#acd34ea89e72702fd226e0b17066b47d3">setScreenOrigin</a> (int32_t x, int32_t y)</td></tr>
+<tr class="separator:acd34ea89e72702fd226e0b17066b47d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a14d0286e5507ae9c635f50fb50ce5d57"><td class="memItemLeft" align="right" valign="top">virtual tinygpu::TouchDriver *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1InputExtension.html#a14d0286e5507ae9c635f50fb50ce5d57">touch</a> (tinygpu::TouchDriver *previous)</td></tr>
 <tr class="separator:a14d0286e5507ae9c635f50fb50ce5d57"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad372d393bde0a31668b26f6b60044552"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtinymd_1_1InputExtension.html#ad372d393bde0a31668b26f6b60044552">overlayBounds</a> (<a class="el" href="structtinymd_1_1Bounds.html">Bounds</a> &amp;out)</td></tr>
@@ -215,6 +217,45 @@ class tinymd::InputExtension&lt; RGB_T &gt;</div><p>An extra input device that <
 <p>The screen area the overlay covers now (e.g. the mouse pointer), completely inside the screen; false when there is none. <a class="el" href="classtinymd_1_1App.html" title="Bundles the surface + display + gesture routing + Screen boilerplate that every single-widget example...">App</a> polls it every <a class="el" href="classtinymd_1_1InputExtension.html#aa5e51e4822de38c9826ed80a44ea794e">update()</a>: a changed area moves the overlay on the display. </p>
 
 <p>Reimplemented in <a class="el" href="classtinymd_1_1TinyHIDInput.html#a661435eccf44fa6339042ff8fae5d84d">TinyHIDInput&lt; RGB_T &gt;</a>.</p>
+
+</div>
+</div>
+<a id="acd34ea89e72702fd226e0b17066b47d3" name="acd34ea89e72702fd226e0b17066b47d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd34ea89e72702fd226e0b17066b47d3">&#9670;&#160;</a></span>setScreenOrigin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void setScreenOrigin </td>
+          <td>(</td>
+          <td class="paramtype">int32_t&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int32_t&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The screen given to <a class="el" href="classtinymd_1_1InputExtension.html#aa5e51e4822de38c9826ed80a44ea794e">update()</a> starts at (x, y) of the pointer's coordinates, e.g. an app below a status bar while the pointer moves over the whole display (TinyOS). Default (<a class="el" href="classtinymd_1_1App.html" title="Bundles the surface + display + gesture routing + Screen boilerplate that every single-widget example...">App</a>): 0, 0. </p>
+
+<p>Reimplemented in <a class="el" href="classtinymd_1_1TinyHIDInput.html#a23bfae57aa66814d344271220712f8f9">TinyHIDInput&lt; RGB_T &gt;</a>.</p>
 
 </div>
 </div>
